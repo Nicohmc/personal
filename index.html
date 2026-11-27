@@ -813,6 +813,70 @@
 .cm-idea-dialog .modal-main{overflow:auto;overscroll-behavior:contain}
 .cm-idea-dialog:not([open]){display:none!important}
 @media(max-width:620px){.cm-idea-dialog{width:min(100vw - 18px,540px)}.cm-idea-dialog>.modal{max-height:90dvh}}
+
+/* v10.7 Receivables — friendly compact card + native dialog */
+.cm-money-card{background:linear-gradient(143deg,#e2edf1,#f5f7ee 73%,#ffe9d2);color:#325c6e}
+.cm-money-card .overline{color:#647d81}
+.cm-money-summary{display:grid;grid-template-columns:1fr auto;align-items:end;gap:9px;margin:12px 0 14px}
+.cm-money-total{font-family:Georgia,'Noto Serif TC',serif;font-size:clamp(24px,2.3vw,34px);font-weight:800;line-height:1.25;color:#285d75;overflow-wrap:anywhere}
+.cm-money-summary small{font-size:11px;color:#678286}
+.cm-money-open{width:100%;padding:11px 14px!important;background:#245c80!important;color:white!important;border:0!important;border-radius:999px!important;font-weight:750!important}
+.cm-money-dialog{position:fixed;inset:0;margin:auto;width:min(880px,calc(100vw - 24px));max-height:min(90dvh,940px);overflow:auto;padding:0;border:1px solid #d8c5b3;border-radius:23px;background:#fff9ef;color:#5d5156;box-shadow:0 22px 80px #12334566;z-index:10050}
+.cm-money-dialog::backdrop{background:rgba(23,49,66,.64);backdrop-filter:blur(3px)}
+.cm-money-head{padding:22px 24px 15px;background:linear-gradient(125deg,#e7f0ef,#fff2de);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.cm-money-head h2{font-family:'Noto Serif TC',Georgia,serif;color:#285e73;font-size:clamp(23px,3vw,30px);margin:3px 0 6px}
+.cm-money-head p{font-size:12px;color:#7b8582;margin:0}
+.cm-money-close{border:1px solid #d4bdad;background:#fffaf2;color:#936c66;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;flex-shrink:0}
+.cm-money-main{padding:19px 24px 23px}
+.cm-money-tabs{display:flex;gap:9px;margin-bottom:15px}
+.cm-money-tab{flex:1;border:1px solid #b8d1d4;border-radius:13px;background:#f0f6f4;color:#477182;padding:11px 6px;font-size:14px;font-weight:800;cursor:pointer}
+.cm-money-tab[aria-selected="true"]{background:#245c80;color:white;border-color:#245c80}
+.cm-money-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 17px}
+.cm-money-stat{padding:12px;border:1px solid #e2d6c7;border-radius:14px;background:#fffdf7;min-width:0}
+.cm-money-stat span{font-size:11px;color:#987870;display:block;margin-bottom:4px}
+.cm-money-stat strong{font-family:Georgia,'Noto Serif TC',serif;font-size:clamp(16px,2.5vw,25px);color:#315f71;overflow-wrap:anywhere}
+.cm-money-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.cm-money-tools p{margin:0;font-size:12px;color:#806c65}
+.cm-money-add{border:0;border-radius:999px;background:#245c80;color:white;padding:9px 15px;font-size:12px;font-weight:800;cursor:pointer}
+.cm-money-form{background:#eaf3f0;border:1px solid #d1e2dc;border-radius:17px;padding:16px;margin-bottom:17px}
+.cm-money-form[hidden]{display:none}
+.cm-money-form h3{font-family:'Noto Serif TC',Georgia,serif;margin:0 0 12px;font-size:17px;color:#325e6b}
+.cm-money-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.cm-money-fields label{font-size:12px;color:#537078;font-weight:700;display:flex;flex-direction:column;gap:5px;min-width:0}
+.cm-money-fields input,.cm-money-fields select{font:inherit;font-size:14px;min-width:0;width:100%;padding:10px;border-radius:10px;border:1px solid #bdd3d0;background:white;color:#344f59;color-scheme:light}
+.cm-money-fields .cm-money-wide{grid-column:span 2}
+.cm-money-form-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:13px}
+.cm-money-form-actions button{padding:9px 14px;border-radius:999px;border:1px solid #d4c0ac;background:white;color:#745b5a;font-weight:700;cursor:pointer}
+.cm-money-form-actions button[type=submit]{background:#245c80;color:white;border-color:#245c80}
+.cm-money-list{display:flex;flex-direction:column;gap:9px}
+.cm-money-entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;padding:13px;background:#fffefb;border:1px solid #e7d9c6;border-radius:14px}
+.cm-money-entry.is-received{background:#f0f5f0;opacity:.84}
+.cm-money-entry input[type=checkbox]{width:21px;height:21px;accent-color:#278067;cursor:pointer;margin:0}
+.cm-money-name{font-family:'Noto Serif TC',Georgia,serif;font-size:15px;font-weight:750;line-height:1.4;color:#3d646b;overflow-wrap:anywhere}
+.cm-money-meta{font-size:11px;color:#927e75;margin-top:5px;line-height:1.5}
+.cm-money-amount{font-family:Georgia,serif;font-size:19px;font-weight:750;color:#295a70;white-space:nowrap;text-align:right}
+.cm-money-entry-controls{display:flex;gap:5px;justify-content:flex-end;margin-top:5px}
+.cm-money-entry-controls button{border:0;background:#f7ede2;color:#956763;padding:5px 8px;border-radius:7px;cursor:pointer;font-size:11px}
+.cm-money-received-date{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap;font-size:12px;color:#426a66}
+.cm-money-received-date input{max-width:180px;padding:6px;border-radius:8px;border:1px solid #adc7c2;color:#355c68;background:#fff;font-size:12px;color-scheme:light}
+.cm-money-empty{padding:22px;text-align:center;color:#8c7770;background:#fffdf9;border:1px dashed #dcc7af;border-radius:14px;font-size:13px}
+.cm-money-backups{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.cm-money-backups button{font-size:11px;border:1px solid #d9c6b3;background:#fffdf9;border-radius:999px;padding:6px 11px;color:#826b68;cursor:pointer}.cm-money-sync{margin:14px 0 0;font-size:11px;line-height:1.6;color:#8e796e}
+@media(max-width:550px){.cm-money-head{padding:17px}.cm-money-main{padding:14px}.cm-money-entry{grid-template-columns:auto minmax(0,1fr);gap:8px}.cm-money-entry-side{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:7px}.cm-money-amount{font-size:18px}.cm-money-fields{grid-template-columns:1fr}.cm-money-fields .cm-money-wide{grid-column:auto}.cm-money-stats{gap:5px}.cm-money-stat{padding:9px 7px}.cm-money-stat strong{font-size:15px}}
+
+
+/* v10.8 Mobile: money tracker directly above daily vocabulary; desktop unchanged */
+@media(max-width:650px){
+ .casa-unified-layout #hero-section{order:1}
+ .casa-unified-layout #v9-countdowns{order:2}
+ .casa-unified-layout #todos-section{order:3}
+ .casa-unified-layout #projects-entry{order:4}
+ .casa-unified-layout #cm-money-card{order:5;grid-column:1;grid-row:auto}
+ .casa-unified-layout #v9-words{order:6}
+ .casa-unified-layout #v9-ideas{order:7}
+ .casa-unified-layout #v9-garden{order:8}
+ .casa-unified-layout #links-section{order:9}
+ .casa-unified-layout #focus-section{order:10}
+}
 </style>
 </head>
 <body>
@@ -889,10 +953,31 @@
       <div class="cm-count-dialog-head"><div><div class="overline">A LITTLE DAY TO LOOK FORWARD TO</div><h3 id="v9-count-dialog-title">收藏一個期待的日子 ♡</h3><p class="muted">為這一天取個名字，選擇日期與喜歡的節慶色彩。</p></div><button type="button" id="v9-count-close" class="cm-count-dialog-close" aria-label="關閉新增倒數日視窗">✕</button></div>
       <form id="v9-count-form" class="v9-form"><label for="v9-count-title">日子的名稱</label><input id="v9-count-title" placeholder="例如：海邊小旅行" required maxlength="100"><label for="v9-count-date">日期</label><div class="v9-fields"><input id="v9-count-date" type="date" required><label class="muted cm-count-yearly"><input id="v9-count-yearly" type="checkbox"> 每年重複</label></div><label class="cm-theme-label">選一個喜歡的節慶／季節配色</label><div id="v9-theme-picker" class="cm-theme-picker" role="group" aria-label="倒數日配色選擇"></div><input type="hidden" id="v9-count-theme" value="summer"><div class="cm-count-edit-actions"><button type="button" id="v9-count-delete-edit" class="cm-delete-in-editor" hidden>刪除這個倒數日</button><button type="submit" id="v9-count-save">儲存這個期待的日子 ♡</button></div></form>
     </dialog></section>
+
+  <section class="v9-card cm-money-card" id="cm-money-card" aria-label="我的待收款">
+    <div class="overline">12 / LITTLE MONEY NOTES</div><h2>我的待收款 ♡</h2>
+    <p class="muted">代墊款、講師費，一筆一筆安心記錄。</p>
+    <div class="cm-money-summary"><div><small>尚未入帳總額</small><div class="cm-money-total" id="cm-money-home-total">NT$ 0</div></div><small id="cm-money-home-count">0 筆待收</small></div>
+    <button type="button" id="cm-money-open" class="cm-money-open">↗ 打開待收款紀錄</button>
+  </section>
   <section class="v9-card v9-garden" id="v9-garden"><div class="overline">11 / LITTLE THINGS GROW</div><h2>小小習慣花園 🌱</h2><p class="muted">每天澆一點水，生活就會慢慢開花。習慣名稱可以直接在 Habits 工作表修改。</p>
     <div id="v9-habit-list" class="v9-stack"></div><p class="muted" id="v9-habit-progress"></p></section>
 </section>
     </div>
+
+<dialog id="cm-money-dialog" class="cm-money-dialog" aria-labelledby="cm-money-dialog-heading">
+  <div class="cm-money-head"><div><div class="overline">LITTLE MONEY NOTES · CASA MARINA</div><h2 id="cm-money-dialog-heading">我的待收款 ♡</h2><p>記得每一筆付出，也記得每一次收到款項。</p></div><button type="button" class="cm-money-close" id="cm-money-close" aria-label="關閉待收款視窗">×</button></div>
+  <div class="cm-money-main">
+    <div class="cm-money-tabs" role="tablist" aria-label="款項類別"><button type="button" class="cm-money-tab" data-money-type="advance" role="tab" aria-selected="true">🧾 代墊款</button><button type="button" class="cm-money-tab" data-money-type="speaker" role="tab" aria-selected="false">🎤 講師費</button></div>
+    <div class="cm-money-stats"><div class="cm-money-stat"><span>待收金額</span><strong id="cm-money-pending">NT$ 0</strong></div><div class="cm-money-stat"><span>已入帳金額</span><strong id="cm-money-paid">NT$ 0</strong></div><div class="cm-money-stat"><span>待收筆數</span><strong id="cm-money-pending-count">0</strong></div></div>
+    <div class="cm-money-tools"><p id="cm-money-mode-intro">記錄代墊的日期、項目與金額</p><button type="button" class="cm-money-add" id="cm-money-add">＋ 新增一筆</button></div>
+    <form id="cm-money-form" class="cm-money-form" hidden><h3 id="cm-money-form-heading">新增代墊款</h3><div class="cm-money-fields"><label>日期<input type="date" id="cm-money-date" required></label><label>金額（新臺幣）<input type="number" id="cm-money-amount" min="1" max="999999999" step="1" inputmode="numeric" required placeholder="例如 1500"></label><label class="cm-money-wide">項目<input type="text" id="cm-money-title" maxlength="120" required placeholder="例如：活動材料費／某場講座鐘點費"></label></div><div class="cm-money-form-actions"><button type="button" id="cm-money-cancel">取消</button><button type="submit">儲存紀錄</button></div></form>
+    <div id="cm-money-list" class="cm-money-list" aria-live="polite"></div>
+    <div class="cm-money-backups"><button type="button" id="cm-money-export">↓ 備份紀錄</button><button type="button" id="cm-money-import">↑ 還原紀錄</button><input id="cm-money-import-file" type="file" accept="application/json,.json" hidden></div>
+    <p class="cm-money-sync" id="cm-money-sync">正在連接 Google 試算表… 變更會先暫存本機，再確認雲端同步。</p>
+  </div>
+</dialog>
+
 <div class="v9-sync" id="v9-sync-state" role="status">新功能正連接試算表…</div>
 
   </div>
@@ -1703,11 +1788,186 @@ requestAnimationFrame(()=>setTimeout(poll,180));
  const root=document.querySelector('.casa-unified-layout');if(!root)return;
  const left=document.createElement('div');left.className='cm-second-left';
  const right=document.createElement('div');right.className='cm-second-right';
- [['projects-entry',left],['links-section',left],['v9-garden',left],['v9-ideas',right],['focus-section',right]].forEach(([id,host])=>{
+ [['projects-entry',left],['links-section',left],['v9-garden',left],['cm-money-card',left],['v9-ideas',right],['focus-section',right]].forEach(([id,host])=>{
   const element=document.getElementById(id);if(element)host.appendChild(element);
  });
  root.append(left,right);
 })();
 </script>
+
+<script>
+/* Casa Marina v10.8 — Receivables with conservative GAS row-level sync. */
+(()=>{
+ 'use strict';
+ const $=q=>document.querySelector(q);
+ const API='https://script.google.com/macros/s/AKfycbwPjQ2mTGU5V7-M9Lv5VYJFzfR50icsvjtMgoBHuhmj-4Z6MYp4IUCCWjHkw804aWsu/exec';
+ const LOCAL='casa.mar.ledger.v1',QUEUE='casa.mar.ledger.pending.v2',MIGRATION='casa.mar.ledger.migrated.v2';
+ const dlg=$('#cm-money-dialog'),list=$('#cm-money-list'),form=$('#cm-money-form'),status=$('#cm-money-sync');
+ const currency=new Intl.NumberFormat('zh-TW',{style:'currency',currency:'TWD',maximumFractionDigits:0});
+ const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const newId=()=> 'money_'+(crypto.randomUUID?.()||Date.now()+'_'+Math.random().toString(36).slice(2));
+ const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}};
+ const normalize=x=>({id:String(x.id||'').slice(0,130),type:x.type==='speaker'?'speaker':'advance',date:String(x.date||'').slice(0,10),title:String(x.title||'').slice(0,120),amount:Number(x.amount)||0,received:x.received===true||String(x.received).toLowerCase()==='true',receivedDate:String(x.receivedDate||'').slice(0,10),createdAt:Number(x.createdAt)||Date.now()});
+ let items=(Array.isArray(stored(LOCAL,[]))?stored(LOCAL,[]):[]).filter(x=>x&&x.id).map(normalize);
+ let queue=(Array.isArray(stored(QUEUE,[]))?stored(QUEUE,[]):[]).filter(x=>x&&x.id&&['upsert','delete'].includes(x.op));
+ let migrated=false;try{migrated=localStorage.getItem(MIGRATION)==='yes'}catch(e){}
+ let selected='advance',editing=null,connected=false,remote=new Map(),inFlight=false,loading=false,revision=0;
+ const saveLocal=()=>{try{localStorage.setItem(LOCAL,JSON.stringify(items));localStorage.setItem(QUEUE,JSON.stringify(queue));return true}catch{return false}};
+ const say=(message,bad=false)=>{status.textContent=(bad?'⚠ ':'☁ ')+message;status.style.color=bad?'#a1514d':'#527a74'};
+ const titleFor=t=>t==='speaker'?'講師費':'代墊款';
+ const valid=x=>x.id&&['advance','speaker'].includes(x.type)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&x.title&&Number.isSafeInteger(x.amount)&&x.amount>0&&x.amount<=999999999;
+ const comparable=x=>{if(!x)return null;const v=normalize(x);return JSON.stringify([v.type,v.date,v.title,v.amount,v.received,v.receivedDate])};
+ function draw(){
+  const pendingAll=items.filter(x=>!x.received);
+  $('#cm-money-home-total').textContent=currency.format(pendingAll.reduce((n,x)=>n+x.amount,0));
+  $('#cm-money-home-count').textContent=pendingAll.length+' 筆待收';
+  const rows=items.filter(x=>x.type===selected).sort((a,b)=>Number(a.received)-Number(b.received)||b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
+  const pending=rows.filter(x=>!x.received),paid=rows.filter(x=>x.received);
+  $('#cm-money-pending').textContent=currency.format(pending.reduce((n,x)=>n+x.amount,0));
+  $('#cm-money-paid').textContent=currency.format(paid.reduce((n,x)=>n+x.amount,0));
+  $('#cm-money-pending-count').textContent=String(pending.length);
+  $('#cm-money-mode-intro').textContent=selected==='advance'?'記錄代墊的日期、項目與金額':'記錄授課日期、課程項目與應收講師費';
+  document.querySelectorAll('[data-money-type]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.moneyType===selected)));
+  list.innerHTML=rows.length?rows.map(x=>`<article class="cm-money-entry${x.received?' is-received':''}" data-money-id="${esc(x.id)}"><input type="checkbox" data-money-check="${esc(x.id)}" aria-label="${x.received?'取消入帳':'標記已收到'}：${esc(x.title)}" ${x.received?'checked':''}><div><div class="cm-money-name">${esc(x.title)}</div><div class="cm-money-meta">${x.type==='speaker'?'授課日期':'代墊日期'}：${esc(x.date)}${x.received?' · 已入帳':''}</div><div class="cm-money-received-date" ${x.received?'':'hidden'}><label>入帳日期 <input type="date" data-money-arrived="${esc(x.id)}" value="${esc(x.receivedDate)}" aria-label="${esc(x.title)} 的入帳日期"></label></div></div><div class="cm-money-entry-side"><div class="cm-money-amount">${currency.format(x.amount)}</div><div class="cm-money-entry-controls"><button type="button" data-money-edit="${esc(x.id)}">編輯</button><button type="button" data-money-delete="${esc(x.id)}">刪除</button></div></div></article>`).join(''):'<div class="cm-money-empty">目前還沒有'+titleFor(selected)+'紀錄，按「＋ 新增一筆」開始吧 ♡</div>';
+ }
+ function persistChange(id,op='upsert'){
+  const old=queue.find(x=>x.id===id),version=old?old.expectedVersion:(remote.get(id)?remote.get(id)._version:'');
+  const item=items.find(x=>x.id===id);
+  const change={id,op,expectedVersion:version||'',item:op==='delete'?{id}:normalize(item),revision:++revision};
+  queue=queue.filter(x=>x.id!==id);queue.push(change);
+  if(!saveLocal()){say('無法儲存到此裝置，請檢查瀏覽器設定。',true);return}
+  draw();say('已儲存在此裝置，正在同步 '+queue.length+' 筆修改…');
+  if(connected)void flush();
+ }
+ function jsonp(){return new Promise((resolve,reject)=>{
+  const callback='__casaCloudMoney_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+  const script=document.createElement('script');let done=false;
+  const timeout=setTimeout(()=>finish(Error('雲端讀取逾時')),15000);
+  function finish(err,value){if(done)return;done=true;clearTimeout(timeout);delete window[callback];script.remove();err?reject(err):resolve(value)}
+  window[callback]=x=>x?.ok?finish(null,x.result):finish(Error(x?.error||'雲端讀取失敗'));
+  script.onerror=()=>finish(Error('無法連線 Apps Script'));
+  const url=new URL(API);url.searchParams.set('action','extrasRead');url.searchParams.set('callback',callback);script.src=url.toString();document.head.append(script);
+ })}
+ function syncView(rows){
+  const current=(rows||[]).filter(x=>x&&!x.deletedAt).map(normalize).filter(valid);
+  const pendingIds=new Set(queue.map(x=>x.id));
+  const local=new Map(items.map(x=>[x.id,x]));
+  items=[...current.filter(x=>!pendingIds.has(x.id)),...items.filter(x=>pendingIds.has(x.id))];
+  // Migration once: preserve any v10.7 browser-only entries not yet in the cloud.
+  if(!migrated){
+   const ids=new Set(current.map(x=>x.id));
+   for(const entry of local.values())if(!ids.has(entry.id)&&!pendingIds.has(entry.id)&&valid(entry)){
+    items.push(entry);queue.push({id:entry.id,op:'upsert',expectedVersion:'',item:entry,revision:++revision});
+   }
+   migrated=true;try{localStorage.setItem(MIGRATION,'yes')}catch{}
+  }
+  const dedup=new Map(items.map(x=>[x.id,x]));items=[...dedup.values()];
+  saveLocal();draw();
+ }
+ async function refresh(){
+  if(loading||inFlight||document.hidden)return;
+  loading=true;
+  try{
+   const result=await jsonp();const rows=result.collections?.Receivables;
+   if(!Array.isArray(rows))throw Error('GAS 尚未支援 Receivables，請更新 Code.gs 並重新部署');
+   remote=new Map(rows.map(x=>[String(x.id),x]));
+   connected=true;syncView(rows);
+   say(queue.length?'已連線，等待同步 '+queue.length+' 筆修改':'已同步 Google 試算表 · 手機、電腦共用');
+  }catch(e){connected=false;say('連線尚未完成：'+e.message+'；本機紀錄仍保留。',true)}
+  finally{loading=false;if(connected&&queue.length)void flush()}
+ }
+ async function flush(){
+  if(inFlight||loading||!connected||!queue.length)return;
+  inFlight=true;
+  try{
+   while(queue.length&&connected){
+    const change=queue[0];
+    const known=remote.get(change.id);
+    const actualVersion=known?String(known._version||''):'';
+    if(actualVersion!==String(change.expectedVersion||'')){
+     // If an earlier request already succeeded, remove it without writing again.
+     if((change.op==='delete'&&known?.deletedAt)||(change.op==='upsert'&&known&&!known.deletedAt&&comparable(known)===comparable(change.item))){
+      queue.shift();saveLocal();continue;
+     }
+     throw Error('「'+(change.item.title||change.id)+'」在另一台裝置已有修改，已停止自動覆寫。請先確認資料。');
+    }
+    const body={action:'extraWrite',collection:'Receivables',op:change.op,item:change.item,expectedVersion:change.expectedVersion};
+    await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body)});
+    let verified=false,last=null;
+    for(let attempt=0;attempt<5;attempt++){
+     await new Promise(r=>setTimeout(r,700+attempt*400));
+     const result=await jsonp(),rows=result.collections?.Receivables||[];
+     last=rows.find(x=>String(x.id)===change.id);
+     if(change.op==='delete'?!!last?.deletedAt:!!last&&!last.deletedAt&&comparable(last)===comparable(change.item)){
+      verified=true;remote.set(change.id,last);break;
+     }
+    }
+    if(!verified)throw Error('寫入未獲雲端確認，暫停重試以避免覆寫資料');
+    // A newer edit to the same row may have been queued during this POST.
+    const current=queue.find(x=>x.id===change.id);
+    if(current?.revision===change.revision)queue=queue.filter(x=>x.id!==change.id);
+    else if(current)current.expectedVersion=String(last._version||'');
+    saveLocal();
+    say(queue.length?'已同步部分紀錄，還有 '+queue.length+' 筆待確認':'✓ 待收款已同步 Google 試算表');
+   }
+  }catch(e){say('同步暫停：'+e.message+'。變更保留在本機；請檢查連線並重新整理。',true)}
+  finally{inFlight=false}
+ }
+ function startAdd(x){editing=x?.id||null;selected=x?.type||selected;form.hidden=false;$('#cm-money-form-heading').textContent=(x?'編輯':'新增')+titleFor(selected);$('#cm-money-date').value=x?.date||today();$('#cm-money-title').value=x?.title||'';$('#cm-money-amount').value=x?.amount||'';draw();form.scrollIntoView({behavior:'smooth',block:'nearest'});$('#cm-money-title').focus()}
+ function closeForm(){form.hidden=true;editing=null;form.reset()}
+ $('#cm-money-open').addEventListener('click',()=>{draw();if(!dlg.open)dlg.showModal()});
+ $('#cm-money-close').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close()});
+ document.querySelectorAll('[data-money-type]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.moneyType;closeForm();draw()}));
+ $('#cm-money-add').addEventListener('click',()=>startAdd(null));$('#cm-money-cancel').addEventListener('click',closeForm);
+ form.addEventListener('submit',e=>{
+  e.preventDefault();const date=$('#cm-money-date').value,title=$('#cm-money-title').value.trim(),amount=Number($('#cm-money-amount').value);
+  const entry=editing?items.find(x=>x.id===editing):null;
+  const value={...(entry||{}),id:entry?.id||newId(),type:entry?.type||selected,date,title,amount,received:entry?.received||false,receivedDate:entry?.receivedDate||'',createdAt:entry?.createdAt||Date.now()};
+  if(!valid(value)){say('請填入有效日期、項目及正整數金額。',true);return}
+  if(entry)Object.assign(entry,value);else items.unshift(value);
+  persistChange(value.id);closeForm();
+ });
+ $('#cm-money-export').addEventListener('click',()=>{
+  const data={format:'CasaMarinaReceivables',version:1,exportedAt:new Date().toISOString(),items};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='casa-marina-money-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ });
+ $('#cm-money-import').addEventListener('click',()=>$('#cm-money-import-file').click());
+ $('#cm-money-import-file').addEventListener('change',async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+   const data=JSON.parse(await file.text());if(data?.format!=='CasaMarinaReceivables'||!Array.isArray(data.items))throw Error('不是 Casa Marina 待收款備份');
+   const imported=data.items.map(normalize);if(imported.some(x=>!valid(x)))throw Error('備份內容格式錯誤');
+   if(!confirm('將備份紀錄合併進現有資料並同步到試算表；同 ID 的資料會更新。確定嗎？'))return;
+   for(const x of imported){const at=items.findIndex(i=>i.id===x.id);if(at>=0)items[at]=x;else items.push(x);persistChange(x.id)}
+   closeForm();draw();
+  }catch(err){say('還原失敗：'+(err.message||'檔案格式錯誤'),true)}finally{e.target.value=''}
+ });
+ list.addEventListener('click',e=>{
+  const edit=e.target.closest('[data-money-edit]'),del=e.target.closest('[data-money-delete]');
+  if(edit){const x=items.find(a=>a.id===edit.dataset.moneyEdit);if(x)startAdd(x);return}
+  if(del){const x=items.find(a=>a.id===del.dataset.moneyDelete);if(!x||!confirm('確定刪除「'+x.title+'」？'))return;items=items.filter(a=>a.id!==x.id);persistChange(x.id,'delete')}
+ });
+ list.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('[data-money-check]')){
+   const x=items.find(a=>a.id===t.dataset.moneyCheck);if(!x)return;
+   x.received=t.checked;x.receivedDate=t.checked?(x.receivedDate||today()):'';persistChange(x.id);
+   if(t.checked)list.querySelectorAll('[data-money-arrived]').forEach(el=>{if(el.dataset.moneyArrived===x.id)el.focus()});
+  }else if(t.matches('[data-money-arrived]')){
+   const x=items.find(a=>a.id===t.dataset.moneyArrived);if(!x||!x.received)return;
+   if(!/^\d{4}-\d\d-\d\d$/.test(t.value)){say('請選擇有效入帳日期',true);return}
+   x.receivedDate=t.value;persistChange(x.id);
+  }
+ });
+ draw();
+ setTimeout(refresh,250);
+ setInterval(()=>{if(!document.hidden)void refresh()},60000);
+ window.addEventListener('online',()=>void refresh());document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh()});
+})();
+</script>
+
 </body>
 </html>
