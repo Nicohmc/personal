@@ -1321,6 +1321,61 @@
  #cm-books .cm-book-spine .cm-book-spine-category {bottom:14px!important;left:4px!important;right:4px!important;}
 }
 
+
+/* v12.1 — Actual two-axis centering of the book TITLE (not just the label).
+   Keep vertical-lr columns and center the entire vertical text block. */
+#cm-books .cm-book-spine .cm-book-title-frame {
+  position:absolute!important;
+  top:27px!important;
+  bottom:48px!important;
+  left:5px!important;
+  right:5px!important;
+  z-index:2;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+#cm-books .cm-book-spine .cm-book-title-frame .cm-book-spine-title {
+  position:static!important;
+  inset:auto!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:max-content!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:100%!important;
+  margin:0 auto!important;
+  padding:0!important;
+  writing-mode:vertical-lr!important;
+  text-orientation:mixed!important;
+  direction:ltr!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  line-height:1.16!important;
+}
+#cm-books .cm-book-spine .cm-book-spine-category {
+  display:block!important;
+  position:absolute!important;
+  left:5px!important;
+  right:5px!important;
+  bottom:17px!important;
+  text-align:center!important;
+  margin-inline:auto!important;
+}
+@media(max-width:760px) {
+ #cm-books .cm-book-spine .cm-book-title-frame {top:25px!important;bottom:45px!important;left:4px!important;right:4px!important;}
+}
 </style>
 </head>
 <body>
@@ -2463,7 +2518,7 @@ function bookShelfMarkup(items){
   const safe=esc(item.title||'未命名書本');
   const category=esc(item.category||'未分類');
   const kind=(gi+idx)%3;
-  return `<button type="button" class="cm-book-spine cm-book-style-${kind}" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};--book-ink:${p.ink};--book-width:${fit.width}px;--book-height-illustrated:${fit.height}px;--book-title-size:${fit.size}px;--book-category-size:${Math.min(10,Math.max(8,Math.floor((fit.width-12)/Math.min(Math.max(1,[...String(item.category||"未分類")].length),6))))}px;--book-tilt:${fit.tilt}deg" title="${safe}" aria-label="查看書本：${safe}"><span class="cm-book-spine-title">${safe}</span><small class="cm-book-spine-category">${category}</small></button>`;
+  return `<button type="button" class="cm-book-spine cm-book-style-${kind}" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};--book-ink:${p.ink};--book-width:${fit.width}px;--book-height-illustrated:${fit.height}px;--book-title-size:${fit.size}px;--book-category-size:${Math.min(10,Math.max(8,Math.floor((fit.width-12)/Math.min(Math.max(1,[...String(item.category||"未分類")].length),6))))}px;--book-tilt:${fit.tilt}deg" title="${safe}" aria-label="查看書本：${safe}"><span class="cm-book-title-frame"><span class="cm-book-spine-title">${safe}</span></span><small class="cm-book-spine-category">${category}</small></button>`;
  }).join('')}</div>`).join('');
 }
 let currentBookId='';
