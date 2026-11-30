@@ -1073,6 +1073,53 @@
 .cm-book-archive-card .cm-book-mini .cm-book-spine-title,.cm-book-archive-card .cm-book-mini .cm-book-spine-category{color:var(--book-ink,#fff) !important;opacity:1;text-shadow:0 1px 3px rgba(0,0,0,.27)}
 @media(max-width:480px){.cm-new-category-fields{grid-template-columns:minmax(0,1fr) 75px}}
 
+
+/* v11.6: optional book metadata (only in the details dialog) */
+.cm-book-optional-fields{margin-top:16px}
+.cm-book-optional-hint{margin:4px 0 14px;font-size:.86rem;color:#6d878b}
+.cm-book-metadata{display:grid;gap:9px;margin:17px 0 7px;padding:14px 16px;background:#f5eee1;border:1px solid #e7d7c4;border-radius:16px}
+.cm-book-metadata>div{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:start}
+.cm-book-metadata span{font-size:.85rem;color:#6f8791}
+.cm-book-metadata strong{font-weight:600;color:#285d75;overflow-wrap:anywhere}
+
+/* v11.7: Scale book-spine title size by actual title length.
+   Preserve the complete title rather than replacing the ending with an ellipsis.
+   Very long titles may use multiple vertical columns within the same book. */
+#cm-books .cm-book-spine {
+  height:var(--book-dynamic-height, 170px);
+  padding:16px 6px 10px;
+  justify-content:space-between;
+}
+#cm-books .cm-book-spine-title {
+  font-size:var(--book-title-size, 16px) !important;
+  line-height:1.14;
+  letter-spacing:0;
+  font-weight:760;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  text-overflow:clip;
+  overflow:visible;
+  width:100%;
+  max-width:100%;
+  height:calc(100% - 29px);
+  max-height:none;
+  min-height:0;
+  flex:0 1 auto;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  text-align:start;
+}
+#cm-books .cm-book-spine-category {
+  flex:0 0 auto;
+  max-height:23px;
+  overflow:hidden;
+  white-space:nowrap;
+}
+@media(max-width:640px) {
+  #cm-books .cm-book-spine { height:var(--book-dynamic-height, 170px); padding:14px 5px 9px; }
+  #cm-books .cm-book-spine-title { font-size:var(--book-title-size, 16px) !important; height:calc(100% - 27px); max-height:none; }
+}
 </style>
 </head>
 <body>
@@ -1178,9 +1225,9 @@
 
 <div class="v9-sync" id="v9-sync-state" role="status">新功能正連接試算表…</div>
 
-<div class="overlay" id="cm-book-editor-overlay" hidden><section class="modal modal-small cm-book-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-editor-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">LITTLE BOOKS TO READ</div><h2 class="modal-title" id="cm-book-editor-title">新增想看的書</h2><p class="modal-description">寫下書名與類別，它就會站上你的海邊書架。</p></div><button class="modal-close" data-close-modal aria-label="關閉新增書籍視窗">✕</button></div></div><div class="modal-main"><form id="cm-book-form" class="simple-form"><input type="hidden" id="cm-book-id"><div class="field-grid"><div class="field wide"><label for="cm-book-title">書名 *</label><input id="cm-book-title" maxlength="120" required placeholder="例如：原子習慣"></div><div class="field wide"><label for="cm-book-category">書籍類別</label><div class="cm-category-select-row"><span id="cm-category-selected-dot" class="cm-category-selected-dot" aria-hidden="true"></span><select id="cm-book-category"><option value="">未分類</option><option value="__new__">＋ 新增類別並選顏色…</option></select></div><p class="cm-category-help">同一個類別會使用相同書背顏色，並同步到所有裝置。</p></div><div id="cm-book-new-category" class="field wide cm-book-new-category" hidden><div class="cm-new-category-heading">建立新的書籍類別</div><div class="cm-new-category-fields"><label for="cm-book-new-category-name">類別名稱<input id="cm-book-new-category-name" maxlength="40" placeholder="例如：教育、小說、心理"></label><label for="cm-book-new-category-color">挑選書背顏色<input id="cm-book-new-category-color" type="color" value="#087FAE" aria-label="選擇新類別書背顏色"></label></div><div id="cm-book-color-presets" class="cm-book-color-presets" role="group" aria-label="推薦類別顏色"></div></div></div><div class="cm-book-preview-wrap"><div class="cm-book-preview-label">書背預覽</div><div class="cm-book-preview" id="cm-book-preview-spine"><span id="cm-book-preview-title">BOOK TITLE</span><small id="cm-book-preview-category">CATEGORY</small></div></div><div class="editor-actions"><button type="button" class="neutral-btn" data-close-modal>取消</button><button type="submit" class="primary-btn" id="cm-book-save">把它放上書架 ♡</button></div></form></div></section></div>
+<div class="overlay" id="cm-book-editor-overlay" hidden><section class="modal modal-small cm-book-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-editor-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">LITTLE BOOKS TO READ</div><h2 class="modal-title" id="cm-book-editor-title">新增想看的書</h2><p class="modal-description">寫下書名與類別，它就會站上你的海邊書架。</p></div><button class="modal-close" data-close-modal aria-label="關閉新增書籍視窗">✕</button></div></div><div class="modal-main"><form id="cm-book-form" class="simple-form"><input type="hidden" id="cm-book-id"><div class="field-grid"><div class="field wide"><label for="cm-book-title">書名 *</label><input id="cm-book-title" maxlength="120" required placeholder="例如：原子習慣"></div><div class="field wide"><label for="cm-book-category">書籍類別</label><div class="cm-category-select-row"><span id="cm-category-selected-dot" class="cm-category-selected-dot" aria-hidden="true"></span><select id="cm-book-category"><option value="">未分類</option><option value="__new__">＋ 新增類別並選顏色…</option></select></div><p class="cm-category-help">同一個類別會使用相同書背顏色，並同步到所有裝置。</p></div><div id="cm-book-new-category" class="field wide cm-book-new-category" hidden><div class="cm-new-category-heading">建立新的書籍類別</div><div class="cm-new-category-fields"><label for="cm-book-new-category-name">類別名稱<input id="cm-book-new-category-name" maxlength="40" placeholder="例如：教育、小說、心理"></label><label for="cm-book-new-category-color">挑選書背顏色<input id="cm-book-new-category-color" type="color" value="#087FAE" aria-label="選擇新類別書背顏色"></label></div><div id="cm-book-color-presets" class="cm-book-color-presets" role="group" aria-label="推薦類別顏色"></div></div></div><div class="field-grid cm-book-optional-fields"><div class="field wide"><label for="cm-book-author">作者（選填）</label><input id="cm-book-author" maxlength="160" placeholder="例如：James Clear，可留空"></div><div class="field wide"><label for="cm-book-publisher">出版社（選填）</label><input id="cm-book-publisher" maxlength="160" placeholder="例如：方智，可留空"></div></div><p class="cm-book-optional-hint">作者與出版社不會顯示在書背，點開書本才能看到。</p><div class="cm-book-preview-wrap"><div class="cm-book-preview-label">書背預覽</div><div class="cm-book-preview" id="cm-book-preview-spine"><span id="cm-book-preview-title">BOOK TITLE</span><small id="cm-book-preview-category">CATEGORY</small></div></div><div class="editor-actions"><button type="button" class="neutral-btn" data-close-modal>取消</button><button type="submit" class="primary-btn" id="cm-book-save">把它放上書架 ♡</button></div></form></div></section></div>
 
-<div class="overlay" id="cm-book-view-overlay" hidden><section class="modal cm-book-view-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-view-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">BOOKSHELF · CASA MARINA</div><h2 class="modal-title" id="cm-book-view-title">書本內容</h2><p class="modal-description" id="cm-book-view-meta">把想讀的故事，先留在這裡。</p></div><button class="modal-close" data-close-modal aria-label="關閉書本內容">✕</button></div></div><div class="modal-main"><div class="cm-book-view-layout"><div class="cm-book-view-art"><div class="cm-book-spine-large" id="cm-book-view-spine"><div class="cm-book-spine-text" id="cm-book-view-spine-text">BOOK</div><div class="cm-book-spine-category" id="cm-book-view-spine-category">類別</div></div></div><div class="cm-book-view-copy"><div class="cm-book-detail-label" id="cm-book-view-category">未分類</div><p class="cm-book-view-text" id="cm-book-view-text"></p><div class="cm-book-view-dates" id="cm-book-view-dates"></div><div class="cm-book-detail-actions"><button type="button" class="primary-btn" id="cm-book-view-finish">✓ 收進已讀收藏</button><button type="button" class="primary-btn" id="cm-book-view-restore" hidden>↺ 放回待看書架</button><button type="button" class="neutral-btn" id="cm-book-view-edit">編輯書本</button><button type="button" class="neutral-btn" id="cm-book-view-delete">移除這本書</button></div></div></div></div></section></div>
+<div class="overlay" id="cm-book-view-overlay" hidden><section class="modal cm-book-view-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-view-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">BOOKSHELF · CASA MARINA</div><h2 class="modal-title" id="cm-book-view-title">書本內容</h2><p class="modal-description" id="cm-book-view-meta">把想讀的故事，先留在這裡。</p></div><button class="modal-close" data-close-modal aria-label="關閉書本內容">✕</button></div></div><div class="modal-main"><div class="cm-book-view-layout"><div class="cm-book-view-art"><div class="cm-book-spine-large" id="cm-book-view-spine"><div class="cm-book-spine-text" id="cm-book-view-spine-text">BOOK</div><div class="cm-book-spine-category" id="cm-book-view-spine-category">類別</div></div></div><div class="cm-book-view-copy"><div class="cm-book-detail-label" id="cm-book-view-category">未分類</div><p class="cm-book-view-text" id="cm-book-view-text"></p><div class="cm-book-metadata" id="cm-book-view-metadata" hidden><div id="cm-book-view-author-row" hidden><span>作者</span><strong id="cm-book-view-author"></strong></div><div id="cm-book-view-publisher-row" hidden><span>出版社</span><strong id="cm-book-view-publisher"></strong></div></div><div class="cm-book-view-dates" id="cm-book-view-dates"></div><div class="cm-book-detail-actions"><button type="button" class="primary-btn" id="cm-book-view-finish">✓ 收進已讀收藏</button><button type="button" class="primary-btn" id="cm-book-view-restore" hidden>↺ 放回待看書架</button><button type="button" class="neutral-btn" id="cm-book-view-edit">編輯書本</button><button type="button" class="neutral-btn" id="cm-book-view-delete">移除這本書</button></div></div></div></div></section></div>
 
 <div class="overlay" id="cm-book-archive-overlay" hidden><section class="modal cm-book-archive-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-archive-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">BOOK ARCHIVE · LITTLE LIBRARY</div><h2 class="modal-title" id="cm-book-archive-title">已讀收藏 📚</h2><p class="modal-description">這裡收藏你已經讀完的書，也收藏你走過的閱讀時光。</p></div><button class="modal-close" data-close-modal aria-label="關閉已讀收藏視窗">✕</button></div></div><div class="modal-main"><div class="cm-book-archive-head"><div class="cm-book-archive-summary" id="cm-book-archive-summary">0 本已完成</div><label class="cm-book-archive-filter">類別<select id="cm-book-archive-category"><option value="all">全部類別</option></select></label></div><div id="cm-book-archive-list" class="cm-book-archive-grid" aria-live="polite"></div></div></section></div>
 
@@ -2069,7 +2116,7 @@ function bookItems(){return bookRows.filter(x=>x&&!x.deletedAt)}
 function bookComparable(x){
  if(!x)return '';
  return JSON.stringify([String(x.title||''),String(x.category||''),Number(x.createdAt)||0,
-   x.completed===true||String(x.completed).toLowerCase()==='true',String(x.completedDate||''),!!x.deletedAt]);
+   x.completed===true||String(x.completed).toLowerCase()==='true',String(x.completedDate||''),String(x.author||''),String(x.publisher||''),!!x.deletedAt]);
 }
 function bookSyncStatus(){
  const el=$('#cm-book-sync-status');if(!el)return;
@@ -2189,10 +2236,23 @@ function bookPalette(x,index=0){
  const color=saved?.color||bookCategoryFallbackColor(category);
  return {main:color,dark:bookCategoryShade(color,.78),ink:bookInk(color),height:16};
 }
+function bookSpineSizing(title){
+ // Chinese glyphs take about one square em; Latin letters take less.
+ const text=String(title||'未命名').trim();
+ let units=0;
+ for(const ch of text){
+   if(/\s/.test(ch))units+=0.42;
+   else if(/[\x00-\x7F]/.test(ch))units+=/[MW@#%]/.test(ch)?0.9:0.56;
+   else units+=1;
+ }
+ const size=units<=6?20:units<=9?18:units<=12?16:units<=16?14:units<=21?12:units<=28?11:units<=36?10:9;
+ const height=units<=12?170:units<=20?192:units<=30?216:238;
+ return {size,height};
+}
 function bookShelfMarkup(items){
  if(!items.length)return '<div class="cm-books-empty">書架現在還空空的。<br>按「＋ 新增想看的書」，把第一本書放上去吧 📚</div>';
  const groups=[];for(let i=0;i<items.length;i+=7)groups.push(items.slice(i,i+7));
- return groups.map((group,gi)=>`<div class="cm-bookshelf-row">${group.map((item,idx)=>{const p=bookPalette(item,gi*10+idx);return `<button type="button" class="cm-book-spine" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};--book-height:${p.height}px;--book-ink:${p.ink};color:${p.ink}" aria-label="查看書本：${esc(item.title||'未命名書本')}"><span class="cm-book-spine-title">${esc(item.title||'未命名')}</span><small class="cm-book-spine-category">${esc(item.category||'未分類')}</small></button>`}).join('')}</div>`).join('');
+ return groups.map((group,gi)=>`<div class="cm-bookshelf-row">${group.map((item,idx)=>{const p=bookPalette(item,gi*10+idx),fit=bookSpineSizing(item.title);return `<button type="button" class="cm-book-spine" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};--book-height:${p.height}px;--book-ink:${p.ink};--book-title-size:${fit.size}px;--book-dynamic-height:${fit.height}px;color:${p.ink}" title="${esc(item.title||'未命名書本')}" aria-label="查看書本：${esc(item.title||'未命名書本')}"><span class="cm-book-spine-title">${esc(item.title||'未命名')}</span><small class="cm-book-spine-category">${esc(item.category||'未分類')}</small></button>`}).join('')}</div>`).join('');
 }
 let currentBookId='';
 function renderBooks(){
@@ -2251,7 +2311,7 @@ function updateBookPreview(){
 }
 function openBookEditor(item){
  if(item){
-   $('#cm-book-id').value=item.id||'';$('#cm-book-title').value=item.title||'';
+   $('#cm-book-id').value=item.id||'';$('#cm-book-title').value=item.title||'';$('#cm-book-author').value=item.author||'';$('#cm-book-publisher').value=item.publisher||'';
    $('#cm-book-editor-title').textContent='編輯書架上的書';
    $('#cm-book-save').textContent='儲存修改';
  }else{$('#cm-book-form').reset();$('#cm-book-id').value='';$('#cm-book-editor-title').textContent='新增想看的書';$('#cm-book-save').textContent='把它放上書架 ♡'}
@@ -2274,6 +2334,10 @@ function openBookView(bookId){
  $('#cm-book-view-meta').textContent=(completed?'已完成閱讀':'還在等待翻開的那一天')+' · '+formatIdeaTime(book.createdAt);
  $('#cm-book-view-category').textContent=book.category||'未分類';
  $('#cm-book-view-text').textContent=book.title||'未命名書本';
+ const hasAuthor=!!String(book.author||'').trim(),hasPublisher=!!String(book.publisher||'').trim();
+ $('#cm-book-view-metadata').hidden=!(hasAuthor||hasPublisher);
+ $('#cm-book-view-author-row').hidden=!hasAuthor;$('#cm-book-view-publisher-row').hidden=!hasPublisher;
+ $('#cm-book-view-author').textContent=book.author||'';$('#cm-book-view-publisher').textContent=book.publisher||'';
  $('#cm-book-view-dates').innerHTML=`<div>加入書架：${esc(formatIdeaDate(book.createdAt))}</div>${completed?`<div>完成閱讀：${esc(book.completedDate||'未填日期')}</div>`:''}`;
  const spine=$('#cm-book-view-spine');if(spine){spine.style.background=`linear-gradient(180deg,${palette.main},${palette.dark})`;spine.style.color=palette.ink}
  $('#cm-book-view-spine-text').textContent=book.title||'BOOK';
@@ -2461,7 +2525,7 @@ $('#cm-book-form').addEventListener('submit',async e=>{
    if(duplicate){alert('「'+duplicate.name+'」類別已經存在，請直接從下拉選單選取。');saveBtn.disabled=false;return}
    if(!bookCategoryStage(category,$('#cm-book-new-category-color').value)){saveBtn.disabled=false;return}
  }
- const item={id:existing?.id||id(),title,category,createdAt:existing?.createdAt||Date.now(),deletedAt:'',completed:existing?.completed||false,completedDate:existing?.completedDate||''};
+ const item={id:existing?.id||id(),title,category,author:$('#cm-book-author').value.trim(),publisher:$('#cm-book-publisher').value.trim(),createdAt:existing?.createdAt||Date.now(),deletedAt:'',completed:existing?.completed||false,completedDate:existing?.completedDate||''};
  window.CasaModal?.close();
  try{
    if(bookStage(item)){resetBookForm();}
