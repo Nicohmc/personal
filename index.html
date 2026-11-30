@@ -877,6 +877,43 @@
  .casa-unified-layout #links-section{order:9}
  .casa-unified-layout #focus-section{order:10}
 }
+
+/* v10.9: finished inspiration display case — same Mediterranean bottle artwork. */
+#v9-ideas .cm-bottle-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#v9-ideas .cm-shelf-open{background:#e5f0ef!important;border-color:#a9c9d1!important;color:#2b647a!important}
+#v9-ideas .cm-shelf-open span{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;margin-left:4px;padding:0 4px;border-radius:999px;background:#2e7189;color:#fff;font-size:10px}
+.cm-shelf-dialog{width:min(970px,calc(100vw - 28px));max-height:94dvh}
+.cm-shelf-dialog>.modal{max-height:90dvh;background:#fffaf1}
+.cm-shelf-dialog .modal-header{background:linear-gradient(120deg,#ffe6ce 0%,#fff2df 44%,#d9eaf0 100%)}
+.cm-shelf-main{background:linear-gradient(180deg,#fffdf8 0%,#f8eee2 100%);min-height:190px}
+.cm-shelf-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 20px}
+.cm-shelf-toolbar label{font-size:12px;font-weight:750;color:#755662}
+.cm-shelf-toolbar select{max-width:100%;border:1px solid #d4bda9;border-radius:999px;padding:9px 32px 9px 12px;background:#fff8ed;color:#76545d;font:600 12px 'Noto Sans TC',Arial,sans-serif;cursor:pointer}
+.cm-shelf-total{margin-left:auto;color:#7d7871;font-size:12px}
+.cm-shelf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cm-shelf-card{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:20px 13px 16px;border-radius:18px;border:1px solid #e3d4c2;background:linear-gradient(155deg,#f2f7f4,#fff8ee);box-shadow:0 9px 22px #4e777714;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease;color:#6b5a5d;text-align:center}
+.cm-shelf-card:nth-child(4n+2){background:linear-gradient(155deg,#f9eaf0,#fff7e9)}
+.cm-shelf-card:nth-child(4n+3){background:linear-gradient(155deg,#eaf4fa,#fff9e9)}
+.cm-shelf-card:nth-child(4n+4){background:linear-gradient(155deg,#fff0dc,#f2f7f0)}
+.cm-shelf-card:hover,.cm-shelf-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 28px #5279822b;outline:2px solid #8cafbc;outline-offset:2px}
+.cm-shelf-card .cm-bottle-shape{transform:scale(.76);transform-origin:top center;width:128px;height:136px;margin-bottom:0}
+.cm-shelf-card .cm-shelf-badge{position:absolute;right:9px;top:10px;border-radius:999px;padding:5px 9px;background:#ecf5ed;color:#497b64;font-size:10px;font-weight:800}
+.cm-shelf-card strong{font-family:'Noto Serif TC',Georgia,serif;font-size:15px;line-height:1.5;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cm-shelf-card .cm-shelf-dates{display:block;color:#8d7b76;line-height:1.8;font-size:10px;margin-top:8px;text-align:center}
+.cm-shelf-card .cm-shelf-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;margin-top:8px;font-size:11px;color:#7c7774;max-width:100%;overflow-wrap:anywhere}
+.cm-shelf-empty{grid-column:1/-1;padding:28px 18px;background:#fff9ee;border:1px dashed #dac8b5;border-radius:18px;text-align:center;color:#8a6d6c;font-size:13px;line-height:1.8}
+.cm-shelf-hint{font-size:11px;color:#8c7777;margin-top:16px;line-height:1.7}
+.cm-bottle-finished-meta{background:#eaf3f0;border:1px solid #bed7d1;border-radius:13px;margin:13px 0 5px;padding:12px;color:#3f6d70}
+.cm-bottle-finished-meta strong{display:block;font-size:12px}
+.cm-bottle-finished-meta p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:13px;margin:6px 0 0}
+.cm-complete-dialog .modal-header{background:linear-gradient(110deg,#ffe8d4,#fff6e9 60%,#e5f1ef)}
+.cm-complete-dialog .field-grid{grid-template-columns:1fr}
+.cm-complete-dialog .field.wide{grid-column:1}
+.cm-complete-dialog #cm-completion-note{min-height:96px}
+.cm-complete-dialog #cm-completion-date{max-width:250px;background:#fff}
+.cm-date-helper{font-size:11px;line-height:1.6;color:#8e7671;margin-top:6px}
+@media(max-width:730px){.cm-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.cm-shelf-grid{grid-template-columns:1fr 1fr;gap:9px}.cm-shelf-card{padding:16px 7px 12px}.cm-shelf-card strong{font-size:12px}.cm-shelf-card .cm-shelf-dates{font-size:9px}.cm-shelf-toolbar label{width:100%}.cm-shelf-total{margin-left:0}#v9-ideas .cm-bottle-actions{justify-content:center}}
 </style>
 </head>
 <body>
@@ -945,7 +982,7 @@
     <div class="v9-controls"><span class="muted" id="v9-audio-source" role="status" aria-live="polite">點「單字發音」或「例句朗讀」，就能直接在便利貼聽英文。</span></div></section>
   <section class="v9-card v9-ideas" id="v9-ideas"><div class="overline">09 / LITTLE IDEAS</div><h2>靈感漂流瓶 💡</h2><p class="muted">平常只展示你已收藏的漂流瓶；想新增時，再打開表單慢慢寫下來。</p>
     <div id="v9-idea-list" class="cm-bottle-grid" aria-live="polite"></div>
-    <div class="cm-bottle-actions"><button id="v9-idea-open" class="cm-bottle-add" type="button" aria-haspopup="dialog">＋ 新增漂流瓶</button></div></section>
+    <div class="cm-bottle-actions"><button id="cm-shelf-open" class="cm-bottle-add cm-shelf-open" type="button" aria-haspopup="dialog">🏺 漂流瓶收藏室 <span id="cm-shelf-count">0</span></button><button id="v9-idea-open" class="cm-bottle-add" type="button" aria-haspopup="dialog">＋ 新增漂流瓶</button></div></section>
   <section class="v9-card v9-countdown" id="v9-countdowns"><div class="overline">10 / DAYS TO LOOK FORWARD TO</div><h2>Countdown to Happiness ♡</h2><p class="muted">每一個值得等待的日子，都有專屬的節慶色彩。</p>
     <div id="v9-count-list" class="cm-countdown-list" aria-live="polite"></div>
     <div class="cm-countdown-actions"><button id="v9-count-open" class="cm-count-add" type="button" aria-haspopup="dialog">＋ 新增倒數日</button></div>
@@ -1009,7 +1046,48 @@
   <dialog class="cm-idea-dialog" id="idea-view-overlay" aria-labelledby="idea-view-title">
     <section class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="idea-view-title">
       <div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">DRIFT BOTTLE · LITTLE IDEA</div><h2 class="modal-title" id="idea-view-title">漂流瓶內容</h2><p class="modal-description" id="idea-view-meta">有些小念頭，值得好好收藏。</p></div><button class="modal-close" data-close-modal aria-label="關閉漂流瓶內容">✕</button></div></div>
-      <div class="modal-main"><div class="cm-bottle-detail"><div class="cm-bottle-detail-art"><div class="cm-bottle-shape"><div class="cm-bottle-cork"></div><div class="cm-bottle-neck"></div><div class="cm-bottle-body"><div class="cm-bottle-note"><div id="idea-view-preview" class="cm-bottle-note-text"></div></div><div class="cm-bottle-gloss"></div></div></div></div><div class="cm-bottle-detail-copy"><div class="cm-bottle-detail-label" id="idea-view-category">隨手記錄</div><p id="idea-view-text" class="cm-bottle-detail-text"></p><div class="cm-bottle-detail-actions"><a id="idea-view-link" class="primary-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>↗ 前往連結</a><button type="button" class="neutral-btn" id="idea-view-todo">轉成待辦</button><button type="button" class="neutral-btn" id="idea-view-project" hidden>加入 My WEB x My World</button><button type="button" class="neutral-btn" id="idea-view-delete">移除漂流瓶</button></div></div></div></div>
+      <div class="modal-main"><div class="cm-bottle-detail"><div class="cm-bottle-detail-art"><div class="cm-bottle-shape"><div class="cm-bottle-cork"></div><div class="cm-bottle-neck"></div><div class="cm-bottle-body"><div class="cm-bottle-note"><div id="idea-view-preview" class="cm-bottle-note-text"></div></div><div class="cm-bottle-gloss"></div></div></div></div><div class="cm-bottle-detail-copy"><div class="cm-bottle-detail-label" id="idea-view-category">隨手記錄</div><p id="idea-view-text" class="cm-bottle-detail-text"></p><div id="idea-view-completion" class="cm-bottle-finished-meta" hidden><strong id="idea-view-finished-date"></strong><p id="idea-view-finished-note"></p></div><div class="cm-bottle-detail-actions"><a id="idea-view-link" class="primary-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>↗ 前往連結</a><button type="button" class="neutral-btn" id="idea-view-todo">轉成待辦</button><button type="button" class="primary-btn cm-send-to-shelf" id="idea-view-archive">🏺 放到收藏室</button><button type="button" class="primary-btn" id="idea-view-edit-completion" hidden>✎ 修改心得與日期</button><button type="button" class="neutral-btn" id="idea-view-restore" hidden>🌊 放回大海</button><button type="button" class="neutral-btn" id="idea-view-project" hidden>加入 My WEB x My World</button><button type="button" class="neutral-btn" id="idea-view-delete">移除漂流瓶</button></div></div></div></div>
+    </section>
+  </dialog>
+
+
+  <!-- v10.9: completed ideas display case, built on the existing Ideas data. -->
+  <dialog class="cm-idea-dialog cm-shelf-dialog" id="cm-shelf-dialog" aria-labelledby="cm-shelf-title">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="cm-shelf-title">
+      <div class="modal-header"><div class="modal-headline"><div>
+        <div class="modal-kicker">MEMORIES MADE · LITTLE DREAMS COME TRUE</div>
+        <h2 class="modal-title" id="cm-shelf-title">漂流瓶收藏室 🏺</h2>
+        <p class="modal-description">完成的靈感會來到這裡，變成值得回望的回憶。</p>
+      </div><button type="button" class="modal-close" data-close-modal aria-label="關閉收藏室">✕</button></div></div>
+      <div class="modal-main cm-shelf-main">
+        <div class="cm-shelf-toolbar"><label for="cm-shelf-month">依完成月份回顧</label>
+          <select id="cm-shelf-month" aria-label="篩選完成月份"><option value="all">所有月份</option></select>
+          <span class="cm-shelf-total" id="cm-shelf-summary" role="status">0 個已完成的靈感</span>
+        </div>
+        <div id="cm-shelf-list" class="cm-shelf-grid" aria-live="polite"></div>
+        <p class="cm-shelf-hint">點一下瓶子，可以查看原本的靈感、修改心得和日期，或把它放回大海。</p>
+      </div>
+    </section>
+  </dialog>
+  <dialog class="cm-idea-dialog cm-complete-dialog" id="cm-completion-dialog" aria-labelledby="cm-completion-title">
+    <section class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="cm-completion-title">
+      <div class="modal-header"><div class="modal-headline"><div>
+        <div class="modal-kicker">A DREAM TO KEEP · 珍藏完成的這一天</div>
+        <h2 class="modal-title" id="cm-completion-title">🏺 收進漂流瓶收藏室</h2>
+        <p class="modal-description">完成心得和日期都是選填，直接按「收進去」也可以。</p>
+      </div><button type="button" class="modal-close" data-close-modal aria-label="關閉完成紀錄視窗">✕</button></div></div>
+      <div class="modal-main">
+        <form id="cm-completion-form" class="simple-form">
+          <div class="field-grid">
+            <div class="field wide"><label for="cm-completion-note">完成心得（選填）</label>
+              <textarea id="cm-completion-note" maxlength="500" rows="4" placeholder="例如：已經去過了，很好玩！"></textarea></div>
+            <div class="field wide"><label for="cm-completion-date">完成日期（選填）</label>
+              <input id="cm-completion-date" type="date"><span class="cm-date-helper">預設今天，也能改成其他日期或清空。</span></div>
+          </div>
+          <div class="editor-actions"><button type="button" class="neutral-btn" data-close-modal>取消</button>
+            <button type="submit" class="primary-btn" id="cm-completion-submit">🏺 收進去</button></div>
+        </form>
+      </div>
     </section>
   </dialog>
 
@@ -1020,14 +1098,16 @@
     var addButton=document.getElementById('v9-idea-open');
     var addDialog=document.getElementById('idea-overlay');
     var detailDialog=document.getElementById('idea-view-overlay');
+    var shelfDialog=document.getElementById('cm-shelf-dialog');
+    var completionDialog=document.getElementById('cm-completion-dialog');
+    var dialogs=[addDialog,detailDialog,shelfDialog,completionDialog];
     var ideaForm=document.getElementById('v9-idea-form');
     function openDialog(dialog){
       if(!dialog)return;
-      if(addDialog.open&&dialog!==addDialog)addDialog.close();
-      if(detailDialog.open&&dialog!==detailDialog)detailDialog.close();
+      dialogs.forEach(function(other){if(other&&other!==dialog&&other.open)other.close();});
       if(!dialog.open){dialog.showModal();}
     }
-    function closeDialogs(){[addDialog,detailDialog].forEach(function(dialog){if(dialog&&dialog.open)dialog.close();});}
+    function closeDialogs(){dialogs.forEach(function(dialog){if(dialog&&dialog.open)dialog.close();});}
     addButton.addEventListener('click',function(event){
       event.preventDefault();
       // Open before invoking any networking or application state.
@@ -1036,7 +1116,7 @@
       var textarea=document.getElementById('v9-idea-text');
       if(textarea)textarea.focus();
     });
-    [addDialog,detailDialog].forEach(function(dialog){
+    dialogs.forEach(function(dialog){
       dialog.addEventListener('click',function(event){
         if(event.target.closest('[data-close-modal]')){
           event.preventDefault();event.stopImmediatePropagation();dialog.close();
@@ -1049,7 +1129,7 @@
         }
       });
     });
-    window.CasaIdeaDialog={openNew:function(){openDialog(addDialog);},openView:function(){openDialog(detailDialog);},close:closeDialogs};
+    window.CasaIdeaDialog={openNew:function(){openDialog(addDialog);},openView:function(){openDialog(detailDialog);},openShelf:function(){openDialog(shelfDialog);},openCompletion:function(){openDialog(completionDialog);},close:closeDialogs};
   })();
   </script>
 
@@ -1670,12 +1750,52 @@ function prefetchTodayPronunciations(){
  ids.map(id=>collection('Vocabulary').find(w=>String(w.id)===String(id))).filter(Boolean)
     .forEach(w=>prefetchDictionaryWord(w.word));
 }
-function renderIdeas(){const items=collection('Ideas').sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
+function ideaIsCompleted(x){return x.completed===true||String(x.completed).toLowerCase()==='true'}
+function ideaBottleMarkup(summary,hasLink){return `<div class="cm-bottle-shape"><div class="cm-bottle-cork"></div><div class="cm-bottle-neck"></div><div class="cm-bottle-body"><div class="cm-bottle-note"><div class="cm-bottle-note-text">${esc(summary)}</div></div><div class="cm-bottle-gloss"></div></div>${hasLink?'<span class="cm-bottle-linkflag" aria-hidden="true">↗</span>':''}</div>`}
+function formatIdeaDate(ts){const d=new Date(Number(ts));return Number.isNaN(d.getTime())?'日期未記錄':d.toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'})}
+function renderIdeas(){
+ const items=collection('Ideas').filter(x=>!ideaIsCompleted(x)).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
  $('#v9-idea-list').innerHTML=items.length?items.slice(0,12).map(x=>{const summary=String(x.text||'').replace(/\s+/g,' ').trim();
-  return `<button type="button" class="cm-bottle-card" data-idea-open="${esc(x.id)}" aria-label="打開漂流瓶：${esc(summary.slice(0,30)||'未命名')}？"><div class="cm-bottle-shape"><div class="cm-bottle-cork"></div><div class="cm-bottle-neck"></div><div class="cm-bottle-body"><div class="cm-bottle-note"><div class="cm-bottle-note-text">${esc(summary)}</div></div><div class="cm-bottle-gloss"></div></div>${x.url?'<span class="cm-bottle-linkflag" aria-hidden="true">↗</span>':''}</div><div class="cm-bottle-caption"><strong>${esc(summary.slice(0,30)||(x.category||'漂流瓶'))}</strong><span>${esc(x.category||'隨手記錄')}${x.url?' · 有連結':''}</span></div></button>`
- }).join(''):'<div class="cm-bottle-empty">漂流瓶還是空的。等你把第一個喜歡的想法收進來。🫙</div>'}
+  return `<button type="button" class="cm-bottle-card" data-idea-open="${esc(x.id)}" aria-label="打開漂流瓶：${esc(summary.slice(0,30)||'未命名')}">${ideaBottleMarkup(summary,!!x.url)}<div class="cm-bottle-caption"><strong>${esc(summary.slice(0,30)||(x.category||'漂流瓶'))}</strong><span>${esc(x.category||'隨手記錄')}${x.url?' · 有連結':''}</span></div></button>`
+ }).join(''):'<div class="cm-bottle-empty">大海暫時沒有等待完成的漂流瓶。你可以新增靈感，或到收藏室回顧完成的心願。🫙</div>';
+}
+function renderIdeaShelf(){
+ const items=collection('Ideas').filter(ideaIsCompleted);
+ const month=$('#cm-shelf-month');const previous=month.value||'all';
+ const months=[...new Set(items.map(x=>String(x.completedDate||'').slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
+ const hasUndated=items.some(x=>!x.completedDate);
+ month.innerHTML='<option value="all">所有月份</option>'+months.map(m=>`<option value="${esc(m)}">${esc(m.replace('-', ' 年 '))} 月</option>`).join('')+(hasUndated?'<option value="undated">未填完成日期</option>':'');
+ month.value=(previous==='all'||months.includes(previous)||(previous==='undated'&&hasUndated))?previous:'all';
+ $('#cm-shelf-count').textContent=String(items.length);
+ const selected=month.value;
+ const filtered=items.filter(x=>selected==='all'||(selected==='undated'?!x.completedDate:String(x.completedDate||'').slice(0,7)===selected))
+  .sort((a,b)=>String(b.completedDate||'').localeCompare(String(a.completedDate||''))||Number(b.createdAt)-Number(a.createdAt));
+ $('#cm-shelf-summary').textContent=`${filtered.length} 個已完成的靈感`;
+ $('#cm-shelf-list').innerHTML=filtered.length?filtered.map(x=>{
+   const summary=String(x.text||'').replace(/\s+/g,' ').trim();
+   const note=String(x.completionNote||'').trim();
+   return `<button type="button" class="cm-shelf-card" data-shelf-view="${esc(x.id)}" aria-label="查看已完成的漂流瓶：${esc(summary.slice(0,35))}"><span class="cm-shelf-badge">✓ 已珍藏</span>${ideaBottleMarkup(summary,!!x.url)}<strong>${esc(summary||'一個完成的靈感')}</strong><span class="cm-shelf-dates">建立：${esc(formatIdeaDate(x.createdAt))}<br>完成：${esc(x.completedDate||'未填日期')}</span>${note?`<span class="cm-shelf-note">${esc(note)}</span>`:''}</button>`;
+ }).join(''):'<div class="cm-shelf-empty">這個月份還沒有完成的漂流瓶。<br>等你的第一個靈感實現，再把它收藏進來 ♡</div>';
+}
 function formatIdeaTime(ts){const n=Number(ts);if(!n)return '';const d=new Date(n);return Number.isNaN(d.getTime())?'':d.toLocaleString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}
-function openIdeaDetail(ideaId){const idea=collection('Ideas').find(x=>String(x.id)===String(ideaId));if(!idea)return;$('#idea-view-title').textContent=idea.category||'漂流瓶內容';$('#idea-view-meta').textContent=[idea.category||'隨手記錄',formatIdeaTime(idea.createdAt)].filter(Boolean).join(' · ');$('#idea-view-category').textContent=idea.category||'隨手記錄';$('#idea-view-text').textContent=idea.text||'';$('#idea-view-preview').textContent=idea.text||'';const link=$('#idea-view-link');if(idea.url){link.hidden=false;link.href=idea.url}else{link.hidden=true;link.removeAttribute('href')}const todoBtn=$('#idea-view-todo'),projectBtn=$('#idea-view-project'),delBtn=$('#idea-view-delete');todoBtn.dataset.ideaTodo=idea.id;projectBtn.dataset.ideaProject=idea.id;projectBtn.hidden=!idea.url;delBtn.dataset.extraDel='Ideas|'+idea.id;window.CasaIdeaDialog.openView()}
+function openIdeaDetail(ideaId){
+ const idea=collection('Ideas').find(x=>String(x.id)===String(ideaId));if(!idea)return;
+ const completed=ideaIsCompleted(idea);
+ $('#idea-view-title').textContent=completed?'收藏的漂流瓶 ♡':(idea.category||'漂流瓶內容');
+ $('#idea-view-meta').textContent=[idea.category||'隨手記錄',formatIdeaTime(idea.createdAt)].filter(Boolean).join(' · ');
+ $('#idea-view-category').textContent=idea.category||'隨手記錄';
+ $('#idea-view-text').textContent=idea.text||'';
+ $('#idea-view-preview').textContent=idea.text||'';
+ const link=$('#idea-view-link');if(idea.url){link.hidden=false;link.href=idea.url}else{link.hidden=true;link.removeAttribute('href')}
+ const todoBtn=$('#idea-view-todo'),projectBtn=$('#idea-view-project'),delBtn=$('#idea-view-delete');
+ todoBtn.dataset.ideaTodo=idea.id;projectBtn.dataset.ideaProject=idea.id;projectBtn.hidden=!idea.url;delBtn.dataset.extraDel='Ideas|'+idea.id;
+ $('#idea-view-archive').hidden=completed;$('#idea-view-edit-completion').hidden=!completed;$('#idea-view-restore').hidden=!completed;
+ for(const key of ['archive','edit-completion','restore'])$('#idea-view-'+key).dataset.ideaId=idea.id;
+ $('#idea-view-completion').hidden=!completed;
+ $('#idea-view-finished-date').textContent='✓ 完成日期：'+(idea.completedDate||'未填寫');
+ $('#idea-view-finished-note').textContent=String(idea.completionNote||'').trim()||'還沒有填寫完成心得，也是一份美好的回憶。';
+ window.CasaIdeaDialog.openView();
+}
 function daysUntil(date,yearly){if(!/^\d{4}-\d\d-\d\d$/.test(date))return null;const base=new Date(today()+'T12:00:00+08:00');let d=new Date(date+'T12:00:00+08:00');if(Number.isNaN(d.getTime()))return null;if(yearly){d.setFullYear(base.getFullYear());if(d<base)d.setFullYear(base.getFullYear()+1)}return Math.round((d.getTime()-base.getTime())/86400000)}
 const CASA_THEMES={
  summer:{name:'夏日',bg:'#329FC9',top:'#F7CE5F',ink:'#275C80',soft:'#FFF8E5',icon:'🍋'},
@@ -1722,7 +1842,7 @@ function renderQuote(){
  const pair=pool[((quoteOffset%pool.length)+pool.length)%pool.length];
  $('#v9-quote-line').textContent=pair[0];$('#v9-quote-en').textContent=pair[1];
 }
-function render(){renderWords();prefetchTodayPronunciations();renderIdeas();renderCountdown();renderHabits();renderQuote()}
+function render(){renderWords();prefetchTodayPronunciations();renderIdeas();renderIdeaShelf();renderCountdown();renderHabits();renderQuote()}
 $('#v9-words-list').onclick=async e=>{
  const audioButton=e.target.closest('[data-word-audio],[data-example-audio]');
  if(audioButton){const isExample=audioButton.hasAttribute('data-example-audio');const audioId=isExample?audioButton.dataset.exampleAudio:audioButton.dataset.wordAudio;const audioWord=collection('Vocabulary').find(w=>String(w.id)===String(audioId));if(audioWord)speakVocabulary(isExample?audioWord.example:audioWord.word,isExample?'example':'word');return}
@@ -1734,6 +1854,51 @@ $('#v9-words-list').onclick=async e=>{
 };
 $('#v9-idea-list').addEventListener('click',e=>{const b=e.target.closest('[data-idea-open]');if(!b)return;openIdeaDetail(b.dataset.ideaOpen)});
 $('#idea-view-overlay').addEventListener('click',async e=>{const b=e.target.closest('[data-idea-todo],[data-idea-project],[data-extra-del]');if(!b)return;if(b.dataset.extraDel){if(!confirm('確定移除這個漂流瓶嗎？'))return;const ok=await write('Ideas',{id:b.dataset.extraDel.split('|')[1]},'delete');if(ok)window.CasaIdeaDialog.close();return}const idea=collection('Ideas').find(x=>String(x.id)===String(b.dataset.ideaTodo||b.dataset.ideaProject));if(!idea)return;try{if(b.dataset.ideaTodo)window.CasaCore?.addTodo?.(idea.text);else window.CasaCore?.addProject?.((idea.text||'').slice(0,70),idea.url,idea.category||'靈感漂流瓶');status('已加入原本的待辦／作品，正在自動同步')}catch(err){status(err.message,true)}});
+// Completed-inspiration display case and archival editor.
+let completionEditorIdeaId=null;
+function openIdeaCompletion(idea){
+ completionEditorIdeaId=String(idea.id);
+ const isEdit=ideaIsCompleted(idea);
+ $('#cm-completion-form').reset();
+ $('#cm-completion-title').textContent=isEdit?'✎ 修改完成紀錄':'🏺 收進漂流瓶收藏室';
+ $('#cm-completion-note').value=isEdit?String(idea.completionNote||''):'';
+ $('#cm-completion-date').value=isEdit?String(idea.completedDate||''):today();
+ $('#cm-completion-submit').textContent=isEdit?'儲存修改':'🏺 收進去';
+ window.CasaIdeaDialog.openCompletion();
+ $('#cm-completion-note').focus();
+}
+$('#cm-shelf-open').addEventListener('click',()=>{renderIdeaShelf();window.CasaIdeaDialog.openShelf()});
+$('#cm-shelf-month').addEventListener('change',renderIdeaShelf);
+$('#cm-shelf-list').addEventListener('click',e=>{
+ const card=e.target.closest('[data-shelf-view]');if(card)openIdeaDetail(card.dataset.shelfView);
+});
+$('#idea-view-overlay').addEventListener('click',async e=>{
+ const b=e.target.closest('#idea-view-archive,#idea-view-edit-completion,#idea-view-restore');if(!b)return;
+ const idea=collection('Ideas').find(x=>String(x.id)===String(b.dataset.ideaId));if(!idea)return;
+ if(b.id==='idea-view-restore'){
+  if(!confirm('要把這個漂流瓶放回大海，繼續等待它完成嗎？'))return;
+  window.CasaIdeaDialog.openShelf();
+  const ok=await write('Ideas',{id:idea.id,completed:false,completedDate:'',completionNote:''});
+  if(ok)status('已放回大海，漂流瓶重新出現在靈感清單。');
+ }else openIdeaCompletion(idea);
+});
+$('#cm-completion-form').addEventListener('submit',async e=>{
+ e.preventDefault();const idea=collection('Ideas').find(x=>String(x.id)===completionEditorIdeaId);if(!idea)return;
+ const note=$('#cm-completion-note').value.slice(0,500),completedDate=$('#cm-completion-date').value;
+ const btn=$('#cm-completion-submit');if(btn.disabled)return;
+ btn.disabled=true;
+ // Keep the UI responsive while GAS verifies the saved row.
+ window.CasaIdeaDialog.openShelf();
+ let ok=false;
+ try{ok=await write('Ideas',{id:idea.id,completed:true,completedDate,completionNote:note})}
+ finally{btn.disabled=false}
+ if(!ok){
+  // Reopen with user's unsaved input intact, rather than silently losing it.
+  $('#cm-completion-note').value=note;$('#cm-completion-date').value=completedDate;
+  window.CasaIdeaDialog.openCompletion();
+  status('收藏尚未寫入試算表，已保留心得與日期，請檢查連線後重試。',true);
+ }
+});
 $('#v9-idea-form').addEventListener('submit',async e=>{
  e.preventDefault();const form=e.currentTarget;
  const text=$('#v9-idea-text').value.trim();if(!text)return;
