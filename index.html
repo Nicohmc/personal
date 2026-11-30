@@ -958,13 +958,120 @@
 .cm-book-archive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
 .cm-book-archive-card{display:grid;gap:10px;justify-items:center;text-align:center;padding:18px 16px;border-radius:24px;border:1px solid rgba(184,153,126,.26);background:linear-gradient(180deg,#fffefb,#f8f0e5);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
 .cm-book-archive-card:hover,.cm-book-archive-card:focus-visible{transform:translateY(-4px);box-shadow:0 14px 24px rgba(94,80,70,.12)}
-.cm-book-archive-card .cm-book-mini{display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:72px;height:148px;padding:10px 8px;border-radius:16px 16px 8px 8px;background:linear-gradient(180deg,var(--book-main,#d39a9a),var(--book-dark,#a76c74));color:#fff;box-shadow:inset -8px 0 0 rgba(255,255,255,.12),0 12px 24px rgba(83,74,61,.14)}
+.cm-book-archive-card .cm-book-mini{display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:72px;height:148px;padding:10px 8px;border-radius:16px 16px 8px 8px;background:linear-gradient(180deg,var(--book-main,#d39a9a),var(--book-dark,#a76c74));color:var(--book-ink,#fff);box-shadow:inset -8px 0 0 rgba(255,255,255,.12),0 12px 24px rgba(83,74,61,.14)}
 .cm-book-mini .cm-book-spine-title{font-size:.92rem}.cm-book-mini .cm-book-spine-category{font-size:.62rem}
 .cm-book-archive-card strong{font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;color:#6d5160}
 .cm-book-archive-card span{color:#7d7066;font-size:.92rem;line-height:1.5}
 .cm-book-archive-empty{display:grid;place-items:center;min-height:180px;border-radius:22px;border:1px dashed rgba(143,111,87,.35);background:rgba(255,255,255,.45);text-align:center;padding:20px;color:#7a6659}
 @media (max-width: 860px){.cm-book-view-layout{grid-template-columns:1fr;justify-items:center;text-align:center}.cm-book-detail-actions{justify-content:center}.cm-book-view-dates{justify-items:center}}
 @media (max-width: 640px){.cm-bookshelf{padding:12px}.cm-bookshelf-row{gap:8px;padding:8px 12px 16px}.cm-book-spine{width:48px}.cm-book-action{width:100%;justify-content:center}.cm-book-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-book-view-text{font-size:1.8rem}}
+
+
+.cm-book-sync-status{margin:12px 2px 0;color:#577b7c;font-size:.87rem;line-height:1.6}
+.cm-book-sync-status.is-pending{color:#946543}
+.cm-book-sync-status.is-error{color:#a4514f}
+.cm-book-action.retry{background:transparent;color:#507d82;border:1px solid rgba(82,126,135,.3);box-shadow:none;padding:12px 16px}
+.cm-book-sync-status a{color:inherit;text-decoration:underline}
+
+
+/* v11.2: Correct specificity. The generic `.v9-card button` rule previously
+   replaced the book spines' coloured backgrounds with cream, hiding white titles. */
+#cm-books .cm-book-spine {
+  display:flex;
+  width:clamp(52px,5.2vw,68px);
+  min-width:52px;
+  height:calc(138px + var(--book-height, 18px));
+  padding:18px 9px 12px;
+  border:1px solid rgba(30,55,63,.22);
+  border-bottom:3px solid rgba(32,53,64,.28);
+  border-radius:11px 13px 6px 6px;
+  background:linear-gradient(105deg,rgba(0,0,0,.14),transparent 25%,rgba(255,255,255,.12) 62%,rgba(0,0,0,.14)),linear-gradient(180deg,var(--book-main,#43869f),var(--book-dark,#245b72));
+  color:var(--book-ink,#ffffff);
+  font-size:14px;
+  line-height:1.22;
+  font-weight:750;
+  box-shadow:inset 4px 0 2px rgba(255,255,255,.16),inset -5px 0 5px rgba(0,0,0,.12),2px 8px 10px rgba(78,57,43,.23);
+  opacity:1;
+}
+#cm-books .cm-book-spine:hover,#cm-books .cm-book-spine:focus-visible{
+  background:linear-gradient(105deg,rgba(0,0,0,.11),transparent 30%,rgba(255,255,255,.18) 65%,rgba(0,0,0,.12)),linear-gradient(180deg,var(--book-main,#43869f),var(--book-dark,#245b72));
+  filter:brightness(1.04);
+  transform:translateY(-5px);
+}
+#cm-books .cm-book-spine-title {
+  color:inherit;
+  font-family:"Noto Serif TC","Songti TC",Georgia,serif;
+  font-size:clamp(14px,1.28vw,17px);
+  font-weight:800;
+  line-height:1.15;
+  text-shadow:0 1px 2px rgba(0,0,0,.27);
+  text-overflow:ellipsis;
+  overflow:hidden;
+  max-height:125px;
+  white-space:nowrap;
+  display:block;
+}
+#cm-books .cm-book-spine-category {
+  color:inherit;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.08em;
+  opacity:.92;
+  text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+#cm-books .cm-bookshelf-row {
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scrollbar-width:thin;
+  min-height:210px;
+  padding:10px 13px 23px;
+  gap:9px;
+  background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(241,218,197,.25));
+}
+#cm-books .cm-book-action {
+  border:1px solid #245f79;
+  background:#276b87;
+  color:#fff;
+  border-radius:999px;
+  font-size:13px;
+  padding:12px 17px;
+}
+#cm-books .cm-book-action.ghost {
+  border:1px solid #c99d89;
+  background:#fff4e8;
+  color:#875a53;
+}
+#cm-books .cm-book-action.retry {
+  border:1px solid #adc9c9;
+  background:#eff6f3;
+  color:#426d76;
+}
+#cm-books .cm-bookshelf-scene { background:linear-gradient(180deg,#f8f0e5,#ecdbc8); }
+#cm-books .cm-bookshelf-row::after {background:linear-gradient(180deg,#a87042,#84552f);}
+@media(max-width:640px){
+  #cm-books .cm-book-spine{width:54px;min-width:54px;padding:16px 7px 11px;height:calc(132px + var(--book-height,18px))}
+  #cm-books .cm-book-spine-title{font-size:14px;max-height:115px}
+}
+
+
+/* v11.3 category-based book spine colors and creator */
+.cm-category-select-row{display:flex;gap:11px;align-items:center;border:1px solid #d6bca5;background:#fffdf8;border-radius:14px;padding:5px 11px;min-height:48px}
+.cm-category-selected-dot{width:22px;height:22px;flex:0 0 22px;border-radius:6px;background:#087fae;box-shadow:inset -3px -3px 0 rgba(0,0,0,.13);border:1px solid rgba(45,48,58,.13)}
+.cm-category-select-row select{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#5f5760;font:inherit;padding:8px 1px;cursor:pointer}
+.cm-category-help{color:#8c8277;font-size:12px;margin:6px 2px 0;line-height:1.6}
+.cm-book-new-category{background:#fff5e7;border:1px dashed #d8ab91;border-radius:17px;padding:15px !important;margin:2px 0 4px}
+.cm-new-category-heading{font-size:14px;font-weight:750;color:#81565d;margin-bottom:12px}
+.cm-new-category-fields{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:end}
+.cm-new-category-fields label{display:grid;gap:7px;font-weight:650;color:#6b5e5e;font-size:13px}
+.cm-new-category-fields input[type="text"],.cm-new-category-fields input:not([type]){width:100%}
+.cm-new-category-fields input[type="color"]{width:72px;height:45px;cursor:pointer;padding:4px;border:1px solid #d6bca5;border-radius:12px;background:#fff}
+.cm-book-color-presets{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.cm-book-color-preset{width:35px;height:35px;border:2px solid #fff;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px #c6bcb2,0 3px 7px rgba(51,39,34,.12)}
+.cm-book-color-preset[aria-pressed="true"]{outline:3px solid #4f8390;outline-offset:2px}
+.cm-book-preview{color:#fff}
+.cm-book-archive-card .cm-book-mini{color:var(--book-ink,#fff)}
+.cm-book-archive-card .cm-book-mini .cm-book-spine-title,.cm-book-archive-card .cm-book-mini .cm-book-spine-category{color:var(--book-ink,#fff) !important;opacity:1;text-shadow:0 1px 3px rgba(0,0,0,.27)}
+@media(max-width:480px){.cm-new-category-fields{grid-template-columns:minmax(0,1fr) 75px}}
 
 </style>
 </head>
@@ -1043,7 +1150,7 @@
       <form id="v9-count-form" class="v9-form"><label for="v9-count-title">日子的名稱</label><input id="v9-count-title" placeholder="例如：海邊小旅行" required maxlength="100"><label for="v9-count-date">日期</label><div class="v9-fields"><input id="v9-count-date" type="date" required><label class="muted cm-count-yearly"><input id="v9-count-yearly" type="checkbox"> 每年重複</label></div><label class="cm-theme-label">選一個喜歡的節慶／季節配色</label><div id="v9-theme-picker" class="cm-theme-picker" role="group" aria-label="倒數日配色選擇"></div><input type="hidden" id="v9-count-theme" value="summer"><div class="cm-count-edit-actions"><button type="button" id="v9-count-delete-edit" class="cm-delete-in-editor" hidden>刪除這個倒數日</button><button type="submit" id="v9-count-save">儲存這個期待的日子 ♡</button></div></form>
     </dialog></section>
 
-  <section class="v9-card cm-books-card" id="cm-books" aria-label="待看書架"><div class="overline">13 / LITTLE BOOKS TO READ</div><h2>待看書架 📚</h2><p class="muted">把想看的書輕輕放上書架；看完之後，再收進已讀收藏。</p><div class="cm-bookshelf-scene"><div class="cm-bookshelf-art" aria-hidden="true"><span class="cm-bookshelf-sun"></span><span class="cm-bookshelf-leaf leaf-a"></span><span class="cm-bookshelf-leaf leaf-b"></span></div><div id="cm-bookshelf" class="cm-bookshelf" aria-live="polite"></div></div><div class="cm-book-actions"><button id="cm-book-archive-open" class="cm-book-action ghost" type="button" aria-haspopup="dialog">📚 已讀收藏 <span id="cm-book-finished-count">0</span></button><button id="cm-book-open" class="cm-book-action" type="button" aria-haspopup="dialog">＋ 新增想看的書</button></div></section>
+  <section class="v9-card cm-books-card" id="cm-books" aria-label="待看書架"><div class="overline">13 / LITTLE BOOKS TO READ</div><h2>待看書架 📚</h2><p class="muted">把想看的書輕輕放上書架；看完之後，再收進已讀收藏。</p><div class="cm-bookshelf-scene"><div class="cm-bookshelf-art" aria-hidden="true"><span class="cm-bookshelf-sun"></span><span class="cm-bookshelf-leaf leaf-a"></span><span class="cm-bookshelf-leaf leaf-b"></span></div><div id="cm-bookshelf" class="cm-bookshelf" aria-live="polite"></div></div><p id="cm-book-sync-status" class="cm-book-sync-status" role="status" aria-live="polite">書籍會先儲存在此裝置，並在連線後同步 Google 試算表。</p><p id="cm-book-category-sync-status" class="cm-book-sync-status" role="status" aria-live="polite"></p><div class="cm-book-actions"><button id="cm-book-archive-open" class="cm-book-action ghost" type="button" aria-haspopup="dialog">📚 已讀收藏 <span id="cm-book-finished-count">0</span></button><button id="cm-book-open" class="cm-book-action" type="button" aria-haspopup="dialog">＋ 新增想看的書</button><button id="cm-book-retry" class="cm-book-action retry" type="button">↻ 檢查同步</button></div></section>
 
   <section class="v9-card cm-money-card" id="cm-money-card" aria-label="我的待收款">
     <div class="overline">12 / LITTLE MONEY NOTES</div><h2>我的待收款 ♡</h2>
@@ -1071,7 +1178,7 @@
 
 <div class="v9-sync" id="v9-sync-state" role="status">新功能正連接試算表…</div>
 
-<div class="overlay" id="cm-book-editor-overlay" hidden><section class="modal modal-small cm-book-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-editor-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">LITTLE BOOKS TO READ</div><h2 class="modal-title" id="cm-book-editor-title">新增想看的書</h2><p class="modal-description">寫下書名與類別，它就會站上你的海邊書架。</p></div><button class="modal-close" data-close-modal aria-label="關閉新增書籍視窗">✕</button></div></div><div class="modal-main"><form id="cm-book-form" class="simple-form"><input type="hidden" id="cm-book-id"><div class="field-grid"><div class="field wide"><label for="cm-book-title">書名 *</label><input id="cm-book-title" maxlength="120" required placeholder="例如：原子習慣"></div><div class="field"><label for="cm-book-category">類別</label><input id="cm-book-category" maxlength="40" placeholder="例如：教學、心理、小說"></div></div><div class="cm-book-preview-wrap"><div class="cm-book-preview-label">書背預覽</div><div class="cm-book-preview" id="cm-book-preview-spine"><span id="cm-book-preview-title">BOOK TITLE</span><small id="cm-book-preview-category">CATEGORY</small></div></div><div class="editor-actions"><button type="button" class="neutral-btn" data-close-modal>取消</button><button type="submit" class="primary-btn" id="cm-book-save">把它放上書架 ♡</button></div></form></div></section></div>
+<div class="overlay" id="cm-book-editor-overlay" hidden><section class="modal modal-small cm-book-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-editor-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">LITTLE BOOKS TO READ</div><h2 class="modal-title" id="cm-book-editor-title">新增想看的書</h2><p class="modal-description">寫下書名與類別，它就會站上你的海邊書架。</p></div><button class="modal-close" data-close-modal aria-label="關閉新增書籍視窗">✕</button></div></div><div class="modal-main"><form id="cm-book-form" class="simple-form"><input type="hidden" id="cm-book-id"><div class="field-grid"><div class="field wide"><label for="cm-book-title">書名 *</label><input id="cm-book-title" maxlength="120" required placeholder="例如：原子習慣"></div><div class="field wide"><label for="cm-book-category">書籍類別</label><div class="cm-category-select-row"><span id="cm-category-selected-dot" class="cm-category-selected-dot" aria-hidden="true"></span><select id="cm-book-category"><option value="">未分類</option><option value="__new__">＋ 新增類別並選顏色…</option></select></div><p class="cm-category-help">同一個類別會使用相同書背顏色，並同步到所有裝置。</p></div><div id="cm-book-new-category" class="field wide cm-book-new-category" hidden><div class="cm-new-category-heading">建立新的書籍類別</div><div class="cm-new-category-fields"><label for="cm-book-new-category-name">類別名稱<input id="cm-book-new-category-name" maxlength="40" placeholder="例如：教育、小說、心理"></label><label for="cm-book-new-category-color">挑選書背顏色<input id="cm-book-new-category-color" type="color" value="#087FAE" aria-label="選擇新類別書背顏色"></label></div><div id="cm-book-color-presets" class="cm-book-color-presets" role="group" aria-label="推薦類別顏色"></div></div></div><div class="cm-book-preview-wrap"><div class="cm-book-preview-label">書背預覽</div><div class="cm-book-preview" id="cm-book-preview-spine"><span id="cm-book-preview-title">BOOK TITLE</span><small id="cm-book-preview-category">CATEGORY</small></div></div><div class="editor-actions"><button type="button" class="neutral-btn" data-close-modal>取消</button><button type="submit" class="primary-btn" id="cm-book-save">把它放上書架 ♡</button></div></form></div></section></div>
 
 <div class="overlay" id="cm-book-view-overlay" hidden><section class="modal cm-book-view-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-view-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">BOOKSHELF · CASA MARINA</div><h2 class="modal-title" id="cm-book-view-title">書本內容</h2><p class="modal-description" id="cm-book-view-meta">把想讀的故事，先留在這裡。</p></div><button class="modal-close" data-close-modal aria-label="關閉書本內容">✕</button></div></div><div class="modal-main"><div class="cm-book-view-layout"><div class="cm-book-view-art"><div class="cm-book-spine-large" id="cm-book-view-spine"><div class="cm-book-spine-text" id="cm-book-view-spine-text">BOOK</div><div class="cm-book-spine-category" id="cm-book-view-spine-category">類別</div></div></div><div class="cm-book-view-copy"><div class="cm-book-detail-label" id="cm-book-view-category">未分類</div><p class="cm-book-view-text" id="cm-book-view-text"></p><div class="cm-book-view-dates" id="cm-book-view-dates"></div><div class="cm-book-detail-actions"><button type="button" class="primary-btn" id="cm-book-view-finish">✓ 收進已讀收藏</button><button type="button" class="primary-btn" id="cm-book-view-restore" hidden>↺ 放回待看書架</button><button type="button" class="neutral-btn" id="cm-book-view-edit">編輯書本</button><button type="button" class="neutral-btn" id="cm-book-view-delete">移除這本書</button></div></div></div></div></section></div>
 
@@ -1627,6 +1734,8 @@ function jsonp(action){return new Promise((resolve,reject)=>{
 async function poll(){if(reading||busy||document.hidden)return;reading=true;
  try{
    const result=await jsonp('extrasRead');
+   bookCategoryAbsorbRemote(result?.collections?.BookCategories);
+   bookAbsorbRemote(result?.collections?.Books);
    if(busy)return; // do not replace an in-flight optimistic update
    const signature=JSON.stringify(result);
    if(signature!==extraSignature){extras=result;extraSignature=signature;render();rememberExtras()}
@@ -1838,36 +1947,263 @@ function renderIdeaShelf(){
  }).join(''):'<div class="cm-shelf-empty">這個月份還沒有完成的漂流瓶。<br>等你的第一個靈感實現，再把它收藏進來 ♡</div>';
 }
 
+
+// v11.1: Books are local-first. Never discard a book just because GAS is slow or
+// the editor is opened as file://. Pending changes are persisted until confirmed.
+const BOOKS_LOCAL_KEY='casa.mar.books.cache.v1';
+const BOOKS_QUEUE_KEY='casa.mar.books.queue.v1';
+function bookStored(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return v??fallback}catch(e){return fallback}}
+let bookRows=Array.isArray(bookStored(BOOKS_LOCAL_KEY,[]))?bookStored(BOOKS_LOCAL_KEY,[]):[];
+let bookQueue=Array.isArray(bookStored(BOOKS_QUEUE_KEY,[]))?bookStored(BOOKS_QUEUE_KEY,[]):[];
+bookRows=bookRows.filter(x=>x&&x.id);
+bookQueue=bookQueue.filter(x=>x&&x.id&&['upsert','delete'].includes(x.op));
+let bookRemote=new Map(),bookReady=false,bookSyncing=false,bookSyncError='',bookSequence=0;
+
+// Category colors live in BookCategories; unsynced creations stay on this device.
+const BOOK_CATEGORIES_LOCAL='casa.mar.book.categories.v1';
+const BOOK_CATEGORIES_QUEUE='casa.mar.book.categories.pending.v1';
+let bookCategoryRows=Array.isArray(bookStored(BOOK_CATEGORIES_LOCAL,[]))?bookStored(BOOK_CATEGORIES_LOCAL,[]):[];
+let bookCategoryQueue=Array.isArray(bookStored(BOOK_CATEGORIES_QUEUE,[]))?bookStored(BOOK_CATEGORIES_QUEUE,[]):[];
+bookCategoryRows=bookCategoryRows.filter(x=>x&&x.id&&x.name);
+bookCategoryQueue=bookCategoryQueue.filter(x=>x&&x.id&&x.item);
+let bookCategoryRemote=new Map(),bookCategoryReady=false,bookCategorySyncing=false,bookCategoryError='',bookCategorySequence=0;
+const bookCategoryKey=name=>String(name||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('zh-TW');
+function bookCategoryId(name){
+ const s=bookCategoryKey(name);let a=2166136261,b=0x7feb352d;
+ for(let i=0;i<s.length;i++){const n=s.charCodeAt(i);a=Math.imul(a^n,16777619)>>>0;b=Math.imul((b+n)^((b<<5)>>>0),0x45d9f3b)>>>0}
+ return 'bookcategory_'+a.toString(16)+'_'+b.toString(16);
+}
+function bookCategoryPersist(){
+ try{localStorage.setItem(BOOK_CATEGORIES_LOCAL,JSON.stringify(bookCategoryRows));localStorage.setItem(BOOK_CATEGORIES_QUEUE,JSON.stringify(bookCategoryQueue));return true}
+ catch(e){bookCategoryError='類別無法寫入本機儲存';bookCategorySyncStatus();return false}
+}
+function bookCategoryList(){
+ const items=new Map();
+ for(const b of bookItems()){
+   const name=String(b.category||'').trim();if(!name)continue;
+   const key=bookCategoryKey(name);
+   if(!items.has(key))items.set(key,{id:bookCategoryId(name),name,color:bookCategoryFallbackColor(name),legacy:true});
+ }
+ for(const x of bookCategoryRows){if(x.deletedAt)continue;items.set(bookCategoryKey(x.name),{...x,legacy:false})}
+ return [...items.values()].sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));
+}
+function bookCategoryFind(name){return bookCategoryList().find(x=>bookCategoryKey(x.name)===bookCategoryKey(name))}
+function bookCategoryFallbackColor(name){
+ let hash=0;for(const ch of bookCategoryKey(name))hash=(Math.imul(hash,31)+ch.charCodeAt(0))>>>0;
+ return ['#087FAE', '#00A7B5', '#FF7654', '#F1C348', '#20AB8E', '#5279E4', '#C86AC7', '#F4668F'][hash%8];
+}
+function bookCategoryValidColor(color){return /^#[0-9a-fA-F]{6}$/.test(String(color||''))}
+function bookCategoryShade(hex,multiplier){
+ const rgb=[1,3,5].map(n=>parseInt(hex.slice(n,n+2),16));
+ return '#'+rgb.map(v=>Math.min(255,Math.max(0,Math.round(v*multiplier))).toString(16).padStart(2,'0')).join('');
+}
+function bookCategorySyncStatus(){
+ const el=$('#cm-book-category-sync-status');if(!el)return;
+ el.classList.toggle('is-error',!!bookCategoryError);
+ el.classList.toggle('is-pending',bookCategoryQueue.length>0&&!bookCategoryError);
+ if(bookCategoryError)el.textContent='⚠ 類別顏色同步暫停：'+bookCategoryError+'（本機已保留）';
+ else if(bookCategoryQueue.length)el.textContent='◷ '+bookCategoryQueue.length+' 筆類別顏色等待同步';
+ else el.textContent='';
+}
+function bookCategoryAbsorbRemote(rows){
+ if(!Array.isArray(rows)){bookCategoryReady=false;bookCategoryError='GAS 尚未支援 BookCategories，請更新 Code.gs 與部署版本';bookCategorySyncStatus();return}
+ bookCategoryReady=true;bookCategoryError='';
+ bookCategoryRemote=new Map(rows.map(x=>[String(x.id),x]));
+ const pending=new Set(bookCategoryQueue.map(x=>String(x.id)));
+ bookCategoryRows=[...rows.filter(x=>!pending.has(String(x.id))),...bookCategoryRows.filter(x=>pending.has(String(x.id)))];
+ bookCategoryPersist();bookCategorySyncStatus();renderBooks();
+ if(bookCategoryQueue.length&&!bookCategorySyncing)void bookCategoryFlush();
+}
+function bookCategoryStage(name,color){
+ const key=bookCategoryKey(name);
+ const existing=bookCategoryRows.find(x=>bookCategoryKey(x.name)===key&&!x.deletedAt);
+ if(existing)return true;
+ const item={id:bookCategoryId(name),name:String(name).trim(),color,createdAt:Date.now(),deletedAt:''};
+ const current=bookCategoryRemote.get(item.id);
+ const previous=bookCategoryQueue.find(x=>x.id===item.id);
+ bookCategoryRows.push(item);
+ bookCategoryQueue=bookCategoryQueue.filter(x=>x.id!==item.id);
+ bookCategoryQueue.push({id:item.id,item,expectedVersion:previous?.expectedVersion||String(current?._version||''),revision:++bookCategorySequence});
+ const saved=bookCategoryPersist();renderBooks();bookCategorySyncStatus();
+ if(saved&&bookCategoryReady&&!bookCategorySyncing)void bookCategoryFlush();
+ return saved;
+}
+function bookCategoryComparable(x){return JSON.stringify([String(x?.name||''),String(x?.color||'').toLowerCase(),!!x?.deletedAt])}
+async function bookCategoryFlush(){
+ if(bookCategorySyncing||!bookCategoryReady||!bookCategoryQueue.length)return;
+ bookCategorySyncing=true;bookCategoryError='';bookCategorySyncStatus();
+ try{
+   while(bookCategoryQueue.length){
+     const job=bookCategoryQueue[0];
+     const data=(await jsonp('extrasRead')).collections?.BookCategories;
+     if(!Array.isArray(data))throw Error('GAS 尚未支援 BookCategories');
+     const current=data.find(x=>String(x.id)===job.id);
+     const version=String(current?._version||'');
+     const already=!!current&&bookCategoryComparable(current)===bookCategoryComparable(job.item);
+     if(!already&&version!==String(job.expectedVersion||''))throw Error('類別「'+job.item.name+'」已在其他裝置更新，為保護資料停止覆寫');
+     if(!already){
+       await fetch(api,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action:'extraWrite',collection:'BookCategories',op:'upsert',item:job.item,expectedVersion:job.expectedVersion})});
+       let confirmed=null;
+       for(let attempt=0;attempt<5;attempt++){
+         await new Promise(r=>setTimeout(r,650+attempt*350));
+         const check=(await jsonp('extrasRead')).collections?.BookCategories||[];
+         const found=check.find(x=>String(x.id)===job.id);
+         if(found&&bookCategoryComparable(found)===bookCategoryComparable(job.item)){confirmed=found;break}
+       }
+       if(!confirmed)throw Error('GAS 尚未確認類別顏色寫入');
+       bookCategoryRemote.set(job.id,confirmed);
+     }else bookCategoryRemote.set(job.id,current);
+     const queued=bookCategoryQueue.find(x=>x.id===job.id);
+     if(queued?.revision===job.revision)bookCategoryQueue=bookCategoryQueue.filter(x=>x.id!==job.id);
+     bookCategoryPersist();
+   }
+ }catch(e){bookCategoryError=String(e.message||e)}
+ finally{bookCategorySyncing=false;bookCategorySyncStatus()}
+}
+
+function bookPersist(){
+ try{localStorage.setItem(BOOKS_LOCAL_KEY,JSON.stringify(bookRows));localStorage.setItem(BOOKS_QUEUE_KEY,JSON.stringify(bookQueue));return true}
+ catch(e){bookSyncError='瀏覽器本機儲存失敗，請檢查儲存空間與權限';bookSyncStatus();return false}
+}
+function bookItems(){return bookRows.filter(x=>x&&!x.deletedAt)}
+function bookComparable(x){
+ if(!x)return '';
+ return JSON.stringify([String(x.title||''),String(x.category||''),Number(x.createdAt)||0,
+   x.completed===true||String(x.completed).toLowerCase()==='true',String(x.completedDate||''),!!x.deletedAt]);
+}
+function bookSyncStatus(){
+ const el=$('#cm-book-sync-status');if(!el)return;
+ el.classList.toggle('is-pending',bookQueue.length>0&&!bookSyncError);
+ el.classList.toggle('is-error',!!bookSyncError);
+ if(bookSyncError){el.textContent='⚠ '+bookSyncError+' · '+bookQueue.length+' 筆變更仍保留在此裝置。可按「檢查同步」重試。';return}
+ if(bookSyncing){el.textContent='☁ 正在確認 Google 試算表 · '+bookQueue.length+' 筆待同步';return}
+ if(bookQueue.length){el.textContent='◷ 已儲存在此裝置 · '+bookQueue.length+' 筆等待 Google 試算表同步';return}
+ el.textContent=bookReady?'✓ 書籍已同步 Google 試算表':'書籍先保存在此裝置；連線成功後會同步 Google 試算表';
+}
+function bookAbsorbRemote(rows){
+ if(!Array.isArray(rows)){bookReady=false;bookSyncError='目前的 GAS 部署尚未提供 Books 資料，請更新部署版本';bookSyncStatus();return}
+ bookRemote=new Map(rows.map(x=>[String(x.id),x]));
+ bookReady=true;
+ const pending=new Set(bookQueue.map(x=>x.id));
+ const kept=bookRows.filter(x=>pending.has(String(x.id)));
+ bookRows=[...rows.filter(x=>!pending.has(String(x.id))),...kept];
+ bookPersist();renderBooks();bookSyncStatus();
+ if(bookQueue.length&&!bookSyncing)void bookFlush();
+}
+function bookStage(item,op='upsert'){
+ const key=String(item.id);
+ const previous=bookQueue.find(x=>x.id===key);
+ const known=bookRemote.get(key);
+ const expectedVersion=previous?previous.expectedVersion:String(known?._version||'');
+ const previousItem=bookRows.find(x=>String(x.id)===key);
+ const next=op==='delete'?{...(previousItem||{}),id:key,deletedAt:new Date().toISOString()}: {...(previousItem||{}),...item,deletedAt:item.deletedAt||''};
+ const i=bookRows.findIndex(x=>String(x.id)===key);
+ if(i>=0)bookRows[i]=next;else bookRows.push(next);
+ bookQueue=bookQueue.filter(x=>x.id!==key);
+ // Removing a newly created, unsynced book needs no remote delete.
+ if(!(op==='delete'&&!known&&(!previous||previous.expectedVersion===''))){
+   bookQueue.push({id:key,op,expectedVersion,item:op==='delete'?{id:key}:next,revision:++bookSequence});
+ }else{
+   bookRows=bookRows.filter(x=>String(x.id)!==key);
+ }
+ const saved=bookPersist();
+ renderBooks();bookSyncStatus();
+ if(bookReady&&saved&&!bookSyncing)void bookFlush();
+ return saved;
+}
+async function bookReadRemote(){
+ const result=await jsonp('extrasRead');
+ const rows=result?.collections?.Books;
+ if(!Array.isArray(rows))throw Error('GAS 尚未支援 Books。請更新「管理部署作業」的版本');
+ return rows;
+}
+async function bookFlush(){
+ if(bookSyncing||!bookReady||!bookQueue.length)return;
+ bookSyncing=true;bookSyncError='';bookSyncStatus();
+ try{
+  while(bookQueue.length){
+   const job=bookQueue[0];
+   const latestRows=await bookReadRemote();
+   const current=latestRows.find(x=>String(x.id)===job.id);
+   const version=String(current?._version||'');
+   // A write may have succeeded before a network timeout: confirm before retry.
+   const already=job.op==='delete'?!!current?.deletedAt:
+      !!current&&!current.deletedAt&&bookComparable(current)===bookComparable(job.item);
+   if(already){
+     bookRemote.set(job.id,current);
+     const queued=bookQueue.find(x=>x.id===job.id);
+     if(queued?.revision===job.revision)bookQueue=bookQueue.filter(x=>x.id!==job.id);
+     else if(queued)queued.expectedVersion=String(current._version||'');
+     bookPersist();continue;
+   }
+   if(version!==String(job.expectedVersion||'')){
+     throw Error('書籍「'+String(job.item.title||job.id).slice(0,30)+'」的雲端版本已改變，為保護資料已暫停覆寫');
+   }
+   await fetch(api,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action:'extraWrite',collection:'Books',op:job.op,item:job.item,expectedVersion:job.expectedVersion})});
+   let confirmed=null;
+   for(let attempt=0;attempt<5;attempt++){
+     await new Promise(r=>setTimeout(r,650+attempt*350));
+     const check=await bookReadRemote();
+     const found=check.find(x=>String(x.id)===job.id);
+     if(job.op==='delete'?!!found?.deletedAt:
+       !!found&&!found.deletedAt&&bookComparable(found)===bookComparable(job.item)){
+       confirmed=found;break;
+     }
+   }
+   if(!confirmed)throw Error('GAS 尚未確認書籍寫入，請確認部署版本及 Apps Script 執行紀錄');
+   bookRemote.set(job.id,confirmed);
+   const queued=bookQueue.find(x=>x.id===job.id);
+   if(queued?.revision===job.revision)bookQueue=bookQueue.filter(x=>x.id!==job.id);
+   else if(queued)queued.expectedVersion=String(confirmed._version||'');
+   bookPersist();
+  }
+  bookSyncError='';
+ }catch(e){bookSyncError=String(e.message||e)}
+ finally{bookSyncing=false;bookSyncStatus()}
+}
+async function bookRetry(){
+ if(bookSyncing)return;
+ try{const snapshot=await jsonp('extrasRead');bookCategoryAbsorbRemote(snapshot?.collections?.BookCategories);const rows=snapshot?.collections?.Books;if(!Array.isArray(rows))throw Error('GAS 尚未支援 Books');bookSyncError='';bookAbsorbRemote(rows);if(bookQueue.length)await bookFlush();if(bookCategoryQueue.length)await bookCategoryFlush()}
+ catch(e){bookReady=false;bookSyncError=String(e.message||e);bookSyncStatus()}
+}
 function bookIsCompleted(x){return x.completed===true||String(x.completed).toLowerCase()==='true'}
+/* Coastal Mediterranean palette: vivid sea blue, turquoise, Amalfi coral, sunshine yellow, sea glass, cobalt, bougainvillea, pink. */
 const BOOK_PALETTES=[
- {main:'#7fa7ba',dark:'#577d92',ink:'#f5f9fb'},
- {main:'#d9a98c',dark:'#b77961',ink:'#fff8f4'},
- {main:'#b88cae',dark:'#8d627f',ink:'#fff7fb'},
- {main:'#87b69f',dark:'#5e8f77',ink:'#f5fbf7'},
- {main:'#d4bc76',dark:'#a9893f',ink:'#fff9e9'},
- {main:'#d28c95',dark:'#aa626d',ink:'#fff7f8'}
+ {main:'#087FAE',dark:'#05618B',ink:'#ffffff'},
+ {main:'#00A7B5',dark:'#087B91',ink:'#ffffff'},
+ {main:'#FF7654',dark:'#D8533B',ink:'#ffffff'},
+ {main:'#F1C348',dark:'#CB952A',ink:'#24465D'},
+ {main:'#20AB8E',dark:'#117C75',ink:'#ffffff'},
+ {main:'#5279E4',dark:'#3056B2',ink:'#ffffff'},
+ {main:'#C86AC7',dark:'#914A9A',ink:'#ffffff'},
+ {main:'#F4668F',dark:'#C34670',ink:'#ffffff'}
 ];
+function bookInk(color){
+ const rgb=[1,3,5].map(n=>parseInt(color.slice(n,n+2),16)/255);
+ const luminance=rgb.map(c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4);
+ return (0.2126*luminance[0]+0.7152*luminance[1]+0.0722*luminance[2])>0.42?'#24465D':'#ffffff';
+}
 function bookPalette(x,index=0){
- const key=String((x?.title||'')+'|'+(x?.category||'')+'|'+(x?.id||index));
- let seed=0;for(const ch of key)seed=(seed*31+ch.charCodeAt(0))>>>0;
- const palette=BOOK_PALETTES[seed%BOOK_PALETTES.length];
- return {...palette,height:10+(seed%36)};
+ const category=String(x?.category||'').trim()||'未分類';
+ const saved=bookCategoryFind(category);
+ const color=saved?.color||bookCategoryFallbackColor(category);
+ return {main:color,dark:bookCategoryShade(color,.78),ink:bookInk(color),height:16};
 }
 function bookShelfMarkup(items){
  if(!items.length)return '<div class="cm-books-empty">書架現在還空空的。<br>按「＋ 新增想看的書」，把第一本書放上去吧 📚</div>';
  const groups=[];for(let i=0;i<items.length;i+=7)groups.push(items.slice(i,i+7));
- return groups.slice(0,2).map((group,gi)=>`<div class="cm-bookshelf-row">${group.map((item,idx)=>{const p=bookPalette(item,gi*10+idx);return `<button type="button" class="cm-book-spine" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};--book-height:${p.height}px;color:${p.ink}" aria-label="查看書本：${esc(item.title||'未命名書本')}"><span class="cm-book-spine-title">${esc(item.title||'未命名')}</span><small class="cm-book-spine-category">${esc(item.category||'未分類')}</small></button>`}).join('')}</div>`).join('');
+ return groups.map((group,gi)=>`<div class="cm-bookshelf-row">${group.map((item,idx)=>{const p=bookPalette(item,gi*10+idx);return `<button type="button" class="cm-book-spine" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};--book-height:${p.height}px;--book-ink:${p.ink};color:${p.ink}" aria-label="查看書本：${esc(item.title||'未命名書本')}"><span class="cm-book-spine-title">${esc(item.title||'未命名')}</span><small class="cm-book-spine-category">${esc(item.category||'未分類')}</small></button>`}).join('')}</div>`).join('');
 }
 let currentBookId='';
 function renderBooks(){
- const unread=collection('Books').filter(x=>!bookIsCompleted(x)).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
- const finished=collection('Books').filter(bookIsCompleted).sort((a,b)=>String(b.completedDate||'').localeCompare(String(a.completedDate||''))||Number(b.createdAt)-Number(a.createdAt));
+ const unread=bookItems().filter(x=>!bookIsCompleted(x)).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
+ const finished=bookItems().filter(bookIsCompleted).sort((a,b)=>String(b.completedDate||'').localeCompare(String(a.completedDate||''))||Number(b.createdAt)-Number(a.createdAt));
  const shelf=$('#cm-bookshelf');if(shelf)shelf.innerHTML=bookShelfMarkup(unread);
  const count=$('#cm-book-finished-count');if(count)count.textContent=String(finished.length);
  renderBookArchive();
 }
 function renderBookArchive(){
- const finished=collection('Books').filter(bookIsCompleted);
+ const finished=bookItems().filter(bookIsCompleted);
  const select=$('#cm-book-archive-category');if(!select)return;
  const previous=select.value||'all';
  const categories=[...new Set(finished.map(x=>String(x.category||'未分類').trim()||'未分類'))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
@@ -1877,36 +2213,60 @@ function renderBookArchive(){
  const filtered=finished.filter(x=>chosen==='all'||(String(x.category||'未分類').trim()||'未分類')===chosen)
    .sort((a,b)=>String(b.completedDate||'').localeCompare(String(a.completedDate||''))||Number(b.createdAt)-Number(a.createdAt));
  $('#cm-book-archive-summary').textContent=`${filtered.length} 本已讀收藏`;
- $('#cm-book-archive-list').innerHTML=filtered.length?filtered.map((item,idx)=>{const p=bookPalette(item,idx);return `<button type="button" class="cm-book-archive-card" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};"><div class="cm-book-mini"><span class="cm-book-spine-title">${esc(item.title||'未命名')}</span><small class="cm-book-spine-category">${esc(item.category||'未分類')}</small></div><strong>${esc(item.title||'未命名書本')}</strong><span>類別：${esc(item.category||'未分類')}<br>加入：${esc(formatIdeaDate(item.createdAt))}<br>讀完：${esc(item.completedDate||'未填日期')}</span></button>`}).join(''):'<div class="cm-book-archive-empty">你還沒有收進已讀收藏的書。<br>等你讀完第一本書，再把它珍藏進來吧 ♡</div>';
+ $('#cm-book-archive-list').innerHTML=filtered.length?filtered.map((item,idx)=>{const p=bookPalette(item,idx);return `<button type="button" class="cm-book-archive-card" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};--book-ink:${p.ink};"><div class="cm-book-mini"><span class="cm-book-spine-title">${esc(item.title||'未命名')}</span><small class="cm-book-spine-category">${esc(item.category||'未分類')}</small></div><strong>${esc(item.title||'未命名書本')}</strong><span>類別：${esc(item.category||'未分類')}<br>加入：${esc(formatIdeaDate(item.createdAt))}<br>讀完：${esc(item.completedDate||'未填日期')}</span></button>`}).join(''):'<div class="cm-book-archive-empty">你還沒有收進已讀收藏的書。<br>等你讀完第一本書，再把它珍藏進來吧 ♡</div>';
+}
+
+function renderBookCategorySelect(selected=''){
+ const select=$('#cm-book-category');
+ const current=selected||select.value||'';
+ const categories=bookCategoryList();
+ select.innerHTML='<option value="">未分類</option>'+categories.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('')+'<option value="__new__">＋ 新增類別並選顏色…</option>';
+ select.value=(current==='__new__'||!current||categories.some(x=>x.name===current))?current:'';
+ updateBookCategoryInputs();
+}
+function updateBookCategoryInputs(){
+ const isNew=$('#cm-book-category').value==='__new__';
+ $('#cm-book-new-category').hidden=!isNew;
+ const name=isNew?$('#cm-book-new-category-name').value.trim():$('#cm-book-category').value;
+ const color=isNew?$('#cm-book-new-category-color').value:(bookCategoryFind(name)?.color||bookCategoryFallbackColor(name||'未分類'));
+ $('#cm-category-selected-dot').style.background=color;
+ updateBookPreview();
 }
 function resetBookForm(){
- $('#cm-book-form').reset();
- $('#cm-book-id').value='';
+ $('#cm-book-form').reset();$('#cm-book-id').value='';
  $('#cm-book-editor-title').textContent='新增想看的書';
  $('#cm-book-save').textContent='把它放上書架 ♡';
- updateBookPreview();
+ $('#cm-book-new-category-color').value='#087FAE';
+ renderBookCategorySelect('');
 }
 function updateBookPreview(){
  const title=$('#cm-book-title')?.value.trim()||'BOOK TITLE';
- const category=$('#cm-book-category')?.value.trim()||'CATEGORY';
- const palette=bookPalette({title,category});
- const preview=$('#cm-book-preview-spine');if(preview){preview.style.background=`linear-gradient(180deg,${palette.main},${palette.dark})`;preview.style.color=palette.ink}
- const a=$('#cm-book-preview-title'),b=$('#cm-book-preview-category');if(a)a.textContent=title;if(b)b.textContent=category;
+ const isNew=$('#cm-book-category').value==='__new__';
+ const category=isNew?($('#cm-book-new-category-name').value.trim()||'新類別'):($('#cm-book-category').value||'未分類');
+ const color=isNew?$('#cm-book-new-category-color').value:bookPalette({category}).main;
+ const preview=$('#cm-book-preview-spine');
+ if(preview){preview.style.background=`linear-gradient(180deg,${color},${bookCategoryShade(color,.78)})`;preview.style.color=bookInk(color)}
+ $('#cm-book-preview-title').textContent=title;
+ $('#cm-book-preview-category').textContent=category;
 }
 function openBookEditor(item){
  if(item){
-   $('#cm-book-id').value=item.id||'';
-   $('#cm-book-title').value=item.title||'';
-   $('#cm-book-category').value=item.category||'';
+   $('#cm-book-id').value=item.id||'';$('#cm-book-title').value=item.title||'';
    $('#cm-book-editor-title').textContent='編輯書架上的書';
    $('#cm-book-save').textContent='儲存修改';
- }else resetBookForm();
- updateBookPreview();
- window.CasaModal?.open('cm-book-editor-overlay');
- $('#cm-book-title')?.focus();
+ }else{$('#cm-book-form').reset();$('#cm-book-id').value='';$('#cm-book-editor-title').textContent='新增想看的書';$('#cm-book-save').textContent='把它放上書架 ♡'}
+ $('#cm-book-new-category-name').value='';$('#cm-book-new-category-color').value='#087FAE';
+ renderBookCategorySelect(item?.category||'');
+ window.CasaModal?.open('cm-book-editor-overlay');$('#cm-book-title')?.focus();
 }
+function paintBookColorPresets(){
+ const buttons=BOOK_PALETTES.map(p=>p.main);
+ $('#cm-book-color-presets').innerHTML=buttons.map(c=>`<button type="button" class="cm-book-color-preset" data-book-color="${c}" title="選用 ${c}" style="background:${c}" aria-label="選擇 ${c} 顏色" aria-pressed="false"></button>`).join('');
+}
+paintBookColorPresets();
+
 function openBookView(bookId){
- const book=collection('Books').find(x=>String(x.id)===String(bookId));if(!book)return;
+ const book=bookItems().find(x=>String(x.id)===String(bookId));if(!book)return;
  currentBookId=String(book.id);
  const completed=bookIsCompleted(book);
  const palette=bookPalette(book);
@@ -2076,9 +2436,14 @@ $('#v9-count-close').addEventListener('click',()=>{countDialog.close();resetCoun
 countDialog.addEventListener('click',e=>{if(e.target===countDialog){const r=countDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)countDialog.close()}});
 $('#v9-count-form').addEventListener('submit',async e=>{e.preventDefault();const submit=e.target.querySelector('[type=submit]');submit.disabled=true;try{const ok=await write('Countdowns',{id:countdownEditingId||id(),title:$('#v9-count-title').value.trim(),date:$('#v9-count-date').value,yearly:$('#v9-count-yearly').checked,theme:$('#v9-count-theme').value,deletedAt:''});if(ok){countDialog.close();resetCountdownForm()}}finally{submit.disabled=false}});
 
+renderBooks();bookSyncStatus();
+$('#cm-book-retry').addEventListener('click',bookRetry);
 $('#cm-book-open').addEventListener('click',()=>openBookEditor(null));
 $('#cm-book-title').addEventListener('input',updateBookPreview);
-$('#cm-book-category').addEventListener('input',updateBookPreview);
+$('#cm-book-category').addEventListener('change',updateBookCategoryInputs);
+$('#cm-book-new-category-name').addEventListener('input',updateBookCategoryInputs);
+$('#cm-book-new-category-color').addEventListener('input',()=>{updateBookCategoryInputs();document.querySelectorAll('[data-book-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bookColor.toLowerCase()===$('#cm-book-new-category-color').value.toLowerCase())))});
+$('#cm-book-color-presets').addEventListener('click',e=>{const b=e.target.closest('[data-book-color]');if(!b)return;$('#cm-book-new-category-color').value=b.dataset.bookColor;$('#cm-book-new-category-color').dispatchEvent(new Event('input',{bubbles:true}))});
 $('#cm-bookshelf').addEventListener('click',e=>{const b=e.target.closest('[data-book-open]');if(b)openBookView(b.dataset.bookOpen)});
 $('#cm-book-archive-open').addEventListener('click',()=>{renderBookArchive();window.CasaModal?.open('cm-book-archive-overlay')});
 $('#cm-book-archive-category').addEventListener('change',renderBookArchive);
@@ -2086,23 +2451,33 @@ $('#cm-book-archive-list').addEventListener('click',e=>{const b=e.target.closest
 $('#cm-book-form').addEventListener('submit',async e=>{
  e.preventDefault();
  const title=$('#cm-book-title').value.trim();if(!title)return;
- const existing=collection('Books').find(x=>String(x.id)===String($('#cm-book-id').value));
+ const existing=bookItems().find(x=>String(x.id)===String($('#cm-book-id').value));
  const saveBtn=$('#cm-book-save');if(saveBtn.disabled)return;saveBtn.disabled=true;
- const item={id:existing?.id||id(),title,category:$('#cm-book-category').value.trim(),createdAt:existing?.createdAt||Date.now(),deletedAt:'',completed:existing?.completed||false,completedDate:existing?.completedDate||''};
+ const wantsNew=$('#cm-book-category').value==='__new__';
+ let category=wantsNew?$('#cm-book-new-category-name').value.trim():$('#cm-book-category').value.trim();
+ if(wantsNew){
+   if(!category){$('#cm-book-new-category-name').setCustomValidity('請輸入新類別名稱');$('#cm-book-new-category-name').reportValidity();$('#cm-book-new-category-name').setCustomValidity('');saveBtn.disabled=false;return}
+   const duplicate=bookCategoryFind(category);
+   if(duplicate){alert('「'+duplicate.name+'」類別已經存在，請直接從下拉選單選取。');saveBtn.disabled=false;return}
+   if(!bookCategoryStage(category,$('#cm-book-new-category-color').value)){saveBtn.disabled=false;return}
+ }
+ const item={id:existing?.id||id(),title,category,createdAt:existing?.createdAt||Date.now(),deletedAt:'',completed:existing?.completed||false,completedDate:existing?.completedDate||''};
  window.CasaModal?.close();
- let ok=false;try{ok=await write('Books',item)}finally{saveBtn.disabled=false}
- if(ok)resetBookForm();else{openBookEditor(item);status('書本尚未寫入試算表，已保留內容，請檢查連線後重試。',true)}
+ try{
+   if(bookStage(item)){resetBookForm();}
+   else{openBookEditor(item);}
+ }finally{saveBtn.disabled=false}
 });
-$('#cm-book-view-edit').addEventListener('click',()=>{const book=collection('Books').find(x=>String(x.id)===String(currentBookId));if(book)openBookEditor(book)});
-$('#cm-book-view-delete').addEventListener('click',async()=>{const book=collection('Books').find(x=>String(x.id)===String(currentBookId));if(!book||!confirm('確定移除這本書？'))return;window.CasaModal?.close();await write('Books',{id:book.id},'delete')});
-$('#cm-book-view-finish').addEventListener('click',async()=>{const book=collection('Books').find(x=>String(x.id)===String(currentBookId));if(!book)return;window.CasaModal?.open('cm-book-archive-overlay');await write('Books',{id:book.id,completed:true,completedDate:today()})});
-$('#cm-book-view-restore').addEventListener('click',async()=>{const book=collection('Books').find(x=>String(x.id)===String(currentBookId));if(!book||!confirm('要把這本書放回待看書架嗎？'))return;window.CasaModal?.open('cm-book-archive-overlay');await write('Books',{id:book.id,completed:false,completedDate:''})});
+$('#cm-book-view-edit').addEventListener('click',()=>{const book=bookItems().find(x=>String(x.id)===String(currentBookId));if(book)openBookEditor(book)});
+$('#cm-book-view-delete').addEventListener('click',async()=>{const book=bookItems().find(x=>String(x.id)===String(currentBookId));if(!book||!confirm('確定移除這本書？'))return;window.CasaModal?.close();bookStage({id:book.id},'delete')});
+$('#cm-book-view-finish').addEventListener('click',async()=>{const book=bookItems().find(x=>String(x.id)===String(currentBookId));if(!book)return;window.CasaModal?.open('cm-book-archive-overlay');bookStage({id:book.id,completed:true,completedDate:today()})});
+$('#cm-book-view-restore').addEventListener('click',async()=>{const book=bookItems().find(x=>String(x.id)===String(currentBookId));if(!book||!confirm('要把這本書放回待看書架嗎？'))return;window.CasaModal?.open('cm-book-archive-overlay');bookStage({id:book.id,completed:false,completedDate:''})});
 
 $('#v9-habit-list').onclick=async e=>{const b=e.target.closest('[data-habit]');if(!b)return;const habitId=b.dataset.habit;const record=collection('HabitLogs').find(x=>String(x.habitId)===habitId&&x.date===today());await write('HabitLogs',{id:record?.id||'habitlog_'+today()+'_'+habitId,habitId,date:today(),done:!record?.done,deletedAt:''})};
 $('#v9-next-quote').onclick=()=>{quoteOffset++;renderQuote()};
 document.querySelectorAll('[data-v9-jump]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.v9Jump)?.scrollIntoView({behavior:'smooth',block:'start'})));
 
-window.addEventListener('online',poll);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+window.addEventListener('online',()=>{void bookRetry();poll()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){poll();void bookRetry()}});
 setInterval(()=>{if(today()!==lastDate){lastDate=today();shown.clear()}poll()},30000);
 try{
  const cached=JSON.parse(localStorage.getItem(EXTRA_CACHE_KEY)||sessionStorage.getItem('casa.v104.extras')||'null');
