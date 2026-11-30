@@ -1376,6 +1376,65 @@
 @media(max-width:760px) {
  #cm-books .cm-book-spine .cm-book-title-frame {top:25px!important;bottom:45px!important;left:4px!important;right:4px!important;}
 }
+
+/* v12.2: single consistent mobile card width and predictable mobile ordering.
+   Desktop and tablet layouts are intentionally unchanged. */
+@media (max-width:650px) {
+  html,body {max-width:100%;overflow-x:clip;}
+  .app-shell {
+    width:100%;max-width:100%;min-width:0;
+    padding-left:12px;padding-right:12px;
+    margin-left:auto;margin-right:auto;
+    box-sizing:border-box;
+  }
+  .casa-unified-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+    width:100%;max-width:100%;min-width:0;
+    margin-inline:0;
+    align-items:stretch;
+  }
+  .casa-unified-layout > .dashboard,
+  .casa-unified-layout > .v9-space,
+  .casa-unified-layout > .cm-second-left,
+  .casa-unified-layout > .cm-second-right {
+    display:contents;
+  }
+  .casa-unified-layout > .dashboard > *,
+  .casa-unified-layout > .v9-space > *,
+  .casa-unified-layout > .cm-second-left > *,
+  .casa-unified-layout > .cm-second-right > * {
+    grid-column:1 / -1 !important;
+    grid-row:auto !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    box-sizing:border-box;
+    justify-self:stretch;
+    align-self:start;
+  }
+  .casa-unified-layout #hero-section       {order:1;}
+  .casa-unified-layout #v9-countdowns      {order:2;}
+  .casa-unified-layout #todos-section      {order:3;}
+  .casa-unified-layout #projects-entry     {order:4;}
+  .casa-unified-layout #cm-money-card      {order:5;}
+  .casa-unified-layout #v9-words           {order:6;}
+  .casa-unified-layout #v9-ideas           {order:7;}
+  .casa-unified-layout #v9-garden          {order:8;}
+  .casa-unified-layout #links-section      {order:9;}
+  .casa-unified-layout #cm-books           {order:10;}
+  .casa-unified-layout #focus-section      {order:11;}
+  /* The bookcase can scroll internally without expanding the entire page. */
+  #cm-books .cm-bookshelf-scene,
+  #cm-books .cm-bookshelf,
+  #cm-books .cm-bookshelf-row {max-width:100%;min-width:0;box-sizing:border-box;}
+  #cm-books .cm-bookshelf-row {overflow-x:auto;overscroll-behavior-x:contain;}
+  .mobile-quick-nav {max-width:calc(100% + 24px);}
+}
+
 </style>
 </head>
 <body>
