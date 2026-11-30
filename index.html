@@ -1120,6 +1120,207 @@
   #cm-books .cm-book-spine { height:var(--book-dynamic-height, 170px); padding:14px 5px 9px; }
   #cm-books .cm-book-spine-title { font-size:var(--book-title-size, 16px) !important; height:calc(100% - 27px); max-height:none; }
 }
+
+/* v11.8 — center the COMPLETE, dynamically sized spine title and category. */
+#cm-books .cm-book-spine {
+  position:relative;
+  box-sizing:border-box;
+  align-items:center;
+  justify-content:flex-start;
+  overflow:hidden;
+}
+#cm-books .cm-book-spine-title {
+  position:absolute;
+  top:16px;
+  bottom:43px;
+  left:7px;
+  right:7px;
+  width:auto;
+  max-width:none;
+  height:auto;
+  max-height:none;
+  min-height:0;
+  margin:0;
+  padding:0;
+  display:block;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  text-align:center;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  white-space:normal;
+  overflow:hidden;
+  line-height:1.14;
+}
+#cm-books .cm-book-spine-category {
+  position:absolute;
+  bottom:11px;
+  left:5px;
+  right:5px;
+  display:block;
+  writing-mode:horizontal-tb;
+  text-orientation:mixed;
+  text-align:center;
+  width:auto;
+  max-width:none;
+  max-height:32px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  overflow:hidden;
+  line-height:1.12;
+  font-size:clamp(9px, 0.86vw, 11px);
+  letter-spacing:0;
+}
+@media (max-width:640px) {
+  #cm-books .cm-book-spine-title {top:14px;bottom:41px;left:5px;right:5px;height:auto;max-height:none;}
+  #cm-books .cm-book-spine-category {bottom:9px;left:4px;right:4px;font-size:9px;}
+}
+
+
+/* v11.9 — hand-drawn Mediterranean wooden bookcase: real responsive dynamic books. */
+#cm-books .cm-bookshelf-scene {
+  position:relative; padding:20px 22px 25px; overflow:hidden;
+  border:0; border-radius:22px;
+  background:linear-gradient(125deg,#d7a46c 0%,#ae7446 12%,#f4cf99 17%,#ecc28d 84%,#a96b3f 95%,#d7a46c 100%);
+  box-shadow:inset 0 8px 10px rgba(255,242,207,.66),inset 10px 0 10px rgba(112,66,34,.23),inset -9px 0 11px rgba(112,66,34,.19),0 8px 20px rgba(115,77,43,.16);
+}
+#cm-books .cm-bookshelf-scene::before,
+#cm-books .cm-bookshelf-scene::after {
+  content:"";position:absolute;top:9px;bottom:9px;width:13px;z-index:5;pointer-events:none;border-radius:5px;
+  background:linear-gradient(90deg,#946037,#c99257 42%,#efd0a0 80%,#b87b45);
+  box-shadow:2px 1px 4px rgba(101,61,32,.14);
+}
+#cm-books .cm-bookshelf-scene::before {left:9px}
+#cm-books .cm-bookshelf-scene::after {right:9px;transform:scaleX(-1)}
+#cm-books .cm-bookshelf-art {inset:17px 19px 18px;border-radius:10px;
+  background:repeating-linear-gradient(180deg,rgba(243,224,195,.62),rgba(243,224,195,.62) 150px,rgba(229,202,166,.68) 260px);
+  box-shadow:inset 0 10px 18px rgba(105,72,42,.18);}
+#cm-books .cm-bookshelf-sun {top:18px;right:45px;width:115px;height:115px;opacity:.17;filter:blur(3px)}
+#cm-books .cm-bookshelf-leaf {opacity:.12}
+#cm-books .cm-bookshelf {padding:0 2px 8px;gap:0;min-height:265px;position:relative;z-index:2}
+#cm-books .cm-bookshelf-row {
+  position:relative;display:flex;align-items:flex-end;justify-content:flex-start;
+  flex-wrap:nowrap;gap:3px;min-height:288px;padding:23px 12px 30px;
+  border:0;border-radius:0;overflow:visible;scrollbar-width:none;
+  background:linear-gradient(180deg,rgba(255,244,217,.24),rgba(255,252,240,.10) 65%,rgba(119,77,43,.07));
+  box-shadow:inset 0 14px 14px -16px rgba(64,38,19,.3);
+}
+#cm-books .cm-bookshelf-row::before {
+  content:"";position:absolute;left:0;right:0;top:0;height:8px;
+  background:linear-gradient(180deg,#e9c391,#bc824e);opacity:.7;
+}
+#cm-books .cm-bookshelf-row::after {
+  content:"";position:absolute;left:-9px;right:-9px;bottom:0;height:25px;border-radius:3px 3px 6px 6px;
+  background:linear-gradient(180deg,#efd09f 0%,#d6a36d 23%,#ba7c47 65%,#a36940 100%);
+  box-shadow:0 6px 7px rgba(98,57,30,.26),inset 0 2px rgba(255,245,220,.55);
+  z-index:4;
+}
+#cm-books .cm-book-spine {
+  position:relative;display:block;flex:0 0 var(--book-width,72px);width:var(--book-width,72px);min-width:0;
+  height:var(--book-height-illustrated,226px);max-height:258px;
+  padding:0;box-sizing:border-box;margin:0;overflow:hidden;
+  border-radius:var(--book-corner,6px) var(--book-corner,6px) 3px 3px;
+  border:1px solid rgba(79,61,42,.23);border-bottom:3px solid rgba(66,49,32,.3);
+  background:
+    linear-gradient(90deg,rgba(28,39,47,.16),rgba(255,255,255,.17) 11%,rgba(255,255,255,.04) 28%,rgba(255,255,255,.06) 71%,rgba(30,41,45,.16) 100%),
+    linear-gradient(180deg,var(--book-main,#43869f),var(--book-dark,#245b72));
+  box-shadow:inset 2px 0 0 rgba(255,255,255,.27),inset -3px 0 0 rgba(28,38,43,.13),3px 5px 7px rgba(81,55,34,.18);
+  transform:rotate(var(--book-tilt,0deg));transform-origin:center bottom;
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+  isolation:isolate;
+}
+#cm-books .cm-book-spine::before {
+  content:"";position:absolute;inset:10px 4px auto;height:5px;
+  border-top:2px solid var(--book-trim,rgba(255,255,255,.65));
+  border-bottom:1px solid var(--book-trim,rgba(255,255,255,.48));
+  border-radius:1px;background:transparent;box-shadow:none;
+}
+#cm-books .cm-book-spine::after {
+  content:"";position:absolute;inset:auto 5px 9px;height:5px;width:auto;
+  border-top:1px solid var(--book-trim,rgba(255,255,255,.6));
+  border-bottom:2px solid var(--book-trim,rgba(255,255,255,.4));
+  border-radius:1px;background:transparent;
+}
+#cm-books .cm-book-spine:hover,
+#cm-books .cm-book-spine:focus-visible {
+  transform:translateY(-8px) rotate(0deg);z-index:7;filter:saturate(1.08);
+  box-shadow:inset 2px 0 0 rgba(255,255,255,.27),inset -3px 0 0 rgba(28,38,43,.13),7px 12px 15px rgba(81,55,34,.24);
+}
+#cm-books .cm-book-spine-title {
+  position:absolute;top:27px;bottom:48px;left:6px;right:6px;
+  display:block;width:auto;height:auto;max-height:none;max-width:none;padding:0;margin:0;
+  color:var(--book-ink,#fff);font-family:"Noto Serif TC","Songti TC",Georgia,serif;
+  font-size:var(--book-title-size,15px)!important;font-weight:740;line-height:1.19;
+  letter-spacing:0;white-space:normal;overflow:hidden;text-overflow:clip;
+  writing-mode:vertical-lr;text-orientation:mixed;direction:ltr;
+  text-align:center;overflow-wrap:anywhere;word-break:normal;
+  text-shadow:0 1px 2px rgba(0,0,0,.19);
+}
+#cm-books .cm-book-spine-category {
+  position:absolute;bottom:20px;left:6px;right:6px;display:block;
+  width:auto;max-height:22px;margin:0;overflow:hidden;
+  text-align:center;writing-mode:horizontal-tb;color:var(--book-ink,#fff);
+  font-family:system-ui,"Noto Sans TC",sans-serif;
+  font-size:var(--book-category-size,10px)!important;font-weight:750;line-height:1.2;
+  letter-spacing:0;white-space:nowrap;text-overflow:clip;text-shadow:0 1px 2px rgba(0,0,0,.17);
+}
+#cm-books .cm-books-empty {width:100%;min-height:190px;align-self:center;background:rgba(255,248,233,.65);border-color:#bc946d}
+/* Keep the very same category palette for details, archive, and the preview. */
+.cm-book-preview span,.cm-book-spine-large .cm-book-spine-text,
+.cm-book-archive-card .cm-book-mini .cm-book-spine-title {
+  writing-mode:vertical-lr;text-orientation:mixed;direction:ltr;
+}
+.cm-book-archive-card .cm-book-mini .cm-book-spine-title {text-align:center;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){
+ #cm-books .cm-bookshelf-scene{padding:18px 17px 21px}
+ #cm-books .cm-bookshelf-scene::before{left:5px;width:9px}
+ #cm-books .cm-bookshelf-scene::after{right:5px;width:9px}
+ #cm-books .cm-bookshelf{padding:0 1px 6px}
+ #cm-books .cm-bookshelf-row{min-height:252px;padding:18px 8px 27px;gap:2px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+ #cm-books .cm-book-spine{flex-basis:var(--book-width,62px);width:var(--book-width,62px);min-width:var(--book-width,62px);height:var(--book-height-illustrated,210px);max-height:235px}
+ #cm-books .cm-book-spine-title{top:25px;bottom:45px;left:5px;right:5px;font-size:var(--book-title-size,14px)!important}
+ #cm-books .cm-book-spine-category{bottom:17px;left:4px;right:4px;font-size:var(--book-category-size,9px)!important}
+}
+
+
+/* v12.0: categories are HORIZONTAL left-to-right labels, not vertical columns.
+   Short labels stay on one line; long labels may use two centered horizontal lines. */
+#cm-books .cm-book-spine .cm-book-spine-category {
+  position:absolute!important;
+  bottom:16px!important;
+  left:5px!important;
+  right:5px!important;
+  top:auto!important;
+  display:-webkit-box!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:none!important;
+  max-height:27px!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  direction:ltr!important;
+  unicode-bidi:plaintext;
+  text-align:center!important;
+  line-height:1.2!important;
+  font-size:var(--book-category-size,10px)!important;
+  font-weight:700!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  line-clamp:2;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+}
+@media (max-width:760px) {
+ #cm-books .cm-book-spine .cm-book-spine-category {bottom:14px!important;left:4px!important;right:4px!important;}
+}
+
 </style>
 </head>
 <body>
@@ -2236,23 +2437,34 @@ function bookPalette(x,index=0){
  const color=saved?.color||bookCategoryFallbackColor(category);
  return {main:color,dark:bookCategoryShade(color,.78),ink:bookInk(color),height:16};
 }
-function bookSpineSizing(title){
- // Chinese glyphs take about one square em; Latin letters take less.
+function bookSpineSizing(title, index=0){
+ // Use full book title, measured in approximate CJK-width units, with
+ // left-to-right vertical columns (vertical-lr) rather than ellipses.
  const text=String(title||'未命名').trim();
  let units=0;
  for(const ch of text){
-   if(/\s/.test(ch))units+=0.42;
-   else if(/[\x00-\x7F]/.test(ch))units+=/[MW@#%]/.test(ch)?0.9:0.56;
+   if(/\s/.test(ch))units+=.45;
+   else if(/[\x00-\x7F]/.test(ch))units+=/[MW@#%]/.test(ch)?.87:.58;
    else units+=1;
  }
- const size=units<=6?20:units<=9?18:units<=12?16:units<=16?14:units<=21?12:units<=28?11:units<=36?10:9;
- const height=units<=12?170:units<=20?192:units<=30?216:238;
- return {size,height};
+ // Wider spines for genuinely lengthy titles; use a legible minimum type size.
+ const long=units>20, veryLong=units>39;
+ const width=units<=9?59:units<=17?68:units<=28?78:units<=45?90:102;
+ const size=units<=8?18:units<=15?16:units<=25?14:units<=36?12.5:units<=52?11:10.5;
+ const height=units<=11?198:units<=23?216:units<=40?232:246;
+ const tilt=[0,-1.2,.7,0,1.1,-.6,0][index%7];
+ return {width,height,size,tilt};
 }
 function bookShelfMarkup(items){
  if(!items.length)return '<div class="cm-books-empty">書架現在還空空的。<br>按「＋ 新增想看的書」，把第一本書放上去吧 📚</div>';
  const groups=[];for(let i=0;i<items.length;i+=7)groups.push(items.slice(i,i+7));
- return groups.map((group,gi)=>`<div class="cm-bookshelf-row">${group.map((item,idx)=>{const p=bookPalette(item,gi*10+idx),fit=bookSpineSizing(item.title);return `<button type="button" class="cm-book-spine" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};--book-height:${p.height}px;--book-ink:${p.ink};--book-title-size:${fit.size}px;--book-dynamic-height:${fit.height}px;color:${p.ink}" title="${esc(item.title||'未命名書本')}" aria-label="查看書本：${esc(item.title||'未命名書本')}"><span class="cm-book-spine-title">${esc(item.title||'未命名')}</span><small class="cm-book-spine-category">${esc(item.category||'未分類')}</small></button>`}).join('')}</div>`).join('');
+ return groups.map((group,gi)=>`<div class="cm-bookshelf-row">${group.map((item,idx)=>{
+  const p=bookPalette(item,gi*7+idx), fit=bookSpineSizing(item.title,gi*7+idx);
+  const safe=esc(item.title||'未命名書本');
+  const category=esc(item.category||'未分類');
+  const kind=(gi+idx)%3;
+  return `<button type="button" class="cm-book-spine cm-book-style-${kind}" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};--book-ink:${p.ink};--book-width:${fit.width}px;--book-height-illustrated:${fit.height}px;--book-title-size:${fit.size}px;--book-category-size:${Math.min(10,Math.max(8,Math.floor((fit.width-12)/Math.min(Math.max(1,[...String(item.category||"未分類")].length),6))))}px;--book-tilt:${fit.tilt}deg" title="${safe}" aria-label="查看書本：${safe}"><span class="cm-book-spine-title">${safe}</span><small class="cm-book-spine-category">${category}</small></button>`;
+ }).join('')}</div>`).join('');
 }
 let currentBookId='';
 function renderBooks(){
