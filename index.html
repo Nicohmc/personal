@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8" />
   <base target="_blank" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -1527,6 +1530,246 @@
   }
 }
 
+
+/* ===== CASA MARINA v13.0 : image-based Amalfi library ===== */
+#cm-books{
+  background:linear-gradient(155deg,#fffaf1 0%,#fff4e6 60%,#f6ebdc 100%);
+  border:1px solid rgba(174,122,74,.25);border-radius:30px;
+  box-shadow:0 12px 34px rgba(111,70,41,.085);padding:24px 22px;
+}
+#cm-books .cm-library-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:1px 0 16px}
+#cm-books .cm-library-heading h2{color:#724127;font-family:"Noto Serif TC","Songti TC",Georgia,serif;font-size:clamp(24px,2.4vw,35px);line-height:1.32;margin:7px 0 5px}
+#cm-books .cm-library-heading h2 em{font-family:Georgia,"Times New Roman",serif;font-size:.52em;font-weight:400;letter-spacing:.02em;color:#a77b59;margin-left:11px;white-space:nowrap}
+#cm-books .cm-library-heading .overline{color:#a87b60}
+#cm-books .cm-library-heading .muted{color:#98765f;line-height:1.6;margin-bottom:0}
+#cm-books .cm-library-heading-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0}
+#cm-books .cm-book-action:not(.retry){font-size:13px;padding:11px 14px;border-radius:999px;white-space:nowrap;transition:transform .16s,box-shadow .16s}
+#cm-books .cm-book-action:not(.retry):hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(88,68,51,.15)}
+#cm-books #cm-book-open{background:linear-gradient(180deg,#D97357,#C4553E);color:#fff;border:1px solid #bf614a;box-shadow:0 4px 11px rgba(162,85,53,.21)}
+#cm-books #cm-book-archive-open{background:#fff7e9;border:1px solid #dcb796;color:#80543d;box-shadow:0 2px 7px rgba(162,85,53,.07)}
+#cm-books .cm-library-status-chip{display:inline-flex;align-items:center;background:#fff5df;color:#80583d;border:1px solid #e6caa6;border-radius:999px;padding:8px 15px;margin:0 0 9px;font-size:12px;font-weight:700;box-shadow:0 3px 8px rgba(135,92,49,.06)}
+#cm-books .cm-bookshelf-scene{
+  position:relative!important;width:100%;max-width:100%;min-width:0;
+  padding:20px 30px 40px!important;overflow:hidden!important;box-sizing:border-box;
+  background-color:#f4d9bc!important;
+  background-image:url('assets/amalfi-bookcase-art.webp')!important;
+  background-position:center center!important;
+  background-size:100% 100%!important;
+  background-repeat:no-repeat!important;
+  border-radius:20px!important;border:1px solid rgba(155,91,44,.24)!important;
+  box-shadow:0 11px 24px rgba(116,70,30,.16),inset 0 1px rgba(255,245,219,.47)!important;
+}
+#cm-books .cm-bookshelf-scene::before,#cm-books .cm-bookshelf-scene::after,
+#cm-books .cm-bookshelf-art{display:none!important;content:none!important}
+#cm-books .cm-bookshelf{position:relative!important;z-index:2;display:flex!important;flex-direction:column!important;gap:0!important;padding:0!important;min-height:0!important;overflow:visible!important;width:100%;min-width:0}
+#cm-books .cm-art-shelf{position:relative;height:300px;min-height:300px;flex:0 0 300px;width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
+#cm-books .cm-bookshelf-row{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  min-height:0!important;height:100%!important;box-sizing:border-box!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  margin:0!important;padding:0!important;background:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  scrollbar-width:thin;scrollbar-color:rgba(121,74,35,.3) transparent;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  scroll-padding-inline:10px;touch-action:pan-x;
+}
+#cm-books .cm-bookshelf-row::before,#cm-books .cm-bookshelf-row::after{display:none!important;content:none!important}
+#cm-books .cm-bookshelf-track{
+  width:max-content!important;min-width:100%!important;
+  height:100%!important;min-height:0!important;
+  box-sizing:border-box!important;display:flex!important;align-items:flex-end!important;
+  justify-content:flex-start!important;gap:4px!important;
+  padding:15px 10px 19px!important;margin:0!important;
+  background:none!important;box-shadow:none!important;
+}
+#cm-books .cm-bookshelf-track::before,#cm-books .cm-bookshelf-track::after{display:none!important;content:none!important}
+#cm-books .cm-art-shelf:first-child .cm-bookshelf-track{padding-left:clamp(15px,5vw,55px)!important}
+#cm-books .cm-art-shelf-lip{
+  position:absolute;z-index:4;left:-10px;right:-10px;bottom:0;height:20px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,239,205,.28),rgba(108,60,30,.1) 30%,rgba(111,56,27,.24) 99%),url('assets/amalfi-wood-plank.webp') repeat-x center center / auto 100%;
+  border-top:2px solid rgba(252,215,154,.65);border-bottom:1px solid rgba(121,73,33,.38);
+  box-shadow:0 4px 7px rgba(101,59,32,.14);
+}
+#cm-books .cm-book-spine{
+  position:relative!important;z-index:2;flex:0 0 var(--book-width,72px)!important;
+  width:var(--book-width,72px)!important;min-width:var(--book-width,72px)!important;
+  height:var(--book-height-illustrated,226px)!important;max-height:257px!important;
+  border-radius:8px 8px 4px 4px!important;
+  background-image:
+     linear-gradient(90deg,rgba(0,0,0,.13),rgba(255,255,255,.17) 15%,transparent 31%,rgba(255,255,255,.045) 70%,rgba(25,30,30,.13)),
+     url('assets/bookcloth-grain.png'),
+     linear-gradient(180deg,var(--book-main,#246B82),var(--book-dark,#164B60))!important;
+  background-size:100% 100%,160px 160px,100% 100%!important;
+  background-blend-mode:normal,soft-light,normal!important;
+  box-shadow:inset 2px 0 rgba(255,255,255,.22),inset -3px 0 rgba(27,31,32,.12),3px 6px 7px rgba(64,47,37,.21)!important;
+  transform:rotate(var(--book-tilt,0deg));transform-origin:center bottom;
+  color:var(--book-ink,#fff)!important;
+  border:1px solid rgba(64,46,37,.21)!important;border-bottom:3px solid rgba(45,47,41,.3)!important;
+  padding:0!important;overflow:hidden!important;
+}
+#cm-books .cm-book-spine.cm-book-style-1{border-radius:6px 11px 3px 3px!important}
+#cm-books .cm-book-spine.cm-book-style-2{border-radius:10px 5px 4px 4px!important}
+#cm-books .cm-book-spine:focus-visible{outline:3px solid #f5cc77;outline-offset:2px}
+#cm-books .cm-book-spine::before{top:11px!important;border-color:rgba(255,237,187,.66)!important}
+#cm-books .cm-book-spine::after{bottom:12px!important;border-color:rgba(255,237,187,.6)!important}
+#cm-books .cm-book-spine .cm-book-title-frame{z-index:2;top:31px!important;bottom:53px!important;left:5px!important;right:5px!important}
+#cm-books .cm-book-spine .cm-book-spine-title{
+  color:var(--book-ink,#fff)!important;
+  font-family:"Noto Serif TC","Songti TC",Georgia,serif!important;
+  font-weight:680!important;text-shadow:0 1px 1px rgba(0,0,0,.12)!important;
+}
+#cm-books .cm-book-spine .cm-book-spine-category{
+  bottom:24px!important;color:var(--book-ink,#fff)!important;
+  font-size:var(--book-category-size,9px)!important;font-weight:750!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.10)!important;
+}
+#cm-books .cm-book-spine:hover{transform:translateY(-7px) rotate(0deg)!important;z-index:6}
+#cm-books .cm-art-empty-message{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;color:#93684a;background:rgba(255,250,235,.88);padding:12px 17px;border:1px solid #e2c8a1;border-radius:14px;pointer-events:none;white-space:normal;text-align:center;box-shadow:0 6px 12px rgba(98,73,55,.06)}
+#cm-books .cm-library-bottom{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:17px 0 8px}
+#cm-books .cm-library-legend{display:flex;flex-wrap:wrap;gap:8px 11px;align-items:center;max-width:100%}
+#cm-books .cm-library-key{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(255,251,241,.92);border:1px solid #ead8bf;border-radius:999px;color:#805c46;font-size:11px;font-weight:650;white-space:nowrap}
+#cm-books .cm-library-key i{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid rgba(56,58,52,.14)}
+#cm-books #cm-book-retry{padding:8px 12px;font-size:11px;background:#ecf3ee;color:#4d7470;border:1px solid #b9d1ca;white-space:nowrap}
+#cm-books .cm-book-sync-status{font-size:11px;margin:4px 2px!important}
+#cm-books .cm-book-archive-card{background:linear-gradient(180deg,#fffaf1,#f5e5d0)!important;border:1px solid #ecd6bd!important}
+#cm-books .cm-book-preview{border:1px solid rgba(66,52,35,.24)}
+@media(max-width:760px){
+  #cm-books{padding:16px 12px!important;border-radius:23px!important;}
+  #cm-books .cm-library-heading{display:flex;flex-direction:column;gap:10px}
+  #cm-books .cm-library-heading h2{font-size:25px}
+  #cm-books .cm-library-heading-actions{width:100%;justify-content:stretch;display:grid;grid-template-columns:1fr 1fr}
+  #cm-books .cm-library-heading-actions .cm-book-action{min-width:0;padding:10px 9px;font-size:12px!important}
+  #cm-books .cm-bookshelf-scene{padding:20px 16px 40px!important;border-radius:18px!important}
+  #cm-books .cm-bookshelf{width:100%!important}
+  #cm-books .cm-art-shelf{height:300px;min-height:300px;flex-basis:300px}
+  #cm-books .cm-bookshelf-track{padding:15px 7px 19px!important;gap:3px!important}
+  #cm-books .cm-art-shelf:first-child .cm-bookshelf-track{padding-left:20px!important}
+  #cm-books .cm-book-spine{max-height:255px!important}
+  #cm-books .cm-library-status-chip{font-size:11px}
+  #cm-books .cm-library-bottom{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:390px){
+ #cm-books .cm-library-heading h2 em{display:block;margin:2px 0 0;font-size:14px}
+ #cm-books .cm-bookshelf-scene{padding-left:14px!important;padding-right:14px!important}
+}
+
+
+/* ==========================================================
+   Casa Marina v13.1 : reference-led Amalfi photo + clothbound
+   books. Isolated class names avoid historical book CSS clashes.
+   ========================================================== */
+#cm-books.am-library{
+  background:radial-gradient(circle at 89% 0%,#ffedc9 0%,transparent 35%),linear-gradient(155deg,#fffbf5 0%,#fff7ed 60%,#f9ead6 100%)!important;
+  border:1px solid #eadac1!important;
+  border-radius:34px!important;
+  padding:24px clamp(14px,2.8vw,34px) 22px!important;
+  box-shadow:0 12px 36px rgba(109,66,31,.10),inset 0 1px 1px #fff!important;
+  color:#66432b!important;
+  overflow:hidden!important;
+}
+#cm-books.am-library .am-library-header{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:13px;align-items:center;margin:0 0 18px;padding:0 0 12px;border-bottom:1px solid #ead9c2;min-width:0;position:relative}
+#cm-books .am-heading-mark{font-size:32px;filter:drop-shadow(0 2px 2px rgba(143,92,29,.12));align-self:start;text-align:center}
+#cm-books .am-header-kicker{font:600 10px/1.4 Georgia,serif;letter-spacing:.17em;color:#b59370;margin-bottom:4px}
+#cm-books .am-header-copy{min-width:0}
+#cm-books .am-title-line{display:flex;gap:15px;align-items:baseline;flex-wrap:wrap}
+#cm-books .am-title-line h2{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif!important;font-size:clamp(29px,2.7vw,42px)!important;font-weight:700!important;line-height:1.28!important;letter-spacing:.07em!important;color:#63381d!important;margin:0!important}
+#cm-books .am-title-divider{color:#a16e44;font-family:Georgia,serif;font-size:25px;align-self:center}
+#cm-books .am-english-heading{font:italic 19px/1.3 Georgia,"Times New Roman",serif!important;color:#90643c!important;letter-spacing:.02em}
+#cm-books .am-header-flourish{font-size:12px;letter-spacing:13px;color:#c99d5b;line-height:1.1;margin-left:18px}
+#cm-books .am-header-actions{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+#cm-books .am-main-action,#cm-books .am-light-action{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif!important;border-radius:999px!important;padding:12px 18px!important;font-size:14px!important;font-weight:650!important;line-height:1.4!important;white-space:nowrap!important;cursor:pointer!important;transition:transform .2s ease,filter .2s ease!important}
+#cm-books .am-main-action{background:linear-gradient(180deg,#ea8060,#c95039)!important;border:1px solid #b34d36!important;color:#fff9ec!important;box-shadow:0 4px 8px rgba(156,69,38,.20),inset 0 1px rgba(255,255,255,.32)!important}
+#cm-books .am-light-action{background:#fff4e4!important;border:1px solid #dfb691!important;color:#6d472e!important;box-shadow:0 2px 5px rgba(116,75,45,.08)!important}
+#cm-books .am-main-action:hover,#cm-books .am-light-action:hover{transform:translateY(-2px);filter:brightness(1.04)}
+#cm-books .am-light-action span{border-radius:999px;padding:1px 7px;background:#f7e4ce;margin-left:3px}
+#cm-books .am-shelf-count{display:inline-flex;align-items:center;gap:9px;background:#fff3d9;border:1px solid #e6c89b;padding:8px 16px;border-radius:999px;font:600 12px/1.4 "Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;color:#80543a;margin-bottom:13px;box-shadow:0 2px 8px rgba(114,73,34,.06)}
+#cm-books .am-shelf-count strong{font-family:Georgia,serif;font-size:15px}
+#cm-books .am-bookshelf-window{position:relative;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#c99b70 transparent;border-radius:20px;border:1px solid #deb98e;box-shadow:0 10px 24px rgba(94,55,26,.18);background:#e3bc88}
+#cm-books .am-bookcase-pages{width:100%;min-width:0;display:flex;flex-direction:column;gap:12px}
+#cm-books .am-bookcase-stage{width:100%;min-width:0;aspect-ratio:3/2;position:relative;overflow:hidden;background:url('assets/amalfi-reading-room.webp') center center/100% 100% no-repeat;isolation:isolate}
+#cm-books .am-shelf-level{position:absolute;left:11%;right:6%;height:23%;z-index:2;pointer-events:none}
+#cm-books .am-level-1{bottom:59.1%}
+#cm-books .am-level-2{bottom:34.1%}
+#cm-books .am-level-3{bottom:6.6%}
+#cm-books .am-shelf-books{height:100%;display:flex;align-items:flex-end;justify-content:flex-start;gap:4px;padding:0 1px;pointer-events:auto;min-width:0}
+#cm-books .am-book{position:relative;display:block;flex:0 0 var(--am-spine-width,51px)!important;width:var(--am-spine-width,51px)!important;height:var(--am-spine-height,125px)!important;margin:0!important;padding:0!important;border:1px solid rgba(74,51,35,.33)!important;border-bottom:2px solid rgba(54,39,29,.45)!important;border-radius:5px 7px 2px 2px!important;background:
+  linear-gradient(90deg,rgba(20,30,26,.20),rgba(255,250,220,.23) 10%,transparent 22%,rgba(255,238,197,.06) 78%,rgba(18,36,31,.18)),
+  url('assets/bookcloth-grain.png') center / 120px 120px,
+  linear-gradient(180deg,var(--am-main,#155c77),var(--am-dark,#0e415a))!important;
+background-blend-mode:normal,soft-light,normal!important;
+color:var(--am-ink,#fff1d1)!important;
+box-shadow:inset 1px 0 rgba(255,255,255,.3),inset -2px 0 rgba(18,31,29,.12),2px 5px 7px rgba(64,45,32,.3)!important;
+transform:rotate(var(--am-book-tilt,0deg));transform-origin:center bottom;cursor:pointer!important;overflow:hidden!important;outline-offset:3px!important;transition:transform .18s ease,box-shadow .18s ease!important;font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif!important}
+#cm-books .am-book:hover,#cm-books .am-book:focus-visible{transform:translateY(-8px) rotate(0deg);box-shadow:0 0 0 2px #ffd982,0 7px 18px rgba(78,47,21,.35)!important;z-index:5}
+#cm-books .am-book::before,#cm-books .am-book::after{content:"";position:absolute;left:7px;right:7px;height:1px;z-index:2;border-top:1px solid color-mix(in srgb,var(--am-ink) 78%,#e6b44a);border-bottom:1px solid rgba(255,233,166,.30);opacity:.72;pointer-events:none}
+#cm-books .am-book::before{top:8px}
+#cm-books .am-book::after{bottom:26px}
+#cm-books .am-foil-head{position:absolute;top:13px;left:0;right:0;display:block;text-align:center;color:var(--am-ink);font:600 12px/1 "Noto Serif TC","Noto Serif CJK TC",serif;opacity:.82;letter-spacing:0;pointer-events:none}
+#cm-books .am-book-title-wrap{position:absolute!important;top:24px!important;bottom:39px!important;left:4px!important;right:4px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;pointer-events:none!important;min-width:0}
+#cm-books .am-book-title{display:block;width:max-content;min-width:0;max-width:100%;height:auto;max-height:100%;white-space:normal!important;writing-mode:vertical-lr!important;text-orientation:mixed!important;direction:ltr!important;overflow-wrap:anywhere;word-break:normal;line-height:1.16!important;text-align:center!important;font-size:var(--am-title-size,12px)!important;font-weight:600!important;letter-spacing:.02em!important;color:var(--am-ink)!important;text-shadow:0 1px 1px rgba(35,24,21,.09)!important;margin:auto}
+#cm-books .am-book-english .am-book-title{position:absolute!important;left:50%!important;top:50%!important;width:calc(var(--am-spine-height,125px) - 72px)!important;max-width:none!important;max-height:calc(var(--am-spine-width,51px) - 11px)!important;height:auto!important;transform:translate(-50%,-50%) rotate(-90deg)!important;white-space:normal!important;writing-mode:horizontal-tb!important;text-align:center!important;overflow-wrap:break-word!important;word-break:normal!important;font-family:Georgia,"Times New Roman",serif!important;line-height:1.03!important;font-size:calc(var(--am-title-size,12px) - .6px)!important}
+#cm-books .am-book-ornament{position:absolute;bottom:30px;left:0;right:0;height:11px;display:flex;align-items:center;justify-content:center;color:var(--am-ink);opacity:.82;pointer-events:none}
+#cm-books .am-book-ornament svg{width:23px;height:10px;stroke:currentColor!important}
+#cm-books .am-small-flower{font:16px/1 Georgia,serif;transform:rotate(-20deg);color:inherit}
+#cm-books .am-book-category{position:absolute;bottom:6px;left:4px;right:4px;min-height:16px;padding:2px 1px 1px;max-height:22px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(245,222,161,.45);border-radius:999px;background:rgba(255,244,218,.19);font:700 var(--am-category-size,9px)/1.1 "Noto Serif TC","Noto Serif CJK TC","Songti TC",serif!important;color:var(--am-ink)!important;letter-spacing:0!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;overflow:hidden!important}
+#cm-books .am-bookcase-empty{position:absolute;left:25%;top:25%;padding:10px 15px;background:rgba(255,250,231,.94);border-radius:999px;border:1px solid #eccda4;font-size:13px;font-family:"Noto Serif TC","Songti TC",serif;color:#885a3b;box-shadow:0 4px 10px rgba(98,65,38,.08)}
+#cm-books .am-swipe-hint{display:none;margin:9px 3px 4px;color:#9c7860;font-size:11px}
+#cm-books .am-library-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 1px 6px;border-top:1px solid #edd6b7;padding-top:16px}
+#cm-books .am-category-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+#cm-books .am-legend-title{font:700 15px/1.2 "Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;color:#80502f;white-space:nowrap}
+#cm-books .am-category-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#cm-books .am-category-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:#fff8e9;border:1px solid #e8d2b7;border-radius:999px;font:600 11px/1.25 "Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;color:#805943;white-space:nowrap}
+#cm-books .am-category-chip i{display:block;flex:0 0 13px;width:13px;height:13px;border-radius:50%;border:1px solid rgba(73,54,37,.16)}
+#cm-books .am-retry-button{padding:8px 12px;border:1px solid #d6b998;background:#fff4e2;color:#79573c;border-radius:999px;cursor:pointer;font:600 11px/1.2 "Noto Serif TC","Songti TC",serif}
+#cm-books .cm-book-sync-status{font-size:11px!important;color:#98785d;margin:5px 3px!important;line-height:1.55!important}
+#cm-books .cm-book-sync-status.is-pending{color:#aa7d47!important}
+#cm-books .cm-book-sync-status.is-error{color:#ad5245!important}
+/* Book detail: coastal jacket and creamy paper panel matching the reference. */
+#cm-book-view-overlay .modal{background:#fff7eb!important;border:1px solid #e5cba8!important;box-shadow:0 22px 60px rgba(73,46,31,.22)!important}
+#cm-book-view-overlay .modal-title,#cm-book-view-overlay .cm-book-view-text{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif!important;color:#693d2a!important}
+#cm-book-view-overlay .cm-book-view-layout{grid-template-columns:minmax(150px,220px) 1fr;gap:24px}
+#cm-book-view-overlay .am-book-cover{height:270px;width:178px;max-width:100%;border-radius:8px 12px 8px 8px;border:1px solid #d5ad7d;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;overflow:hidden;box-shadow:inset 5px 0 7px rgba(83,49,27,.27),3px 12px 24px rgba(105,74,44,.23);background:linear-gradient(180deg,rgba(255,250,236,.88),rgba(255,245,223,.76) 35%,rgba(53,129,157,.14) 57%,rgba(15,78,111,.25) 99%),url('assets/amalfi-coast-hero.jpg') center/cover!important;color:#6e4026!important;padding:18px 13px 16px!important}
+#cm-book-view-overlay .am-book-cover::before{content:"";position:absolute;inset:10px;border:1px solid rgba(126,93,60,.28);pointer-events:none}
+#cm-book-view-overlay .am-book-cover-top{font:italic 9px/1.4 Georgia,serif;letter-spacing:.08em;color:#896b4e;text-align:center;z-index:1}
+#cm-book-view-overlay .am-book-cover-name{font:700 19px/1.3 "Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;color:#5e3924;text-align:center;text-shadow:0 1px 3px #fff5d9;z-index:1;overflow-wrap:anywhere}
+#cm-book-view-overlay .am-book-cover-foot{font:700 11px/1.3 "Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;letter-spacing:.06em;background:#fff3d9;border:1px solid #d7b487;border-radius:999px;padding:5px 12px;z-index:1}
+#cm-book-editor-overlay .cm-book-preview{width:86px!important;height:162px!important;border-radius:6px 7px 3px 3px!important;background-image:linear-gradient(90deg,rgba(0,0,0,.16),rgba(255,255,255,.14) 15%,transparent 65%),url('assets/bookcloth-grain.png'),linear-gradient(var(--am-main,#155c77),var(--am-dark,#0e415a))!important;background-blend-mode:normal,soft-light,normal!important;color:var(--am-ink,#fff1d1)!important;border:1px solid #a98d69!important;box-shadow:inset 3px 0 rgba(255,255,255,.22),3px 8px 15px rgba(71,55,38,.19)!important;font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif!important}
+#cm-book-editor-overlay .cm-book-preview span{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif!important;font-size:11px!important;writing-mode:vertical-lr!important}
+#cm-book-archive-overlay .am-archive-card{border:1px solid #e7cdae!important;background:linear-gradient(150deg,#fff9ee,#f8ead6)!important;box-shadow:0 5px 12px rgba(102,71,45,.07)!important}
+#cm-book-archive-overlay .am-archive-jacket{display:flex;position:relative;flex-direction:column;justify-content:space-between;align-items:center;height:185px;width:120px;max-width:100%;border:1px solid rgba(82,62,36,.34);border-radius:5px 8px 3px 3px;padding:15px 9px 9px;box-shadow:inset 4px 0 rgba(0,0,0,.16),inset -2px 0 rgba(255,255,255,.18),3px 9px 15px rgba(67,50,32,.18);color:var(--am-ink,#f9ecd1);background:linear-gradient(90deg,rgba(0,0,0,.15),rgba(255,255,255,.15) 18%,transparent 50%),url('assets/bookcloth-grain.png'),linear-gradient(180deg,var(--am-main,#155c77),var(--am-dark,#0e415a));background-blend-mode:normal,soft-light,normal;overflow:hidden}
+#cm-book-archive-overlay .am-archive-jacket::before,#cm-book-archive-overlay .am-archive-jacket::after{content:"";position:absolute;left:12px;right:12px;height:1px;border-top:1px solid currentColor;opacity:.55}
+#cm-book-archive-overlay .am-archive-jacket::before{top:11px}#cm-book-archive-overlay .am-archive-jacket::after{bottom:11px}
+#cm-book-archive-overlay .am-archive-emblem{font-size:15px;opacity:.83}
+#cm-book-archive-overlay .am-archive-title{flex:1;display:grid;place-items:center;text-align:center;min-height:0;font:600 13px/1.42 "Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;overflow-wrap:anywhere}
+#cm-book-archive-overlay .am-archive-category{font:700 9px "Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;border:1px solid currentColor;border-radius:999px;opacity:.87;padding:3px 7px}
+#cm-book-archive-overlay .am-archive-card strong{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif!important;font-size:13px!important;color:#72442e!important}
+#cm-book-archive-overlay .am-archive-meta{font-size:11px!important;color:#86644b!important}
+@media(max-width:850px){
+ #cm-books.am-library{padding:20px 14px 18px!important}
+ #cm-books .am-library-header{grid-template-columns:40px minmax(0,1fr);gap:8px 10px}
+ #cm-books .am-heading-mark{font-size:26px}
+ #cm-books .am-header-actions{grid-column:1/-1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #cm-books .am-main-action,#cm-books .am-light-action{font-size:12px!important;padding:10px 9px!important}
+ #cm-books .am-title-line{gap:8px}
+ #cm-books .am-title-line h2{font-size:28px!important}
+ #cm-books .am-english-heading{font-size:14px!important}
+ #cm-books .am-title-divider{font-size:18px}
+ #cm-books .am-swipe-hint{display:block}
+ #cm-books .am-bookcase-pages{width:925px;min-width:925px;max-width:none}
+ #cm-books .am-bookshelf-window{scroll-snap-type:x proximity}
+ #cm-books .am-bookcase-stage{width:925px;min-width:925px;scroll-snap-align:start}
+ #cm-books .am-library-footer{align-items:flex-start}
+ #cm-book-view-overlay .cm-book-view-layout{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+ #cm-books .am-title-line{display:block}
+ #cm-books .am-title-divider{display:none}
+ #cm-books .am-english-heading{display:block;margin-top:3px}
+ #cm-books .am-header-flourish{display:none}
+ #cm-books .am-category-chip{font-size:10px;padding:5px 8px}
+}
+
 </style>
 </head>
 <body>
@@ -1604,7 +1847,19 @@
       <form id="v9-count-form" class="v9-form"><label for="v9-count-title">日子的名稱</label><input id="v9-count-title" placeholder="例如：海邊小旅行" required maxlength="100"><label for="v9-count-date">日期</label><div class="v9-fields"><input id="v9-count-date" type="date" required><label class="muted cm-count-yearly"><input id="v9-count-yearly" type="checkbox"> 每年重複</label></div><label class="cm-theme-label">選一個喜歡的節慶／季節配色</label><div id="v9-theme-picker" class="cm-theme-picker" role="group" aria-label="倒數日配色選擇"></div><input type="hidden" id="v9-count-theme" value="summer"><div class="cm-count-edit-actions"><button type="button" id="v9-count-delete-edit" class="cm-delete-in-editor" hidden>刪除這個倒數日</button><button type="submit" id="v9-count-save">儲存這個期待的日子 ♡</button></div></form>
     </dialog></section>
 
-  <section class="v9-card cm-books-card" id="cm-books" aria-label="待看書架"><div class="overline">13 / LITTLE BOOKS TO READ</div><h2>待看書架 📚</h2><p class="muted">把想看的書輕輕放上書架；看完之後，再收進已讀收藏。</p><div class="cm-bookshelf-scene"><div class="cm-bookshelf-art" aria-hidden="true"><span class="cm-bookshelf-sun"></span><span class="cm-bookshelf-leaf leaf-a"></span><span class="cm-bookshelf-leaf leaf-b"></span></div><div id="cm-bookshelf" class="cm-bookshelf" aria-live="polite"></div></div><p id="cm-book-sync-status" class="cm-book-sync-status" role="status" aria-live="polite">書籍會先儲存在此裝置，並在連線後同步 Google 試算表。</p><p id="cm-book-category-sync-status" class="cm-book-sync-status" role="status" aria-live="polite"></p><div class="cm-book-actions"><button id="cm-book-archive-open" class="cm-book-action ghost" type="button" aria-haspopup="dialog">📚 已讀收藏 <span id="cm-book-finished-count">0</span></button><button id="cm-book-open" class="cm-book-action" type="button" aria-haspopup="dialog">＋ 新增想看的書</button><button id="cm-book-retry" class="cm-book-action retry" type="button">↻ 檢查同步</button></div></section>
+  <section class="v9-card cm-books-card am-library" id="cm-books" aria-label="待看書架">
+    <div class="am-library-header">
+      <div class="am-heading-mark" aria-hidden="true">🍋</div>
+      <div class="am-header-copy"><div class="am-header-kicker">CASA MARINA · THE LITTLE LIBRARY</div><div class="am-title-line"><h2>待看書架</h2><span class="am-title-divider" aria-hidden="true">/</span><span class="am-english-heading">Little Books to Read</span></div><div class="am-header-flourish" aria-hidden="true">﹏ ﹏ ﹏</div></div>
+      <div class="am-header-actions"><button id="cm-book-open" class="am-main-action" type="button" aria-haspopup="dialog">＋ 新增想看的書</button><button id="cm-book-archive-open" class="am-light-action" type="button" aria-haspopup="dialog">▣ 已讀收藏 <span id="cm-book-finished-count">0</span></button></div>
+    </div>
+    <div class="am-shelf-count">▤ 待看書架 <span aria-hidden="true">│</span> 未閱讀的書・<strong id="cm-book-unread-count">0</strong> 本</div>
+    <div class="am-bookshelf-window" aria-label="阿瑪菲木書櫃，手機可左右滑動瀏覽完整書櫃" tabindex="0"><div id="cm-bookshelf" class="am-bookcase-pages" aria-live="polite"></div></div>
+    <p class="am-swipe-hint">在手機上可左右滑動書櫃，欣賞每一本書 ♡</p>
+    <div class="am-library-footer"><div class="am-category-legend"><span class="am-legend-title">❦ 書籍類別</span><div class="am-category-chips" id="cm-library-legend" aria-label="書籍類別與色彩"></div></div><button id="cm-book-retry" class="am-retry-button" type="button">↻ 檢查同步</button></div>
+    <p id="cm-book-sync-status" class="cm-book-sync-status" role="status" aria-live="polite">書籍會先儲存在此裝置，並在連線後同步 Google 試算表。</p>
+    <p id="cm-book-category-sync-status" class="cm-book-sync-status" role="status" aria-live="polite"></p>
+  </section>
 
   <section class="v9-card cm-money-card" id="cm-money-card" aria-label="我的待收款">
     <div class="overline">12 / LITTLE MONEY NOTES</div><h2>我的待收款 ♡</h2>
@@ -1634,7 +1889,7 @@
 
 <div class="overlay" id="cm-book-editor-overlay" hidden><section class="modal modal-small cm-book-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-editor-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">LITTLE BOOKS TO READ</div><h2 class="modal-title" id="cm-book-editor-title">新增想看的書</h2><p class="modal-description">寫下書名與類別，它就會站上你的海邊書架。</p></div><button class="modal-close" data-close-modal aria-label="關閉新增書籍視窗">✕</button></div></div><div class="modal-main"><form id="cm-book-form" class="simple-form"><input type="hidden" id="cm-book-id"><div class="field-grid"><div class="field wide"><label for="cm-book-title">書名 *</label><input id="cm-book-title" maxlength="120" required placeholder="例如：原子習慣"></div><div class="field wide"><label for="cm-book-category">書籍類別</label><div class="cm-category-select-row"><span id="cm-category-selected-dot" class="cm-category-selected-dot" aria-hidden="true"></span><select id="cm-book-category"><option value="">未分類</option><option value="__new__">＋ 新增類別並選顏色…</option></select></div><p class="cm-category-help">同一個類別會使用相同書背顏色，並同步到所有裝置。</p></div><div id="cm-book-new-category" class="field wide cm-book-new-category" hidden><div class="cm-new-category-heading">建立新的書籍類別</div><div class="cm-new-category-fields"><label for="cm-book-new-category-name">類別名稱<input id="cm-book-new-category-name" maxlength="40" placeholder="例如：教育、小說、心理"></label><label for="cm-book-new-category-color">挑選書背顏色<input id="cm-book-new-category-color" type="color" value="#087FAE" aria-label="選擇新類別書背顏色"></label></div><div id="cm-book-color-presets" class="cm-book-color-presets" role="group" aria-label="推薦類別顏色"></div></div></div><div class="field-grid cm-book-optional-fields"><div class="field wide"><label for="cm-book-author">作者（選填）</label><input id="cm-book-author" maxlength="160" placeholder="例如：James Clear，可留空"></div><div class="field wide"><label for="cm-book-publisher">出版社（選填）</label><input id="cm-book-publisher" maxlength="160" placeholder="例如：方智，可留空"></div></div><p class="cm-book-optional-hint">作者與出版社不會顯示在書背，點開書本才能看到。</p><div class="cm-book-preview-wrap"><div class="cm-book-preview-label">書背預覽</div><div class="cm-book-preview" id="cm-book-preview-spine"><span id="cm-book-preview-title">BOOK TITLE</span><small id="cm-book-preview-category">CATEGORY</small></div></div><div class="editor-actions"><button type="button" class="neutral-btn" data-close-modal>取消</button><button type="submit" class="primary-btn" id="cm-book-save">把它放上書架 ♡</button></div></form></div></section></div>
 
-<div class="overlay" id="cm-book-view-overlay" hidden><section class="modal cm-book-view-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-view-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">BOOKSHELF · CASA MARINA</div><h2 class="modal-title" id="cm-book-view-title">書本內容</h2><p class="modal-description" id="cm-book-view-meta">把想讀的故事，先留在這裡。</p></div><button class="modal-close" data-close-modal aria-label="關閉書本內容">✕</button></div></div><div class="modal-main"><div class="cm-book-view-layout"><div class="cm-book-view-art"><div class="cm-book-spine-large" id="cm-book-view-spine"><div class="cm-book-spine-text" id="cm-book-view-spine-text">BOOK</div><div class="cm-book-spine-category" id="cm-book-view-spine-category">類別</div></div></div><div class="cm-book-view-copy"><div class="cm-book-detail-label" id="cm-book-view-category">未分類</div><p class="cm-book-view-text" id="cm-book-view-text"></p><div class="cm-book-metadata" id="cm-book-view-metadata" hidden><div id="cm-book-view-author-row" hidden><span>作者</span><strong id="cm-book-view-author"></strong></div><div id="cm-book-view-publisher-row" hidden><span>出版社</span><strong id="cm-book-view-publisher"></strong></div></div><div class="cm-book-view-dates" id="cm-book-view-dates"></div><div class="cm-book-detail-actions"><button type="button" class="primary-btn" id="cm-book-view-finish">✓ 收進已讀收藏</button><button type="button" class="primary-btn" id="cm-book-view-restore" hidden>↺ 放回待看書架</button><button type="button" class="neutral-btn" id="cm-book-view-edit">編輯書本</button><button type="button" class="neutral-btn" id="cm-book-view-delete">移除這本書</button></div></div></div></div></section></div>
+<div class="overlay" id="cm-book-view-overlay" hidden><section class="modal cm-book-view-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-view-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">BOOKSHELF · CASA MARINA</div><h2 class="modal-title" id="cm-book-view-title">書本內容</h2><p class="modal-description" id="cm-book-view-meta">把想讀的故事，先留在這裡。</p></div><button class="modal-close" data-close-modal aria-label="關閉書本內容">✕</button></div></div><div class="modal-main"><div class="cm-book-view-layout"><div class="cm-book-view-art"><div class="am-book-cover" id="cm-book-view-spine"><div class="am-book-cover-top">CASA MARINA · BOOK NOTES</div><div class="am-book-cover-name" id="cm-book-view-spine-text">BOOK</div><div class="am-book-cover-foot" id="cm-book-view-spine-category">類別</div></div></div><div class="cm-book-view-copy"><div class="cm-book-detail-label" id="cm-book-view-category">未分類</div><p class="cm-book-view-text" id="cm-book-view-text"></p><div class="cm-book-metadata" id="cm-book-view-metadata" hidden><div id="cm-book-view-author-row" hidden><span>作者</span><strong id="cm-book-view-author"></strong></div><div id="cm-book-view-publisher-row" hidden><span>出版社</span><strong id="cm-book-view-publisher"></strong></div></div><div class="cm-book-view-dates" id="cm-book-view-dates"></div><div class="cm-book-detail-actions"><button type="button" class="primary-btn" id="cm-book-view-finish">✓ 收進已讀收藏</button><button type="button" class="primary-btn" id="cm-book-view-restore" hidden>↺ 放回待看書架</button><button type="button" class="neutral-btn" id="cm-book-view-edit">編輯書本</button><button type="button" class="neutral-btn" id="cm-book-view-delete">移除這本書</button></div></div></div></div></section></div>
 
 <div class="overlay" id="cm-book-archive-overlay" hidden><section class="modal cm-book-archive-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-archive-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">BOOK ARCHIVE · LITTLE LIBRARY</div><h2 class="modal-title" id="cm-book-archive-title">已讀收藏 📚</h2><p class="modal-description">這裡收藏你已經讀完的書，也收藏你走過的閱讀時光。</p></div><button class="modal-close" data-close-modal aria-label="關閉已讀收藏視窗">✕</button></div></div><div class="modal-main"><div class="cm-book-archive-head"><div class="cm-book-archive-summary" id="cm-book-archive-summary">0 本已完成</div><label class="cm-book-archive-filter">類別<select id="cm-book-archive-category"><option value="all">全部類別</option></select></label></div><div id="cm-book-archive-list" class="cm-book-archive-grid" aria-live="polite"></div></div></section></div>
 
@@ -2444,7 +2699,7 @@ function bookCategoryList(){
 function bookCategoryFind(name){return bookCategoryList().find(x=>bookCategoryKey(x.name)===bookCategoryKey(name))}
 function bookCategoryFallbackColor(name){
  let hash=0;for(const ch of bookCategoryKey(name))hash=(Math.imul(hash,31)+ch.charCodeAt(0))>>>0;
- return ['#087FAE', '#00A7B5', '#FF7654', '#F1C348', '#20AB8E', '#5279E4', '#C86AC7', '#F4668F'][hash%8];
+ return BOOK_PALETTES[hash%BOOK_PALETTES.length].main;
 }
 function bookCategoryValidColor(color){return /^#[0-9a-fA-F]{6}$/.test(String(color||''))}
 function bookCategoryShade(hex,multiplier){
@@ -2623,15 +2878,17 @@ async function bookRetry(){
 function bookIsCompleted(x){return x.completed===true||String(x.completed).toLowerCase()==='true'}
 /* Coastal Mediterranean palette: vivid sea blue, turquoise, Amalfi coral, sunshine yellow, sea glass, cobalt, bougainvillea, pink. */
 const BOOK_PALETTES=[
- {main:'#087FAE',dark:'#05618B',ink:'#ffffff'},
- {main:'#00A7B5',dark:'#087B91',ink:'#ffffff'},
- {main:'#FF7654',dark:'#D8533B',ink:'#ffffff'},
- {main:'#F1C348',dark:'#CB952A',ink:'#24465D'},
- {main:'#20AB8E',dark:'#117C75',ink:'#ffffff'},
- {main:'#5279E4',dark:'#3056B2',ink:'#ffffff'},
- {main:'#C86AC7',dark:'#914A9A',ink:'#ffffff'},
- {main:'#F4668F',dark:'#C34670',ink:'#ffffff'}
-];
+ {main:'#155c77',dark:'#0e415a',ink:'#fff0cc'},  // 深海藍
+ {main:'#f1dfbf',dark:'#c9ad81',ink:'#65462f'},  // 亞麻奶油
+ {main:'#6baeb2',dark:'#367d87',ink:'#16465d'},  // 海水青
+ {main:'#dd6247',dark:'#b24535',ink:'#fff4d9'},  // 陶土珊瑚
+ {main:'#efb63c',dark:'#cd9326',ink:'#633f22'},  // 阿瑪菲檸檬
+ {main:'#818e57',dark:'#586a41',ink:'#fff2d6'},  // 橄欖
+ {main:'#2d7094',dark:'#1d516e',ink:'#fff3df'},  // 鈷藍
+ {main:'#efaf91',dark:'#c17f67',ink:'#593e30'},  // 桃色
+ {main:'#a5cdc7',dark:'#6b9b9a',ink:'#24526a'},  // 海玻璃
+ {main:'#29516c',dark:'#1b3851',ink:'#fff2d7'}   // 群青
+]
 function bookInk(color){
  const rgb=[1,3,5].map(n=>parseInt(color.slice(n,n+2),16)/255);
  const luminance=rgb.map(c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4);
@@ -2640,40 +2897,49 @@ function bookInk(color){
 function bookPalette(x,index=0){
  const category=String(x?.category||'').trim()||'未分類';
  const saved=bookCategoryFind(category);
- const color=saved?.color||bookCategoryFallbackColor(category);
- return {main:color,dark:bookCategoryShade(color,.78),ink:bookInk(color),height:16};
+ // Refresh the pre-2026-12-02 palette visually; do not rewrite a user's Google Sheet.
+ // Categories created after the redesign still honor their own selected color.
+ const refreshed=bookCategoryFallbackColor(category);
+ const created=Number(saved?.createdAt)||0;
+ const chosen=bookCategoryValidColor(saved?.color)?String(saved.color):'';
+ const color=chosen&&(created>=Date.parse('2026-12-02T11:00:00+08:00')||BOOK_PALETTES.some(p=>p.main.toLowerCase()===chosen.toLowerCase()))?chosen:refreshed;
+ const match=BOOK_PALETTES.find(p=>p.main.toLowerCase()===color.toLowerCase());
+ return {main:color,dark:bookCategoryShade(color,.83),ink:match?.ink||bookInk(color),height:16};
 }
-function bookSpineSizing(title, index=0){
- // Use full book title, measured in approximate CJK-width units, with
- // left-to-right vertical columns (vertical-lr) rather than ellipses.
+function bookSpineSizing(title,index=0){
  const text=String(title||'未命名').trim();
  let units=0;
- for(const ch of text){
-   if(/\s/.test(ch))units+=.45;
-   else if(/[\x00-\x7F]/.test(ch))units+=/[MW@#%]/.test(ch)?.87:.58;
-   else units+=1;
- }
- // Wider spines for genuinely lengthy titles; use a legible minimum type size.
- const long=units>20, veryLong=units>39;
- const width=units<=9?59:units<=17?68:units<=28?78:units<=45?90:102;
- const size=units<=8?18:units<=15?16:units<=25?14:units<=36?12.5:units<=52?11:10.5;
- const height=units<=11?198:units<=23?216:units<=40?232:246;
- const tilt=[0,-1.2,.7,0,1.1,-.6,0][index%7];
- return {width,height,size,tilt};
+ for(const ch of text)units+=/\s/.test(ch)?.42:/[\x00-\x7F]/.test(ch)?.55:1;
+ return {
+   width:units<=6?51:units<=14?56:units<=25?62:units<=40?71:82,
+   height:units<=9?130:units<=20?135:units<=35?140:145,
+   size:units<=7?14.2:units<=16?13.3:units<=28?12.1:units<=43?11:10,
+   tilt:[0,.3,-.3,0,.4,-.2,0][index%7]
+ };
 }
 function bookShelfMarkup(items){
- if(!items.length)return '<div class="cm-books-empty">書架現在還空空的。<br>按「＋ 新增想看的書」，把第一本書放上去吧 📚</div>';
- const groups=[];for(let i=0;i<items.length;i+=7)groups.push(items.slice(i,i+7));
- return groups.map((group,gi)=>`<div class="cm-bookshelf-row" role="region" aria-label="第 ${gi+1} 層書架，可左右滑動"><div class="cm-bookshelf-track">${group.map((item,idx)=>{
-  const p=bookPalette(item,gi*7+idx), fit=bookSpineSizing(item.title,gi*7+idx);
-  const safe=esc(item.title||'未命名書本');
-  const category=esc(item.category||'未分類');
-  const kind=(gi+idx)%3;
-  // Latin-only titles read naturally along a Western book spine (bottom to top).
-  // Mixed and CJK titles retain vertical-lr columns from left to right.
-  const englishTitle=/[A-Za-z]/.test(String(item.title||'')) && !/[\u3400-\u9fff\uF900-\uFAFF]/u.test(String(item.title||''));
-  return `<button type="button" class="cm-book-spine cm-book-style-${kind}${englishTitle?' cm-book-spine-english':''}" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};--book-ink:${p.ink};--book-width:${fit.width}px;--book-height-illustrated:${fit.height}px;--book-title-size:${fit.size}px;--book-category-size:${Math.min(10,Math.max(8,Math.floor((fit.width-12)/Math.min(Math.max(1,[...String(item.category||"未分類")].length),6))))}px;--book-tilt:${fit.tilt}deg" title="${safe}" aria-label="查看書本：${safe}"><span class="cm-book-title-frame"><span class="cm-book-spine-title">${safe}</span></span><small class="cm-book-spine-category">${category}</small></button>`;
- }).join('')}</div></div>`).join('');
+ const spread=21;
+ const paneCount=Math.max(1,Math.ceil(items.length/spread));
+ const waves='<svg viewBox="0 0 38 14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true"><path d="M1 4c5-3 8 3 13 0s8-3 13 0 6 2 10-1M1 10c5-3 8 3 13 0s8-3 13 0 6 2 10-1"/></svg>';
+ const botanical='<svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 15c7-8 13-9 24-9M10 12c-7-1-8-5-8-5 6-1 9 0 10 3M16 9c-4-3-3-7-3-7 5 1 7 3 6 5M21 7c1 6 5 8 5 8 1-6 1-8-2-10"/></svg>';
+ return Array.from({length:paneCount},(_,pane)=>{
+  const section=items.slice(pane*spread,(pane+1)*spread);
+  const rows=[0,1,2].map((level)=>{
+   const segment=section.slice(level*7,level*7+7);
+   const controls=segment.map((item,idx)=>{
+    const palette=bookPalette(item),fit=bookSpineSizing(item.title,pane*spread+level*7+idx);
+    const category=esc(item.category||'未分類');
+    const title=esc(item.title||'未命名書本');
+    const english=/[A-Za-z]/.test(item.title||'')&&!/[\u3400-\u9fff\uF900-\uFAFF]/u.test(item.title||'');
+    const icon=(idx+level)%3===0?botanical:((idx+level)%3===1?waves:'<span class="am-small-flower" aria-hidden="true">❧</span>');
+    const catlen=[...String(item.category||'未分類')].length;
+    const catFont=catlen>7?7:catlen>4?8:9;
+    return `<button type="button" class="am-book${english?' am-book-english':''}" data-book-open="${esc(item.id)}" title="${title}" aria-label="查看書本：${title}" style="--am-main:${palette.main};--am-dark:${palette.dark};--am-ink:${palette.ink};--am-spine-width:${fit.width}px;--am-spine-height:${fit.height}px;--am-title-size:${fit.size}px;--am-book-tilt:${fit.tilt}deg;--am-category-size:${catFont}px"><span class="am-foil-head" aria-hidden="true">❦</span><span class="am-book-title-wrap"><span class="am-book-title">${title}</span></span><span class="am-book-ornament">${icon}</span><span class="am-book-category">${category}</span></button>`;
+   }).join('');
+   return `<div class="am-shelf-level am-level-${level+1}"><div class="am-shelf-books">${controls}</div></div>`;
+  }).join('');
+  return `<div class="am-bookcase-stage" aria-label="第 ${pane+1} 座阿瑪菲書櫃">${rows}${!section.length?'<span class="am-bookcase-empty">讓第一本想讀的書，陪你遇見新的風景 ♡</span>':''}</div>`;
+ }).join('');
 }
 let currentBookId='';
 function renderBooks(){
@@ -2681,6 +2947,12 @@ function renderBooks(){
  const finished=bookItems().filter(bookIsCompleted).sort((a,b)=>String(b.completedDate||'').localeCompare(String(a.completedDate||''))||Number(b.createdAt)-Number(a.createdAt));
  const shelf=$('#cm-bookshelf');if(shelf)shelf.innerHTML=bookShelfMarkup(unread);
  const count=$('#cm-book-finished-count');if(count)count.textContent=String(finished.length);
+ const unreadCount=$('#cm-book-unread-count');if(unreadCount)unreadCount.textContent=String(unread.length);
+ const legend=$('#cm-library-legend');
+ if(legend){
+   const cats=[...new Set(bookItems().map(x=>String(x.category||'未分類').trim()||'未分類'))].slice(0,9);
+   legend.innerHTML=cats.map(category=>`<span class="am-category-chip"><i style="background:${bookPalette({category}).main}"></i>${esc(category)}</span>`).join('')||'<span class="am-category-chip"><i style="background:#155c77"></i>等待好書加入</span>';
+ }
  renderBookArchive();
 }
 function renderBookArchive(){
@@ -2694,7 +2966,7 @@ function renderBookArchive(){
  const filtered=finished.filter(x=>chosen==='all'||(String(x.category||'未分類').trim()||'未分類')===chosen)
    .sort((a,b)=>String(b.completedDate||'').localeCompare(String(a.completedDate||''))||Number(b.createdAt)-Number(a.createdAt));
  $('#cm-book-archive-summary').textContent=`${filtered.length} 本已讀收藏`;
- $('#cm-book-archive-list').innerHTML=filtered.length?filtered.map((item,idx)=>{const p=bookPalette(item,idx);return `<button type="button" class="cm-book-archive-card" data-book-open="${esc(item.id)}" style="--book-main:${p.main};--book-dark:${p.dark};--book-ink:${p.ink};"><div class="cm-book-mini"><span class="cm-book-spine-title">${esc(item.title||'未命名')}</span><small class="cm-book-spine-category">${esc(item.category||'未分類')}</small></div><strong>${esc(item.title||'未命名書本')}</strong><span>類別：${esc(item.category||'未分類')}<br>加入：${esc(formatIdeaDate(item.createdAt))}<br>讀完：${esc(item.completedDate||'未填日期')}</span></button>`}).join(''):'<div class="cm-book-archive-empty">你還沒有收進已讀收藏的書。<br>等你讀完第一本書，再把它珍藏進來吧 ♡</div>';
+ $('#cm-book-archive-list').innerHTML=filtered.length?filtered.map((item,idx)=>{const p=bookPalette(item,idx);return `<button type="button" class="cm-book-archive-card am-archive-card" data-book-open="${esc(item.id)}" style="--am-main:${p.main};--am-dark:${p.dark};--am-ink:${p.ink}"><span class="am-archive-jacket"><span class="am-archive-emblem">❦</span><span class="am-archive-title">${esc(item.title||'未命名')}</span><small class="am-archive-category">${esc(item.category||'未分類')}</small></span><strong>${esc(item.title||'未命名書本')}</strong><span class="am-archive-meta">${esc(item.category||'未分類')} · 讀完：${esc(item.completedDate||'未填日期')}</span></button>`}).join(''):'<div class="cm-book-archive-empty">這個收藏室正在等你讀完第一本書 ♡</div>';
 }
 
 function renderBookCategorySelect(selected=''){
@@ -2709,7 +2981,7 @@ function updateBookCategoryInputs(){
  const isNew=$('#cm-book-category').value==='__new__';
  $('#cm-book-new-category').hidden=!isNew;
  const name=isNew?$('#cm-book-new-category-name').value.trim():$('#cm-book-category').value;
- const color=isNew?$('#cm-book-new-category-color').value:(bookCategoryFind(name)?.color||bookCategoryFallbackColor(name||'未分類'));
+ const color=isNew?$('#cm-book-new-category-color').value:bookPalette({category:name||'未分類'}).main;
  $('#cm-category-selected-dot').style.background=color;
  updateBookPreview();
 }
@@ -2717,7 +2989,7 @@ function resetBookForm(){
  $('#cm-book-form').reset();$('#cm-book-id').value='';
  $('#cm-book-editor-title').textContent='新增想看的書';
  $('#cm-book-save').textContent='把它放上書架 ♡';
- $('#cm-book-new-category-color').value='#087FAE';
+ $('#cm-book-new-category-color').value='#246B82';
  renderBookCategorySelect('');
 }
 function updateBookPreview(){
@@ -2726,7 +2998,7 @@ function updateBookPreview(){
  const category=isNew?($('#cm-book-new-category-name').value.trim()||'新類別'):($('#cm-book-category').value||'未分類');
  const color=isNew?$('#cm-book-new-category-color').value:bookPalette({category}).main;
  const preview=$('#cm-book-preview-spine');
- if(preview){preview.style.background=`linear-gradient(180deg,${color},${bookCategoryShade(color,.78)})`;preview.style.color=bookInk(color)}
+ if(preview){preview.style.setProperty('--am-main',color);preview.style.setProperty('--am-dark',bookCategoryShade(color,.78));preview.style.setProperty('--am-ink',bookInk(color));preview.style.removeProperty('background');preview.style.removeProperty('color')}
  $('#cm-book-preview-title').textContent=title;
  $('#cm-book-preview-category').textContent=category;
 }
@@ -2736,7 +3008,7 @@ function openBookEditor(item){
    $('#cm-book-editor-title').textContent='編輯書架上的書';
    $('#cm-book-save').textContent='儲存修改';
  }else{$('#cm-book-form').reset();$('#cm-book-id').value='';$('#cm-book-editor-title').textContent='新增想看的書';$('#cm-book-save').textContent='把它放上書架 ♡'}
- $('#cm-book-new-category-name').value='';$('#cm-book-new-category-color').value='#087FAE';
+ $('#cm-book-new-category-name').value='';$('#cm-book-new-category-color').value='#246B82';
  renderBookCategorySelect(item?.category||'');
  window.CasaModal?.open('cm-book-editor-overlay');$('#cm-book-title')?.focus();
 }
@@ -2760,7 +3032,7 @@ function openBookView(bookId){
  $('#cm-book-view-author-row').hidden=!hasAuthor;$('#cm-book-view-publisher-row').hidden=!hasPublisher;
  $('#cm-book-view-author').textContent=book.author||'';$('#cm-book-view-publisher').textContent=book.publisher||'';
  $('#cm-book-view-dates').innerHTML=`<div>加入書架：${esc(formatIdeaDate(book.createdAt))}</div>${completed?`<div>完成閱讀：${esc(book.completedDate||'未填日期')}</div>`:''}`;
- const spine=$('#cm-book-view-spine');if(spine){spine.style.background=`linear-gradient(180deg,${palette.main},${palette.dark})`;spine.style.color=palette.ink}
+ const spine=$('#cm-book-view-spine');if(spine){spine.style.setProperty('--am-main',palette.main);spine.style.setProperty('--am-dark',palette.dark);spine.style.setProperty('--am-ink',palette.ink);spine.style.removeProperty('background');spine.style.removeProperty('color')}
  $('#cm-book-view-spine-text').textContent=book.title||'BOOK';
  $('#cm-book-view-spine-category').textContent=book.category||'未分類';
  $('#cm-book-view-finish').hidden=completed;
