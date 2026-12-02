@@ -11,7 +11,7 @@
   <title>願每一天，都有一點海的自由。｜Casa Marina</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <style>
     :root{--ink:#294451;--deep:#245C80;--sea:#73B3C2;--sky:#A5D0D7;--cream:#F7F0E6;--paper:#FFFDF8;--coral:#EB947C;--lemon:#E7C16E;--mint:#E8F1EA;--line:#DDD6C7;--muted:#788B8E;--radius:24px;--shadow:0 13px 35px rgba(58,75,76,.075);color-scheme:light}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:var(--cream);color:var(--ink);font-family:"DM Sans","Noto Sans TC",sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
@@ -1888,7 +1888,7 @@ transform:rotate(var(--am-book-tilt,0deg));transform-origin:center bottom;cursor
 #cm-books .am14-book.is-en .am14-title-text{position:absolute;left:50%;top:50%;width:calc(var(--th)*var(--u));max-height:calc((var(--bw) - 12)*var(--u));overflow:hidden;transform:translate(-50%,-50%) rotate(-90deg);font-family:Georgia,"Times New Roman",serif;line-height:1.12;text-wrap:balance}
 #cm-books .am14-orn{position:absolute;left:0;right:0;bottom:calc(38*var(--u));height:calc(15*var(--u));display:flex;justify-content:center;align-items:center;color:var(--gold);opacity:.95;pointer-events:none}
 #cm-books .am14-orn svg{width:calc(30*var(--u));height:calc(15*var(--u))}
-#cm-books .am14-cat{position:absolute;left:50%;bottom:calc(9*var(--u));transform:translateX(-50%);max-width:calc((var(--bw) - 10)*var(--u));min-width:calc(40*var(--u));padding:calc(3*var(--u)) calc(8*var(--u));box-sizing:border-box;border-radius:999px;border:1px solid rgba(140,95,45,.42);background:linear-gradient(180deg,#FFF8E6,#F3E2C3);box-shadow:inset 0 1px rgba(255,255,255,.7),0 1px 1px rgba(40,20,5,.15);color:#5A3B24;font-size:calc(11.5*var(--u));font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#cm-books .am14-cat{position:absolute;left:50%;bottom:calc(9*var(--u));transform:translateX(-50%);max-width:calc((var(--bw) - 10)*var(--u));min-width:calc(40*var(--u));padding:calc(3*var(--u)) calc(8*var(--u));box-sizing:border-box;border-radius:999px;border:1px solid rgba(140,95,45,.42);background:linear-gradient(180deg,#FFF8E6,#F3E2C3);box-shadow:inset 0 1px rgba(255,255,255,.7),0 1px 1px rgba(40,20,5,.15);color:#5A3B24;font-size:calc(var(--cf,11.5)*var(--u));font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 #cm-books .am14-book.is-dark .am14-cat{background:rgba(255,240,205,.10);border-color:rgba(236,205,140,.75);color:var(--am-ink);box-shadow:none}
 
 /* Book details popover (speech bubble beside the book) */
@@ -1939,7 +1939,7 @@ transform:rotate(var(--am-book-tilt,0deg));transform-origin:center bottom;cursor
   #cm-books.am14{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible}
   #cm-books .am14-card{container-type:inline-size;border-radius:clamp(26px,2.7vw,40px);overflow:hidden;box-shadow:0 16px 40px rgba(110,66,30,.20),0 0 0 1px rgba(214,180,140,.55);background:#F8EAD6}
   #cm-books .am14-head{display:block;position:relative;height:calc(97*var(--u));margin:0;background:url('assets/amalfi-library-head.webp') 0 0/100% 100% no-repeat}
-  #cm-books .am14-title{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
   #cm-books .am14-btn{position:absolute;padding:0;border:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:1px;border-radius:999px;transition:box-shadow .16s,background .16s}
   #cm-books #cm-book-open{left:calc(834*var(--u));top:calc(44*var(--u));width:calc(245*var(--u));height:calc(51*var(--u))}
   #cm-books #cm-book-archive-open{left:calc(1105*var(--u));top:calc(45*var(--u));width:calc(195*var(--u));height:calc(50*var(--u))}
@@ -1955,6 +1955,60 @@ transform:rotate(var(--am-book-tilt,0deg));transform-origin:center bottom;cursor
   #cm-books .am14-cat-chip i{flex-basis:calc(19*var(--u));width:calc(19*var(--u));height:calc(19*var(--u))}
   #cm-books .am14-status{padding:0 calc(20*var(--u))}
 }
+
+/* v14.1 Marginalia title, editable category chips, category manager */
+#cm-books .am14-title{font-family:"Cormorant Garamond","Noto Serif TC",Georgia,serif;letter-spacing:.01em}
+#cm-books .am14-title-main{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:700;font-size:34px;line-height:1;color:#5A3019;letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,250,235,.8)}
+#cm-books .am14-title-slash{display:none;font-family:Georgia,serif;font-weight:400;color:#8C6240}
+#cm-books .am14-title em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:18px;color:#8A5F3C;letter-spacing:.02em}
+#cm-books .am14-title-wave{display:none;color:#C79A55}
+#cm-books .am14-chip-top strong.am14-chip-name{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:calc(25*var(--u));font-weight:700;letter-spacing:.02em}
+#cm-books button.am14-cat-chip{margin:0;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+#cm-books button.am14-cat-chip:hover,#cm-books button.am14-cat-chip:focus-visible{transform:translateY(-1px);border-color:#C9975E;box-shadow:0 0 0 2px rgba(247,207,140,.7),0 3px 8px rgba(110,70,30,.16);outline:none}
+#cm-books button.am14-cat-manage{background:linear-gradient(180deg,#FFF4E2,#F5E2C4);color:#7A4E2E;gap:5px}
+@media(min-width:1024px){
+  #cm-books .am14-title{position:absolute;left:calc(152*var(--u));top:calc(14*var(--u));height:calc(70*var(--u));gap:0 calc(20*var(--u));flex-wrap:nowrap;align-items:baseline;white-space:nowrap}
+  #cm-books .am14-title::before{display:none}
+  #cm-books .am14-title-main{font-size:calc(62*var(--u));line-height:1.1}
+  #cm-books .am14-title-slash{display:inline;font-size:calc(34*var(--u))}
+  #cm-books .am14-title em{font-size:calc(28*var(--u))}
+  #cm-books .am14-title-wave{display:block;position:absolute;left:calc(352*var(--u));top:calc(64*var(--u));width:calc(250*var(--u));height:calc(21*var(--u))}
+  #cm-books .am14-chips{width:calc(808*var(--u));gap:calc(11*var(--u));scrollbar-width:thin;scrollbar-color:#D8B58C transparent;padding-bottom:calc(2*var(--u))}
+  #cm-books .am14-chips::-webkit-scrollbar{display:block;height:4px}
+  #cm-books .am14-chips::-webkit-scrollbar-thumb{background:#D8B58C;border-radius:4px}
+  #cm-books .am14-cat-chip{padding:0 calc(14*var(--u)) 0 calc(12*var(--u));gap:calc(9*var(--u));font-size:calc(15.5*var(--u))}
+  #cm-books button.am14-cat-manage{position:absolute;left:calc(1050*var(--u));top:calc(24*var(--u));height:calc(38*var(--u));padding:0 calc(14*var(--u));font-size:calc(14.5*var(--u));gap:calc(6*var(--u))}
+}
+.cm-cat-modal{width:min(100%,560px)}
+#cm-category-overlay .modal-header{background:linear-gradient(120deg,#FFF1DE,#F7E6CC 60%,#EAF0E6)}
+#cm-category-overlay .modal-title{font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;color:#6A3C22;font-size:28px}
+.cm-cat-list{display:flex;flex-direction:column;gap:8px}
+.cm-cat-row{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid #EADBC5;border-radius:14px;background:#FFFCF6}
+.cm-cat-row.is-editing{border-color:#D79A62;box-shadow:0 0 0 2px rgba(240,190,120,.35)}
+.cm-cat-swatch{width:24px;height:24px;border-radius:7px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.14);border:1px solid rgba(60,40,20,.15)}
+.cm-cat-name{font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;color:#4E2F1B;font-size:15px;overflow-wrap:anywhere}
+.cm-cat-count{font-size:12px;color:#977A62;white-space:nowrap}
+#cm-category-overlay .cm-cat-edit{border:1px solid #DDBF9C;background:#FFF5E6;color:#7A4E2E;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+#cm-category-overlay .cm-cat-edit:hover{background:#FFEBD2}
+.cm-cat-empty{margin:0;padding:18px;text-align:center;color:#8E7462;background:#FFF9F0;border:1px dashed #E2C7A6;border-radius:14px;font-size:13px}
+.cm-cat-form{background:#FFF4E6;border:1px solid #EBC9A6;border-radius:18px;padding:16px;margin-bottom:16px}
+.cm-cat-editing{font-size:12px;color:#8B6A52;margin-bottom:10px}
+.cm-cat-editing strong{color:#6A3C22}
+.cm-cat-form-grid{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:16px;align-items:start}
+.cm-cat-fields{display:flex;flex-direction:column;gap:12px}
+.cm-cat-color-row{display:flex;align-items:center;gap:10px}
+.cm-cat-color-row input[type=color]{width:64px;height:40px;padding:3px;border:1px solid #D6BCA5;border-radius:10px;background:#fff;cursor:pointer}
+.cm-cat-color-row span{font:600 12px/1 "DM Sans",monospace;color:#7D6150;letter-spacing:.04em}
+.cm-cat-preview-wrap{display:flex;justify-content:center;padding-top:4px}
+.cm-cat-preview{position:relative;width:78px;height:170px;border-radius:9px 9px 3px 3px;color:var(--am-ink);background:linear-gradient(90deg,rgba(25,15,5,.24) 0,rgba(255,250,235,.2) 9%,rgba(255,250,235,.06) 30%,transparent 62%,rgba(25,15,5,.22) 100%),linear-gradient(180deg,var(--am-main),var(--am-dark));box-shadow:inset 0 3px 0 rgba(255,255,255,.22),2px 4px 8px rgba(40,18,4,.3);font-family:"Noto Serif TC","Songti TC",serif;text-align:center}
+.cm-cat-preview-emblem{position:absolute;top:14px;left:0;right:0;font-size:14px;opacity:.85}
+.cm-cat-preview-title{position:absolute;top:44px;left:6px;right:6px;font-size:14px;font-weight:650;line-height:1.45}
+.cm-cat-preview-tag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);max-width:66px;padding:3px 8px;border-radius:999px;background:linear-gradient(180deg,#FFF8E6,#F3E2C3);border:1px solid rgba(140,95,45,.42);color:#5A3B24;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-cat-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:#A0573F}
+.cm-cat-note:empty{display:none}
+.cm-cat-status{margin:12px 2px 0;font-size:12px;color:#5E7F77}
+.cm-cat-status:empty{display:none}
+@media(max-width:480px){.cm-cat-form-grid{grid-template-columns:1fr}.cm-cat-preview-wrap{display:none}.cm-cat-row{grid-template-columns:22px minmax(0,1fr) auto;gap:9px}.cm-cat-count{display:none}}
 
 </style>
 </head>
@@ -2033,15 +2087,15 @@ transform:rotate(var(--am-book-tilt,0deg));transform-origin:center bottom;cursor
       <form id="v9-count-form" class="v9-form"><label for="v9-count-title">日子的名稱</label><input id="v9-count-title" placeholder="例如：海邊小旅行" required maxlength="100"><label for="v9-count-date">日期</label><div class="v9-fields"><input id="v9-count-date" type="date" required><label class="muted cm-count-yearly"><input id="v9-count-yearly" type="checkbox"> 每年重複</label></div><label class="cm-theme-label">選一個喜歡的節慶／季節配色</label><div id="v9-theme-picker" class="cm-theme-picker" role="group" aria-label="倒數日配色選擇"></div><input type="hidden" id="v9-count-theme" value="summer"><div class="cm-count-edit-actions"><button type="button" id="v9-count-delete-edit" class="cm-delete-in-editor" hidden>刪除這個倒數日</button><button type="submit" id="v9-count-save">儲存這個期待的日子 ♡</button></div></form>
     </dialog></section>
 
-  <section class="v9-card am14" id="cm-books" aria-label="待看書架">
+  <section class="v9-card am14" id="cm-books" aria-label="Marginalia 書架">
     <div class="am14-card">
       <div class="am14-head">
-        <h2 class="am14-title">待看書架 <em>/ Little Books to Read</em></h2>
+        <h2 class="am14-title"><span class="am14-title-main">Marginalia</span><span class="am14-title-slash" aria-hidden="true">/</span><em>Ink in My Veins</em><svg class="am14-title-wave" viewBox="0 0 260 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 12c18-6 34 6 52 1s30-6 44 1M150 9c16-6 30 4 46-1 12-4 22-3 34 2M168 17c10-3 18 1 28-1"/></svg></h2>
         <div class="am14-actions"><button id="cm-book-open" class="am14-btn am14-btn-main" type="button" aria-haspopup="dialog">＋ 新增想看的書</button><button id="cm-book-archive-open" class="am14-btn am14-btn-light" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z"/></svg>已讀收藏 <span class="am14-btn-count" id="cm-book-finished-count">0</span> ›</button></div>
       </div>
       <div class="am14-window" tabindex="0" aria-label="阿瑪菲木書櫃，點書本可查看資訊；手機可左右滑動"><div id="cm-bookshelf" class="am14-pages" aria-live="polite"></div></div>
       <p class="am14-swipe">在手機上可左右滑動書櫃，點一下書本就能看到書本資訊 ♡</p>
-      <div class="am14-foot"><span class="am14-legend-title">書籍類別</span><div class="am14-chips" id="cm-library-legend" aria-label="書籍類別與色彩"></div></div>
+      <div class="am14-foot"><span class="am14-legend-title">書籍類別</span><div class="am14-chips" id="cm-library-legend" aria-label="書籍類別與色彩（點一下可修改）"></div><button type="button" class="am14-cat-chip am14-cat-manage" id="cm-cat-manage" data-cat-manage title="管理類別：修改名稱與顏色" hidden>✎ 管理類別</button></div>
     </div>
     <div class="am14-status"><button id="cm-book-retry" class="am14-retry" type="button">↻ 檢查同步</button><p id="cm-book-sync-status" class="cm-book-sync-status" role="status" aria-live="polite">書籍會先儲存在此裝置，並在連線後同步 Google 試算表。</p><p id="cm-book-category-sync-status" class="cm-book-sync-status" role="status" aria-live="polite"></p></div>
   </section>
@@ -2072,7 +2126,9 @@ transform:rotate(var(--am-book-tilt,0deg));transform-origin:center bottom;cursor
 
 <div class="v9-sync" id="v9-sync-state" role="status">新功能正連接試算表…</div>
 
-<div class="overlay" id="cm-book-editor-overlay" hidden><section class="modal modal-small cm-book-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-editor-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">LITTLE BOOKS TO READ</div><h2 class="modal-title" id="cm-book-editor-title">新增想看的書</h2><p class="modal-description">寫下書名與類別，它就會站上你的海邊書架。</p></div><button class="modal-close" data-close-modal aria-label="關閉新增書籍視窗">✕</button></div></div><div class="modal-main"><form id="cm-book-form" class="simple-form"><input type="hidden" id="cm-book-id"><div class="field-grid"><div class="field wide"><label for="cm-book-title">書名 *</label><input id="cm-book-title" maxlength="120" required placeholder="例如：原子習慣"></div><div class="field wide"><label for="cm-book-category">書籍類別</label><div class="cm-category-select-row"><span id="cm-category-selected-dot" class="cm-category-selected-dot" aria-hidden="true"></span><select id="cm-book-category"><option value="">未分類</option><option value="__new__">＋ 新增類別並選顏色…</option></select></div><p class="cm-category-help">同一個類別會使用相同書背顏色，並同步到所有裝置。</p></div><div id="cm-book-new-category" class="field wide cm-book-new-category" hidden><div class="cm-new-category-heading">建立新的書籍類別</div><div class="cm-new-category-fields"><label for="cm-book-new-category-name">類別名稱<input id="cm-book-new-category-name" maxlength="40" placeholder="例如：教育、小說、心理"></label><label for="cm-book-new-category-color">挑選書背顏色<input id="cm-book-new-category-color" type="color" value="#087FAE" aria-label="選擇新類別書背顏色"></label></div><div id="cm-book-color-presets" class="cm-book-color-presets" role="group" aria-label="推薦類別顏色"></div></div></div><div class="field-grid cm-book-optional-fields"><div class="field wide"><label for="cm-book-author">作者（選填）</label><input id="cm-book-author" maxlength="160" placeholder="例如：James Clear，可留空"></div><div class="field wide"><label for="cm-book-publisher">出版社（選填）</label><input id="cm-book-publisher" maxlength="160" placeholder="例如：方智，可留空"></div></div><p class="cm-book-optional-hint">作者與出版社不會顯示在書背，點開書本才能看到。</p><div class="cm-book-preview-wrap"><div class="cm-book-preview-label">書背預覽</div><div class="cm-book-preview" id="cm-book-preview-spine"><span id="cm-book-preview-title">BOOK TITLE</span><small id="cm-book-preview-category">CATEGORY</small></div></div><div class="editor-actions"><button type="button" class="neutral-btn" data-close-modal>取消</button><button type="submit" class="primary-btn" id="cm-book-save">把它放上書架 ♡</button></div></form></div></section></div>
+<div class="overlay" id="cm-book-editor-overlay" hidden><section class="modal modal-small cm-book-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-editor-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">MARGINALIA · INK IN MY VEINS</div><h2 class="modal-title" id="cm-book-editor-title">新增想看的書</h2><p class="modal-description">寫下書名與類別，它就會站上 Marginalia 書架。</p></div><button class="modal-close" data-close-modal aria-label="關閉新增書籍視窗">✕</button></div></div><div class="modal-main"><form id="cm-book-form" class="simple-form"><input type="hidden" id="cm-book-id"><div class="field-grid"><div class="field wide"><label for="cm-book-title">書名 *</label><input id="cm-book-title" maxlength="120" required placeholder="例如：原子習慣"></div><div class="field wide"><label for="cm-book-category">書籍類別</label><div class="cm-category-select-row"><span id="cm-category-selected-dot" class="cm-category-selected-dot" aria-hidden="true"></span><select id="cm-book-category"><option value="">未分類</option><option value="__new__">＋ 新增類別並選顏色…</option></select></div><p class="cm-category-help">同一個類別會使用相同書背顏色，並同步到所有裝置。類別名稱與顏色可在書架下方「✎ 管理類別」修改。</p></div><div id="cm-book-new-category" class="field wide cm-book-new-category" hidden><div class="cm-new-category-heading">建立新的書籍類別</div><div class="cm-new-category-fields"><label for="cm-book-new-category-name">類別名稱<input id="cm-book-new-category-name" maxlength="40" placeholder="例如：教育、小說、心理"></label><label for="cm-book-new-category-color">挑選書背顏色<input id="cm-book-new-category-color" type="color" value="#087FAE" aria-label="選擇新類別書背顏色"></label></div><div id="cm-book-color-presets" class="cm-book-color-presets" role="group" aria-label="推薦類別顏色"></div></div></div><div class="field-grid cm-book-optional-fields"><div class="field wide"><label for="cm-book-author">作者（選填）</label><input id="cm-book-author" maxlength="160" placeholder="例如：James Clear，可留空"></div><div class="field wide"><label for="cm-book-publisher">出版社（選填）</label><input id="cm-book-publisher" maxlength="160" placeholder="例如：方智，可留空"></div></div><p class="cm-book-optional-hint">作者與出版社不會顯示在書背，點開書本才能看到。</p><div class="cm-book-preview-wrap"><div class="cm-book-preview-label">書背預覽</div><div class="cm-book-preview" id="cm-book-preview-spine"><span id="cm-book-preview-title">BOOK TITLE</span><small id="cm-book-preview-category">CATEGORY</small></div></div><div class="editor-actions"><button type="button" class="neutral-btn" data-close-modal>取消</button><button type="submit" class="primary-btn" id="cm-book-save">把它放上書架 ♡</button></div></form></div></section></div>
+
+<div class="overlay" id="cm-category-overlay" hidden><section class="modal modal-small cm-cat-modal" role="dialog" aria-modal="true" aria-labelledby="cm-cat-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">MARGINALIA · CATEGORIES</div><h2 class="modal-title" id="cm-cat-title">管理書籍類別</h2><p class="modal-description">修改類別名稱或書背顏色，書架上同類別的書會一起更新，並同步到 Google 試算表。</p></div><button class="modal-close" data-close-modal aria-label="關閉類別管理">✕</button></div></div><div class="modal-main"><form id="cm-cat-form" class="cm-cat-form" hidden><div class="cm-cat-editing">正在編輯：<strong id="cm-cat-old"></strong></div><div class="cm-cat-form-grid"><div class="cm-cat-fields"><div class="field"><label for="cm-cat-name">類別名稱</label><input id="cm-cat-name" maxlength="40" required autocomplete="off"></div><div class="field"><label for="cm-cat-color">書背顏色</label><div class="cm-cat-color-row"><input id="cm-cat-color" type="color" value="#1F6170" aria-label="選擇書背顏色"><span id="cm-cat-hex">#1F6170</span></div><div id="cm-cat-presets" class="cm-book-color-presets" role="group" aria-label="推薦顏色"></div></div></div><div class="cm-cat-preview-wrap" aria-hidden="true"><div class="cm-cat-preview" id="cm-cat-preview"><span class="cm-cat-preview-emblem">❦</span><span class="cm-cat-preview-title">書名<br>預覽</span><span class="cm-cat-preview-tag" id="cm-cat-preview-tag">類別</span></div></div></div><p class="cm-cat-note" id="cm-cat-note"></p><div class="editor-actions"><button type="button" class="neutral-btn" id="cm-cat-cancel">取消</button><button type="submit" class="primary-btn" id="cm-cat-save">儲存類別</button></div></form><div id="cm-cat-list" class="cm-cat-list" aria-live="polite"></div><p class="cm-cat-status" id="cm-cat-status" role="status" aria-live="polite"></p></div></section></div>
 
 <div class="overlay" id="cm-book-view-overlay" hidden><section class="modal cm-book-view-modal" role="dialog" aria-modal="true" aria-labelledby="cm-book-view-title"><div class="modal-header"><div class="modal-headline"><div><div class="modal-kicker">BOOKSHELF · CASA MARINA</div><h2 class="modal-title" id="cm-book-view-title">書本內容</h2><p class="modal-description" id="cm-book-view-meta">把想讀的故事，先留在這裡。</p></div><button class="modal-close" data-close-modal aria-label="關閉書本內容">✕</button></div></div><div class="modal-main"><div class="cm-book-view-layout"><div class="cm-book-view-art"><div class="am-book-cover" id="cm-book-view-spine"><div class="am-book-cover-top">CASA MARINA · BOOK NOTES</div><div class="am-book-cover-name" id="cm-book-view-spine-text">BOOK</div><div class="am-book-cover-foot" id="cm-book-view-spine-category">類別</div></div></div><div class="cm-book-view-copy"><div class="cm-book-detail-label" id="cm-book-view-category">未分類</div><p class="cm-book-view-text" id="cm-book-view-text"></p><div class="cm-book-metadata" id="cm-book-view-metadata" hidden><div id="cm-book-view-author-row" hidden><span>作者</span><strong id="cm-book-view-author"></strong></div><div id="cm-book-view-publisher-row" hidden><span>出版社</span><strong id="cm-book-view-publisher"></strong></div></div><div class="cm-book-view-dates" id="cm-book-view-dates"></div><div class="cm-book-detail-actions"><button type="button" class="primary-btn" id="cm-book-view-finish">✓ 收進已讀收藏</button><button type="button" class="primary-btn" id="cm-book-view-restore" hidden>↺ 放回待看書架</button><button type="button" class="neutral-btn" id="cm-book-view-edit">編輯書本</button><button type="button" class="neutral-btn" id="cm-book-view-delete">移除這本書</button></div></div></div></div></section></div>
 
@@ -2912,8 +2968,12 @@ function bookCategoryStage(name,color){
  const key=bookCategoryKey(name);
  const existing=bookCategoryRows.find(x=>bookCategoryKey(x.name)===key&&!x.deletedAt);
  if(existing)return true;
- const item={id:bookCategoryId(name),name:String(name).trim(),color,createdAt:Date.now(),deletedAt:''};
+ let newId=bookCategoryId(name);
+ const clash=bookCategoryRows.find(x=>String(x.id)===newId);
+ if(clash&&!(clash.deletedAt&&bookCategoryKey(clash.name)===key))newId+='_'+Date.now().toString(36);
+ const item={id:newId,name:String(name).trim(),color,createdAt:Date.now(),deletedAt:''};
  const current=bookCategoryRemote.get(item.id);
+ bookCategoryRows=bookCategoryRows.filter(x=>String(x.id)!==item.id);
  const previous=bookCategoryQueue.find(x=>x.id===item.id);
  bookCategoryRows.push(item);
  bookCategoryQueue=bookCategoryQueue.filter(x=>x.id!==item.id);
@@ -2922,6 +2982,106 @@ function bookCategoryStage(name,color){
  if(saved&&bookCategoryReady&&!bookCategorySyncing)void bookCategoryFlush();
  return saved;
 }
+// v14.1: edit an existing category (rename and/or recolor). Legacy categories
+// that only exist on books get a BookCategories row the first time they're edited.
+function bookCategoryUpsert(item){
+ const id=String(item.id);
+ const clean={id,name:String(item.name||'').trim(),color:String(item.color||''),createdAt:Number(item.createdAt)||Date.now(),deletedAt:item.deletedAt||''};
+ const current=bookCategoryRemote.get(id);
+ const previous=bookCategoryQueue.find(x=>x.id===id);
+ const i=bookCategoryRows.findIndex(x=>String(x.id)===id);
+ if(i>=0)bookCategoryRows[i]={...bookCategoryRows[i],...clean};else bookCategoryRows.push(clean);
+ bookCategoryQueue=bookCategoryQueue.filter(x=>x.id!==id);
+ bookCategoryQueue.push({id,item:clean,expectedVersion:previous?previous.expectedVersion:String(current?._version||''),revision:++bookCategorySequence});
+ const saved=bookCategoryPersist();bookCategorySyncStatus();
+ if(saved&&bookCategoryReady&&!bookCategorySyncing)void bookCategoryFlush();
+ return saved;
+}
+function bookCategoryCounts(){
+ const counts=new Map();
+ for(const b of bookItems()){const k=bookCategoryKey(b.category);if(!k)continue;counts.set(k,(counts.get(k)||0)+1)}
+ return counts;
+}
+function bookRecategorize(oldName,newName){
+ const oldKey=bookCategoryKey(oldName);let moved=0;
+ for(const b of bookItems()){
+  if(bookCategoryKey(b.category)!==oldKey||String(b.category)===newName)continue;
+  bookStage({id:b.id,category:newName});moved++;
+ }
+ return moved;
+}
+let catEditing='';
+function catStatus(msg){const el=$('#cm-cat-status');if(el)el.textContent=msg||''}
+function renderCategoryManager(){
+ const list=$('#cm-cat-list');if(!list)return;
+ const counts=bookCategoryCounts();
+ const cats=bookCategoryList();
+ list.innerHTML=cats.length?cats.map(c=>{const p=bookPalette({category:c.name});const n=counts.get(bookCategoryKey(c.name))||0;
+  return `<div class="cm-cat-row${bookCategoryKey(c.name)===bookCategoryKey(catEditing)?' is-editing':''}"><span class="cm-cat-swatch" style="background:${p.main}" aria-hidden="true"></span><span class="cm-cat-name">${esc(c.name)}</span><span class="cm-cat-count">${n} 本</span><button type="button" class="cm-cat-edit" data-cat-edit="${esc(c.name)}" aria-label="編輯類別 ${esc(c.name)}">✎ 編輯</button></div>`}).join('')
+  :'<p class="cm-cat-empty">還沒有任何類別。新增書本時選「＋ 新增類別並選顏色…」就能建立。</p>';
+}
+function paintCatPreview(){
+ const color=$('#cm-cat-color').value,name=$('#cm-cat-name').value.trim()||'類別';
+ const match=BOOK_PALETTES.find(p=>p.main.toLowerCase()===color.toLowerCase());
+ const prev=$('#cm-cat-preview');
+ prev.style.setProperty('--am-main',color);prev.style.setProperty('--am-dark',bookCategoryShade(color,.83));prev.style.setProperty('--am-ink',match?.ink||bookInk(color));
+ $('#cm-cat-preview-tag').textContent=name;$('#cm-cat-hex').textContent=color.toUpperCase();
+ document.querySelectorAll('#cm-cat-presets [data-cat-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.catColor.toLowerCase()===color.toLowerCase())));
+ const newKey=bookCategoryKey(name),other=newKey!==bookCategoryKey(catEditing)?bookCategoryFind(name):null;
+ $('#cm-cat-note').textContent=other?`「${other.name}」已經存在，儲存時會把兩個類別合併成「${other.name}」（沿用它原本的顏色）。`:'';
+}
+function openCategoryEditor(name){
+ const cat=bookCategoryFind(name);if(!cat)return;
+ catEditing=cat.name;catStatus('');
+ $('#cm-cat-old').textContent=cat.name;$('#cm-cat-name').value=cat.name;
+ $('#cm-cat-color').value=bookPalette({category:cat.name}).main.toLowerCase();
+ $('#cm-cat-form').hidden=false;renderCategoryManager();paintCatPreview();
+ $('#cm-cat-name').focus();$('#cm-cat-name').select();
+}
+function closeCategoryEditor(){catEditing='';$('#cm-cat-form').hidden=true;renderCategoryManager()}
+function openCategoryManager(name){
+ if(!document.querySelector('#cm-cat-presets [data-cat-color]'))$('#cm-cat-presets').innerHTML=BOOK_PALETTES.map(p=>`<button type="button" class="cm-book-color-preset" data-cat-color="${p.main}" title="${p.main}" style="background:${p.main}" aria-label="選擇 ${p.main}" aria-pressed="false"></button>`).join('');
+ catEditing='';$('#cm-cat-form').hidden=true;catStatus('');renderCategoryManager();
+ window.CasaModal?.open('cm-category-overlay');
+ if(name)openCategoryEditor(name);
+}
+function saveCategoryEdit(){
+ const old=bookCategoryFind(catEditing);if(!old){closeCategoryEditor();return}
+ const newName=$('#cm-cat-name').value.trim().replace(/\s+/g,' ');
+ const color=$('#cm-cat-color').value;
+ if(!newName){$('#cm-cat-name').setCustomValidity('請輸入類別名稱');$('#cm-cat-name').reportValidity();$('#cm-cat-name').setCustomValidity('');return}
+ if(newName==='__new__'){alert('這個名稱無法使用，請換一個。');return}
+ const oldKey=bookCategoryKey(old.name),newKey=bookCategoryKey(newName);
+ const target=newKey!==oldKey?bookCategoryFind(newName):null;
+ if(target){
+  if(!confirm(`「${target.name}」已經存在。\n要把「${old.name}」的所有書移到「${target.name}」，並合併成一個類別嗎？`))return;
+  const moved=bookRecategorize(old.name,target.name);
+  if(!old.legacy)bookCategoryUpsert({...old,deletedAt:new Date().toISOString()});
+  catStatus(`已把 ${moved} 本書合併到「${target.name}」，正在同步…`);
+ }else{
+  const colorChanged=bookPalette({category:old.name}).main.toLowerCase()!==color.toLowerCase();
+  if(newName===old.name&&!colorChanged){closeCategoryEditor();return}
+  const id=old.legacy?(bookCategoryRows.some(x=>String(x.id)===bookCategoryId(old.name)&&bookCategoryKey(x.name)!==oldKey)?bookCategoryId(old.name)+'_'+Date.now().toString(36):bookCategoryId(old.name)):old.id;
+  // createdAt is refreshed so the palette honours the colour the user just picked.
+  bookCategoryUpsert({id,name:newName,color,createdAt:Date.now(),deletedAt:''});
+  const moved=newName!==old.name?bookRecategorize(old.name,newName):0;
+  catStatus(newName!==old.name?`已改名為「${newName}」，${moved} 本書一起更新，正在同步…`:'書背顏色已更新，正在同步…');
+ }
+ catEditing='';$('#cm-cat-form').hidden=true;
+ renderBooks();renderCategoryManager();
+ if(am14PopId)am14OpenPop(am14PopId,true);
+}
+$('#cm-cat-form').addEventListener('submit',e=>{e.preventDefault();saveCategoryEdit()});
+$('#cm-cat-cancel').addEventListener('click',closeCategoryEditor);
+$('#cm-cat-name').addEventListener('input',paintCatPreview);
+$('#cm-cat-color').addEventListener('input',paintCatPreview);
+$('#cm-cat-presets').addEventListener('click',e=>{const b=e.target.closest('[data-cat-color]');if(!b)return;$('#cm-cat-color').value=b.dataset.catColor.toLowerCase();paintCatPreview()});
+$('#cm-cat-list').addEventListener('click',e=>{const b=e.target.closest('[data-cat-edit]');if(b)openCategoryEditor(b.dataset.catEdit)});
+$('#cm-library-legend').addEventListener('click',e=>{
+ const chip=e.target.closest('[data-cat-chip]');if(chip){openCategoryManager(chip.dataset.catChip);return}
+ if(e.target.closest('[data-cat-manage]'))openCategoryManager('');
+});
+$('#cm-cat-manage').addEventListener('click',()=>openCategoryManager(''));
 function bookCategoryComparable(x){return JSON.stringify([String(x?.name||''),String(x?.color||'').toLowerCase(),!!x?.deletedAt])}
 async function bookCategoryFlush(){
  if(bookCategorySyncing||!bookCategoryReady||!bookCategoryQueue.length)return;
@@ -2949,6 +3109,7 @@ async function bookCategoryFlush(){
      }else bookCategoryRemote.set(job.id,current);
      const queued=bookCategoryQueue.find(x=>x.id===job.id);
      if(queued?.revision===job.revision)bookCategoryQueue=bookCategoryQueue.filter(x=>x.id!==job.id);
+     else if(queued)queued.expectedVersion=String(bookCategoryRemote.get(job.id)?._version||'');
      bookCategoryPersist();
    }
  }catch(e){bookCategoryError=String(e.message||e)}
@@ -3147,11 +3308,12 @@ function bookShelfMarkup(items,finishedCount=0){
     const bh=Math.min(zone.max,AM14_H[i%AM14_H.length]+(zi===2?8:0));
     const t=english?13:n<=4?16:n<=6?14.6:n<=10?13.2:12.6;
     const dark=am14IsDark(palette.main);
-    return `<button type="button" class="am14-book${dark?' is-dark':''}${english?' is-en':''}" data-book-open="${esc(item.id)}" title="${safe}" aria-label="查看書本：${safe}" aria-haspopup="dialog" style="--am-main:${palette.main};--am-dark:${palette.dark};--am-ink:${palette.ink};--bw:${bw};--bh:${bh};--th:${bh-108};--t:${Math.min(t,(bw-10)/3.6).toFixed(1)}"><span class="am14-emblem" aria-hidden="true">${AM14_ICONS.sprout}</span><span class="am14-title-box"><span class="am14-title-text">${safe}</span></span><span class="am14-orn" aria-hidden="true">${ornaments[i%ornaments.length]}</span><span class="am14-cat">${esc(item.category||'未分類')}</span></button>`;
+    const catLen=am14Units(String(item.category||'未分類'))||2,cf=Math.min(11.5,Math.max(7.5,(bw-26)/catLen)).toFixed(1);
+    return `<button type="button" class="am14-book${dark?' is-dark':''}${english?' is-en':''}" data-book-open="${esc(item.id)}" title="${safe}" aria-label="查看書本：${safe}" aria-haspopup="dialog" style="--am-main:${palette.main};--am-dark:${palette.dark};--am-ink:${palette.ink};--bw:${bw};--bh:${bh};--th:${bh-108};--t:${Math.min(t,(bw-10)/3.6).toFixed(1)};--cf:${cf}"><span class="am14-emblem" aria-hidden="true">${AM14_ICONS.sprout}</span><span class="am14-title-box"><span class="am14-title-text">${safe}</span></span><span class="am14-orn" aria-hidden="true">${ornaments[i%ornaments.length]}</span><span class="am14-cat">${esc(item.category||'未分類')}</span></button>`;
    }).join('');
    return `<div class="am14-zone" style="left:calc(${zone.l}*var(--u));width:calc(${zone.w}*var(--u));bottom:calc(${832-zone.b}*var(--u))">${books}</div>`;
   }).join('');
-  const chips=paneIndex?'':`<div class="am14-chip-top">${AM14_ICONS.stack}<strong>待看書架</strong><span class="am14-sep" aria-hidden="true"></span><small>未閱讀的書・${items.length} 本</small></div><button type="button" class="am14-chip-done" data-book-archive aria-haspopup="dialog">${AM14_ICONS.mark}<strong>已讀收藏</strong><small>（共 ${finishedCount} 本）</small><b aria-hidden="true">›</b></button>`;
+  const chips=paneIndex?'':`<div class="am14-chip-top">${AM14_ICONS.stack}<strong class="am14-chip-name">Marginalia</strong><span class="am14-sep" aria-hidden="true"></span><small>未閱讀的書・${items.length} 本</small></div><button type="button" class="am14-chip-done" data-book-archive aria-haspopup="dialog">${AM14_ICONS.mark}<strong>已讀收藏</strong><small>（共 ${finishedCount} 本）</small><b aria-hidden="true">›</b></button>`;
   const empty=!items.length?'<span class="am14-empty">讓第一本想讀的書，陪你遇見新的風景 ♡</span>':'';
   return `<div class="am14-stage" role="group" aria-label="${panes.length>1?`第 ${paneIndex+1} 座`:''}阿瑪菲書櫃">${chips}${zones}${empty}</div>`;
  }).join('');
@@ -3227,7 +3389,10 @@ function renderBooks(){
  const legend=$('#cm-library-legend');
  if(legend){
    const cats=[...new Set(bookItems().map(x=>String(x.category||'未分類').trim()||'未分類'))];
-   legend.innerHTML=cats.map(category=>`<span class="am14-cat-chip"><i style="background:${bookPalette({category}).main}"></i>${esc(category)}</span>`).join('')||'<span class="am14-cat-chip"><i style="background:#1F6170"></i>等待好書加入</span>';
+   const named=cats.filter(c=>c!=='未分類');
+   legend.innerHTML=(cats.map(category=>category==='未分類'?`<span class="am14-cat-chip"><i style="background:${bookPalette({category}).main}"></i>${esc(category)}</span>`:`<button type="button" class="am14-cat-chip" data-cat-chip="${esc(category)}" title="修改「${esc(category)}」的名稱或顏色"><i style="background:${bookPalette({category}).main}"></i>${esc(category)}</button>`).join('')||'<span class="am14-cat-chip"><i style="background:#1F6170"></i>等待好書加入</span>');
+   const manage=$('#cm-cat-manage');if(manage)manage.hidden=!named.length;
+   if(!$('#cm-category-overlay')?.hidden)renderCategoryManager();
  }
  renderBookArchive();
 }
@@ -3299,7 +3464,7 @@ function openBookView(bookId){
  currentBookId=String(book.id);
  const completed=bookIsCompleted(book);
  const palette=bookPalette(book);
- $('#cm-book-view-title').textContent=completed?'已讀收藏 ♡':'待看書架';
+ $('#cm-book-view-title').textContent=completed?'已讀收藏 ♡':'Marginalia';
  $('#cm-book-view-meta').textContent=(completed?'已完成閱讀':'還在等待翻開的那一天')+' · '+formatIdeaTime(book.createdAt);
  $('#cm-book-view-category').textContent=book.category||'未分類';
  $('#cm-book-view-text').textContent=book.title||'未命名書本';
