@@ -1770,6 +1770,61 @@ transform:rotate(var(--am-book-tilt,0deg));transform-origin:center bottom;cursor
  #cm-books .am-category-chip{font-size:10px;padding:5px 8px}
 }
 
+
+/* ===================================================================
+   v13.2 AMALFI LIBRARY: photo background + refined book jackets.
+   All visual overrides are scoped to #cm-books to preserve dashboard.
+   =================================================================== */
+#cm-books.am-library {background:linear-gradient(145deg,#fffaf0 0%,#fff2e1 68%,#fff8ed 100%)!important;border-color:#e9cfad!important;padding-top:28px!important;}
+#cm-books.am-library .am-library-header{border-bottom-color:#ead1af!important;margin-bottom:15px!important;}
+#cm-books .am-heading-mark{font-size:38px!important;}
+#cm-books .am-header-kicker{font-size:10px!important;letter-spacing:.14em!important;color:#b08a62!important;}
+#cm-books .am-title-line h2{font-size:clamp(28px,3vw,44px)!important;font-family:"Noto Serif CJK TC","Noto Serif TC","Songti TC","PMingLiU",serif!important;}
+#cm-books .am-bookshelf-window{border-radius:15px!important;border:3px solid #d5a570!important;box-shadow:0 11px 28px rgba(88,45,21,.22),inset 0 0 0 2px rgba(255,240,203,.3)!important;}
+#cm-books .am-bookcase-pages{gap:6px!important;}
+#cm-books .am-bookcase-stage{aspect-ratio:1.38!important;width:100%;position:relative;isolation:isolate;background-image:url('assets/amalfi-reading-room.webp')!important;background-position:center center!important;background-size:100% 100%!important;}
+#cm-books .am-shelf-level{z-index:3!important;left:12.1%!important;right:6.5%!important;height:23.4%!important;overflow:visible;}
+#cm-books .am-level-1{bottom:59.8%!important;right:20%!important;}
+#cm-books .am-level-2{bottom:34.7%!important;}
+#cm-books .am-level-3{bottom:6.5%!important;}
+#cm-books .am-shelf-books{display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;gap:5px!important;padding:0!important;height:100%!important;overflow:visible!important;position:relative!important;z-index:3!important;}
+#cm-books .am-book.am-book-v132{height:min(var(--am-spine-height,160px),98%)!important;width:var(--am-spine-width,64px)!important;flex:0 0 var(--am-spine-width,64px)!important;min-width:0!important;max-height:none!important;position:relative!important;display:block!important;border-radius:7px 9px 4px 4px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;border:1px solid color-mix(in srgb,var(--am-dark),#422a1c 25%)!important;border-bottom:3px solid color-mix(in srgb,var(--am-dark),#4e3326 33%)!important;
+ background-image:linear-gradient(90deg,rgba(30,27,20,.25) 0,rgba(255,250,223,.34) 9%,transparent 21%,rgba(255,237,203,.13) 71%,rgba(30,27,20,.2) 100%),url('assets/bookcloth-grain.png'),linear-gradient(170deg,var(--am-main),var(--am-dark))!important;
+ background-size:100% 100%,140px 140px,100% 100%!important;background-blend-mode:normal,soft-light,normal!important;
+ box-shadow:inset 3px 0 3px rgba(24,29,22,.13),inset -2px 0 0 rgba(35,31,23,.12),inset 0 1px rgba(255,255,240,.3),2px 7px 7px rgba(69,42,23,.24)!important;
+ color:var(--am-ink)!important;transform:rotate(var(--am-book-tilt,0deg))!important;overflow:hidden!important;}
+#cm-books .am-book.am-book-v132:hover,#cm-books .am-book.am-book-v132:focus-visible{transform:translateY(-9px) rotate(0deg)!important;box-shadow:0 0 0 2px #f7cf8c,0 0 0 4px rgba(255,251,226,.42),3px 14px 16px rgba(83,44,28,.35)!important;z-index:5!important;}
+#cm-books .am-book.am-book-v132::before,#cm-books .am-book.am-book-v132::after{z-index:2!important;position:absolute!important;left:8px!important;right:8px!important;border:0!important;border-top:1px solid color-mix(in srgb,var(--am-ink) 70%,#c89642)!important;border-bottom:1px solid rgba(255,238,187,.24)!important;opacity:.85!important;height:2px!important;pointer-events:none!important;}
+#cm-books .am-book.am-book-v132::before{top:9px!important;bottom:auto!important;}
+#cm-books .am-book.am-book-v132::after{bottom:34px!important;top:auto!important;}
+#cm-books .am-book.am-book-v132 .am-foil-head{top:18px!important;left:0!important;right:0!important;text-align:center!important;font-size:13px!important;color:var(--am-ink)!important;opacity:.92!important;text-shadow:0 1px 1px rgba(40,29,21,.1)!important;}
+#cm-books .am-book.am-book-v132 .am-book-title-wrap{position:absolute!important;inset:37px 4px 60px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;}
+#cm-books .am-book.am-book-v132 .am-book-title{writing-mode:vertical-lr!important;direction:ltr!important;text-orientation:mixed!important;display:block!important;margin:auto!important;color:var(--am-ink)!important;font-family:"Noto Serif CJK TC","Noto Serif TC","Songti TC","PMingLiU",serif!important;font-weight:550!important;line-height:1.2!important;letter-spacing:0!important;font-size:var(--am-title-size,14px)!important;text-shadow:0 1px 1px rgba(34,24,15,.08)!important;overflow-wrap:anywhere!important;white-space:normal!important;max-width:100%!important;max-height:100%!important;}
+#cm-books .am-book.am-book-v132.am-book-english .am-book-title{font-family:Georgia,"Times New Roman",serif!important;font-size:calc(var(--am-title-size,13px) - .35px)!important;line-height:1.08!important;white-space:normal!important;letter-spacing:.018em!important;}
+#cm-books .am-book.am-book-v132 .am-book-ornament{position:absolute!important;bottom:43px!important;height:17px!important;left:2px!important;right:2px!important;display:flex!important;align-items:center!important;justify-content:center!important;color:var(--am-ink)!important;opacity:.85!important;}
+#cm-books .am-book.am-book-v132 .am-book-ornament svg{width:29px!important;height:17px!important;stroke:currentColor!important;}
+#cm-books .am-book.am-book-v132 .am-book-category{position:absolute!important;bottom:8px!important;left:5px!important;right:5px!important;min-height:19px!important;max-height:31px!important;height:auto!important;border-radius:999px!important;border:1px solid rgba(112,77,37,.21)!important;background:linear-gradient(180deg,#fff8e3,#f3ddb6)!important;color:#68482f!important;box-shadow:0 1px 1px rgba(55,41,21,.16)!important;padding:3px 2px!important;font-family:"Noto Serif CJK TC","Noto Serif TC","Songti TC",serif!important;font-weight:650!important;font-size:var(--am-category-size,10px)!important;line-height:1.15!important;letter-spacing:0!important;display:flex!important;justify-content:center!important;align-items:center!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+#cm-books .am-book.am-book-v132.am-book-english .am-book-title-wrap .am-book-title{position:absolute!important;top:50%!important;left:50%!important;width:calc(var(--am-spine-height,165px) - 94px)!important;max-width:none!important;max-height:calc(var(--am-spine-width,64px) - 8px)!important;height:auto!important;transform:translate(-50%,-50%) rotate(-90deg)!important;writing-mode:horizontal-tb!important;text-align:center!important;}
+#cm-books .am-shelf-picture{position:absolute;right:2%;bottom:3px;width:94px;height:115px;border:7px solid #e6bf87;outline:2px solid #b57d4d;background:url('assets/amalfi-coast-hero.jpg') 70% center/cover;box-shadow:0 8px 13px rgba(84,49,25,.24),inset 0 0 0 2px #ffe7b6;pointer-events:none;transform:rotate(1deg);border-radius:2px;z-index:1;}
+#cm-books .am-shelf-stack{position:absolute;right:4%;bottom:0;width:148px;height:60px;pointer-events:none;display:block;z-index:1;}
+#cm-books .am-shelf-stack i{position:absolute;display:block;left:5%;right:5%;height:19px;box-shadow:2px 4px 4px rgba(80,46,19,.22);border:1px solid rgba(59,40,22,.22);border-radius:3px 7px 2px 4px;}
+#cm-books .am-shelf-stack i:nth-child(1){bottom:2px;background:linear-gradient(180deg,#d57a63,#b84d3d);}
+#cm-books .am-shelf-stack i:nth-child(2){bottom:20px;left:0;right:8%;background:linear-gradient(180deg,#f2e9d5,#e0c7a2);}
+#cm-books .am-shelf-stack i:nth-child(3){bottom:38px;left:13%;right:1%;background:linear-gradient(180deg,#80aca9,#3a7c80);}
+#cm-books .am-library-footer{border-color:#e8d1b1!important;}
+#cm-book-view-overlay .modal{background:linear-gradient(130deg,#fff9ef,#f7e8d4)!important;border-radius:24px!important;}
+#cm-book-view-overlay .cm-book-view-text{font-weight:650!important;}
+#cm-book-view-overlay .cm-book-detail-actions .primary-btn{border-radius:999px!important;background:linear-gradient(180deg,#df7654,#bb4935)!important;color:#fff7eb!important;border:1px solid #ba4f3c!important;}
+#cm-book-view-overlay .cm-book-detail-label{background:#fff0d6!important;border:1px solid #e9cb9d!important;color:#8a5937!important;}
+@media(max-width:850px){
+ #cm-books .am-bookcase-stage{width:925px!important;min-width:925px!important;aspect-ratio:1.38!important;}
+ #cm-books .am-bookcase-pages{width:925px!important;min-width:925px!important;}
+ #cm-books .am-book.am-book-v132{max-height:none!important;}
+ #cm-books .am-shelf-picture{width:82px;height:97px;}
+ #cm-books .am-shelf-stack{width:126px;}
+}
+@media(max-width:520px){#cm-books.am-library{padding:18px 12px!important;}#cm-books .am-heading-mark{font-size:27px!important;}#cm-books .am-shelf-count{margin-bottom:10px!important;}#cm-books .am-bookshelf-window{border-radius:12px!important;}}
+
 </style>
 </head>
 <body>
@@ -2876,19 +2931,19 @@ async function bookRetry(){
  catch(e){bookReady=false;bookSyncError=String(e.message||e);bookSyncStatus()}
 }
 function bookIsCompleted(x){return x.completed===true||String(x.completed).toLowerCase()==='true'}
-/* Coastal Mediterranean palette: vivid sea blue, turquoise, Amalfi coral, sunshine yellow, sea glass, cobalt, bougainvillea, pink. */
+/* v13.2 Amalfi reference-book palette. One category still has one stable main color. */
 const BOOK_PALETTES=[
- {main:'#155c77',dark:'#0e415a',ink:'#fff0cc'},  // 深海藍
- {main:'#f1dfbf',dark:'#c9ad81',ink:'#65462f'},  // 亞麻奶油
- {main:'#6baeb2',dark:'#367d87',ink:'#16465d'},  // 海水青
- {main:'#dd6247',dark:'#b24535',ink:'#fff4d9'},  // 陶土珊瑚
- {main:'#efb63c',dark:'#cd9326',ink:'#633f22'},  // 阿瑪菲檸檬
- {main:'#818e57',dark:'#586a41',ink:'#fff2d6'},  // 橄欖
- {main:'#2d7094',dark:'#1d516e',ink:'#fff3df'},  // 鈷藍
- {main:'#efaf91',dark:'#c17f67',ink:'#593e30'},  // 桃色
- {main:'#a5cdc7',dark:'#6b9b9a',ink:'#24526a'},  // 海玻璃
- {main:'#29516c',dark:'#1b3851',ink:'#fff2d7'}   // 群青
-]
+ {main:'#195C73',dark:'#103F55',ink:'#F5E2B9'},  // deep blue book cloth
+ {main:'#EEE1C9',dark:'#D2BD97',ink:'#5F472D'},  // natural ivory linen
+ {main:'#77B4B1',dark:'#4F918E',ink:'#274C50'},  // sea glass teal
+ {main:'#E47759',dark:'#C15742',ink:'#FFF1D4'},  // coral terra cotta
+ {main:'#236E88',dark:'#164D64',ink:'#F5E5C5'},  // cyan cobalt
+ {main:'#8C9B6C',dark:'#65784D',ink:'#FFF3D4'},  // herb sage
+ {main:'#E4B949',dark:'#C99B32',ink:'#634729'},  // lemon gold
+ {main:'#F0B59B',dark:'#C98D76',ink:'#62422F'},  // pale coral
+ {main:'#B6D0CB',dark:'#82AAA8',ink:'#29535A'},  // pastel seafoam
+ {main:'#C75E4A',dark:'#A4493A',ink:'#FFF2D6'}   // red clay
+];
 function bookInk(color){
  const rgb=[1,3,5].map(n=>parseInt(color.slice(n,n+2),16)/255);
  const luminance=rgb.map(c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4);
@@ -2909,43 +2964,68 @@ function bookPalette(x,index=0){
 function bookSpineSizing(title,index=0){
  const text=String(title||'未命名').trim();
  let units=0;
- for(const ch of text)units+=/\s/.test(ch)?.42:/[\x00-\x7F]/.test(ch)?.55:1;
- return {
-   width:units<=6?51:units<=14?56:units<=25?62:units<=40?71:82,
-   height:units<=9?130:units<=20?135:units<=35?140:145,
-   size:units<=7?14.2:units<=16?13.3:units<=28?12.1:units<=43?11:10,
-   tilt:[0,.3,-.3,0,.4,-.2,0][index%7]
- };
+ for(const ch of text)units+=/\s/.test(ch)?.38:/[\x00-\x7f]/.test(ch)?.54:1;
+ const width=units<=7?56:units<=15?62:units<=28?68:units<=45?75:81;
+ const height=units<=9?153:units<=22?162:units<=40?172:177;
+ const size=units<=6?16:units<=14?14.5:units<=25?13:units<=42?11.8:10.3;
+ return {width,height,size,tilt:[0,.25,-.22,.15,0,-.15,.25][index%7]};
 }
 function bookShelfMarkup(items){
- const spread=21;
- const paneCount=Math.max(1,Math.ceil(items.length/spread));
- const waves='<svg viewBox="0 0 38 14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true"><path d="M1 4c5-3 8 3 13 0s8-3 13 0 6 2 10-1M1 10c5-3 8 3 13 0s8-3 13 0 6 2 10-1"/></svg>';
+ const perBookcase=27;
+ const paneCount=Math.max(1,Math.ceil(items.length/perBookcase));
+ const waves='<svg viewBox="0 0 38 14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><path d="M1 4c5-3 8 3 13 0s8-3 13 0 6 2 10-1M1 10c5-3 8 3 13 0s8-3 13 0 6 2 10-1"/></svg>';
  const botanical='<svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 15c7-8 13-9 24-9M10 12c-7-1-8-5-8-5 6-1 9 0 10 3M16 9c-4-3-3-7-3-7 5 1 7 3 6 5M21 7c1 6 5 8 5 8 1-6 1-8-2-10"/></svg>';
+ const flower='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 9C6 2 4 10 9 12c-7 3 0 10 3 3 3 7 10 0 3-3 6-2 3-10-3-3Z"/></svg>';
  return Array.from({length:paneCount},(_,pane)=>{
-  const section=items.slice(pane*spread,(pane+1)*spread);
-  const rows=[0,1,2].map((level)=>{
-   const segment=section.slice(level*7,level*7+7);
-   const controls=segment.map((item,idx)=>{
-    const palette=bookPalette(item),fit=bookSpineSizing(item.title,pane*spread+level*7+idx);
-    const category=esc(item.category||'未分類');
+  const section=items.slice(pane*perBookcase,(pane+1)*perBookcase);
+  const n=section.length;
+  let a=n?Math.max(1,Math.min(9,Math.round(n*.42))):0;
+  let b=n>a?Math.max(1,Math.min(10,Math.round((n-a)*.60))):0;
+  let c=n-a-b;
+  while(c>8){b++;c--;} // keep all actual books; no decorative fake book records
+  const splits=[section.slice(0,a),section.slice(a,a+b),section.slice(a+b)];
+  const rows=splits.map((segment,level)=>{
+   const fitted=segment.map((item,idx)=>({item,fit:bookSpineSizing(item.title,pane*perBookcase+level*11+idx)}));
+   const total=fitted.reduce((sum,x)=>sum+x.fit.width+5,0);
+   const allowed=[585,735,735][level];
+   const shrink=Math.min(1,allowed/Math.max(total,1));
+   const controls=fitted.map(({item,fit},idx)=>{
+    const palette=bookPalette(item),category=esc(item.category||'未分類');
     const title=esc(item.title||'未命名書本');
     const english=/[A-Za-z]/.test(item.title||'')&&!/[\u3400-\u9fff\uF900-\uFAFF]/u.test(item.title||'');
-    const icon=(idx+level)%3===0?botanical:((idx+level)%3===1?waves:'<span class="am-small-flower" aria-hidden="true">❧</span>');
+    const icon=(idx+level)%3===0?botanical:(idx+level)%3===1?waves:flower;
     const catlen=[...String(item.category||'未分類')].length;
-    const catFont=catlen>7?7:catlen>4?8:9;
-    return `<button type="button" class="am-book${english?' am-book-english':''}" data-book-open="${esc(item.id)}" title="${title}" aria-label="查看書本：${title}" style="--am-main:${palette.main};--am-dark:${palette.dark};--am-ink:${palette.ink};--am-spine-width:${fit.width}px;--am-spine-height:${fit.height}px;--am-title-size:${fit.size}px;--am-book-tilt:${fit.tilt}deg;--am-category-size:${catFont}px"><span class="am-foil-head" aria-hidden="true">❦</span><span class="am-book-title-wrap"><span class="am-book-title">${title}</span></span><span class="am-book-ornament">${icon}</span><span class="am-book-category">${category}</span></button>`;
+    const catFont=catlen>7?7.8:catlen>4?9:10.2;
+    return `<button type="button" class="am-book am-book-v132${english?' am-book-english':''}" data-book-open="${esc(item.id)}" title="${title}" aria-label="查看書本：${title}" style="--am-main:${palette.main};--am-dark:${palette.dark};--am-ink:${palette.ink};--am-spine-width:${Math.round(fit.width*shrink)}px;--am-spine-height:${fit.height}px;--am-title-size:${Math.max(9.8,fit.size*shrink).toFixed(1)}px;--am-book-tilt:${fit.tilt}deg;--am-category-size:${catFont}px"><span class="am-foil-head" aria-hidden="true">❦</span><span class="am-book-title-wrap"><span class="am-book-title">${title}</span></span><span class="am-book-ornament" aria-hidden="true">${icon}</span><span class="am-book-category">${category}</span></button>`;
    }).join('');
-   return `<div class="am-shelf-level am-level-${level+1}"><div class="am-shelf-books">${controls}</div></div>`;
+   const accessory=level===1?'<span class="am-shelf-picture" aria-hidden="true"></span>':level===2?'<span class="am-shelf-stack" aria-hidden="true"><i></i><i></i><i></i></span>':'';
+   return `<div class="am-shelf-level am-level-${level+1}"><div class="am-shelf-books">${controls}</div>${accessory}</div>`;
   }).join('');
   return `<div class="am-bookcase-stage" aria-label="第 ${pane+1} 座阿瑪菲書櫃">${rows}${!section.length?'<span class="am-bookcase-empty">讓第一本想讀的書，陪你遇見新的風景 ♡</span>':''}</div>`;
  }).join('');
 }
 let currentBookId='';
+function fitBookSpineTitles(){
+ const titles=document.querySelectorAll('#cm-books .am-book-v132 .am-book-title');
+ titles.forEach(t=>{
+  t.style.removeProperty('font-size');
+  const base=parseFloat(getComputedStyle(t).fontSize)||12;
+  // Binary search finds the largest legible font that keeps all columns visible.
+  const fits=()=>t.scrollWidth<=t.clientWidth+1&&t.scrollHeight<=t.clientHeight+1;
+  if(fits())return;
+  let low=6.5,high=base;
+  for(let n=0;n<10;n++){
+   const mid=(low+high)/2;
+   t.style.setProperty('font-size',mid.toFixed(2)+'px','important');
+   if(fits())low=mid;else high=mid;
+  }
+  t.style.setProperty('font-size',low.toFixed(2)+'px','important');
+ });
+}
 function renderBooks(){
  const unread=bookItems().filter(x=>!bookIsCompleted(x)).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
  const finished=bookItems().filter(bookIsCompleted).sort((a,b)=>String(b.completedDate||'').localeCompare(String(a.completedDate||''))||Number(b.createdAt)-Number(a.createdAt));
- const shelf=$('#cm-bookshelf');if(shelf)shelf.innerHTML=bookShelfMarkup(unread);
+ const shelf=$('#cm-bookshelf');if(shelf)shelf.innerHTML=bookShelfMarkup(unread); if(shelf)requestAnimationFrame(fitBookSpineTitles);
  const count=$('#cm-book-finished-count');if(count)count.textContent=String(finished.length);
  const unreadCount=$('#cm-book-unread-count');if(unreadCount)unreadCount.textContent=String(unread.length);
  const legend=$('#cm-library-legend');
